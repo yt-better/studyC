@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模块 04 动态规划 · SIIU C++ 算法一本通</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="flat.css">
+    <script src="main.js"></script>
+    <script src="cpp.js" defer></script>
+</head>
+<body class="cpp-page">
+<script>
+    // 立即恢复，无闪烁
+    if (localStorage.getItem('sidebarCollapsed') === '1') {
+        document.body.classList.add('sidebar-collapsed');
+    }
+</script>
+<aside class="sidebar" id="sidebar"><div class="sidebar-header"><button class="toggle-btn" onclick="toggleSidebar()"><img src="menu.svg" alt="菜单"></button><span class="logo-text" onclick="toggleSidebar()">SIIU</span><span class="system-time" id="systemTime"></span></div><nav class="sidebar-nav"><ul><li><a href="index.html"><img src="cpp.svg" class="nav-icon" alt=""><span class="nav-text">C++ 一本通</span></a></li><li><a href="stl.html"><img src="stl.svg" class="nav-icon" alt=""><span class="nav-text">STL 三件套</span></a></li><li><a href="lab.html"><img src="lab.svg" class="nav-icon" alt=""><span class="nav-text">STL 实验室</span></a></li><li class="cpp-nav-label">12 个模块</li><li><a href="module-01.html"><img src="01.svg" class="nav-icon" alt=""><span class="nav-text">01 语法与 STL</span></a></li><li><a href="module-02.html"><img src="02.svg" class="nav-icon" alt=""><span class="nav-text">02 基础算法</span></a></li><li><a href="module-03.html"><img src="03.svg" class="nav-icon" alt=""><span class="nav-text">03 搜索</span></a></li><li class="active"><a href="module-04.html"><img src="04.svg" class="nav-icon" alt=""><span class="nav-text">04 动态规划</span></a></li><li><a href="module-05.html"><img src="05.svg" class="nav-icon" alt=""><span class="nav-text">05 图论</span></a></li><li><a href="module-06.html"><img src="06.svg" class="nav-icon" alt=""><span class="nav-text">06 数据结构</span></a></li><li><a href="module-07.html"><img src="07.svg" class="nav-icon" alt=""><span class="nav-text">07 数学</span></a></li><li><a href="module-08.html"><img src="08.svg" class="nav-icon" alt=""><span class="nav-text">08 计算几何</span></a></li><li><a href="module-09.html"><img src="09.svg" class="nav-icon" alt=""><span class="nav-text">09 杂项</span></a></li><li><a href="module-10.html"><img src="10.svg" class="nav-icon" alt=""><span class="nav-text">10 常考题型</span></a></li><li><a href="module-11.html"><img src="11.svg" class="nav-icon" alt=""><span class="nav-text">11 竞赛技巧</span></a></li><li><a href="module-12.html"><img src="12.svg" class="nav-icon" alt=""><span class="nav-text">12 模板清单</span></a></li></ul></nav><div class="sidebar-footer"><p>&copy; 2027</p><p>ωγτ</p></div></aside>
+<button class="expand-btn" id="expandBtn" onclick="toggleSidebar()">
+    <img src="menu.svg" alt="展开">
+</button>
+<main class="main-content" id="mainContent">
+<div class="cpp-shell">
+<header class="cpp-page-head"><span class="cpp-eyebrow">MODULE 04 / DYNAMIC PROGRAMMING</span><div class="cpp-page-title-row"><img class="cpp-page-icon" src="04.svg" alt=""><div><h1 class="cpp-title">动态规划</h1><div class="cpp-page-meta">16 道例题  ·  ★★★★★</div></div></div><p class="cpp-lead">动态规划是蓝桥杯分值最重的一类题：从递推入门，到背包、区间、树形、状压、数位，几乎每套卷都有。本模块按“状态定义、转移方程、初始化与枚举顺序”三步拆解 16 个常考模型，重点训练把题意翻译成状态，并把边界与枚举方向写对。</p><div class="cpp-must"><span class="cpp-label">必会</span><div class="cpp-chip-list"><span class="cpp-chip">状态定义与转移方程</span><span class="cpp-chip">背包容量枚举方向</span><span class="cpp-chip">区间 DP 按长度枚举</span><span class="cpp-chip">状压 DP 的 mask 设计</span><span class="cpp-chip">long long 与初值边界</span></div></div><div class="cpp-note">本模块沿用原书的 C++17 赛场写法；部分模板为了贴近时限保留静态数组。用容器组织的写法见 <a href="stl.html">STL 三件套</a> 与 <a href="stl.html#migration">写法迁移表</a>。所有代码默认省略 <code>#include &lt;bits/stdc++.h&gt;</code> 与 <code>using namespace std;</code>。</div></header><section class="cpp-section" id="examples"><div class="cpp-section-head"><div><span class="cpp-eyebrow">WORKED EXAMPLES</span><h2 class="cpp-section-title">例题</h2></div><span class="cpp-chip">16 道</span></div><div class="cpp-ex-index"><span class="cpp-label">本模块例题</span><div class="cpp-chip-list"><a class="cpp-chip" href="#ex-4-01">4-01</a><a class="cpp-chip" href="#ex-4-02">4-02</a><a class="cpp-chip" href="#ex-4-03">4-03</a><a class="cpp-chip" href="#ex-4-04">4-04</a><a class="cpp-chip" href="#ex-4-05">4-05</a><a class="cpp-chip" href="#ex-4-06">4-06</a><a class="cpp-chip" href="#ex-4-07">4-07</a><a class="cpp-chip" href="#ex-4-08">4-08</a><a class="cpp-chip" href="#ex-4-09">4-09</a><a class="cpp-chip" href="#ex-4-10">4-10</a><a class="cpp-chip" href="#ex-4-11">4-11</a><a class="cpp-chip" href="#ex-4-12">4-12</a><a class="cpp-chip" href="#ex-4-13">4-13</a><a class="cpp-chip" href="#ex-4-14">4-14</a><a class="cpp-chip" href="#ex-4-15">4-15</a><a class="cpp-chip" href="#ex-4-16">4-16</a></div></div><div class="cpp-filter"><label for="exFilter">筛选本模块</label><input id="exFilter" type="search" placeholder="输入关键词，例如 vector / 二分 / 排序" data-example-filter autocomplete="off"><span class="cpp-filter-count" data-filter-count>16 / 16</span></div><article class="cpp-example" id="ex-4-01" data-example><header class="cpp-example-head"><span class="cpp-ex-id">4-01</span><div class="cpp-ex-heading"><h3>递推（数字三角形、状态定义）</h3><div class="cpp-ex-tags">数字三角形 · 状态定义 · 自底向上递推</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给出 n 层数字三角形，从顶部出发每步只能走到下一层相邻的两个数，求走到底边的最大路径和。1&lt;=n&lt;=1000，每个数绝对值不超过 1000。</p><div class="cpp-label">思路</div><p>把 f[i][j] 定义成“从第 i 层第 j 个数出发到底边的最大和”，答案就是 f[1][1]。这样定义不必记录路径从哪来，转移只有两条分支：取下面两个数的较大者加上自己。自底向上填表，第 n 层的初值就是数字本身，每个格子只算一次，也省掉了越界判断。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 1005;
+int n, a[N][N];
+
+int main() {
+    cin &gt;&gt; n;
+    for (int i = 1; i &lt;= n; i++)
+        for (int j = 1; j &lt;= i; j++)
+            cin &gt;&gt; a[i][j];
+    for (int i = n - 1; i &gt;= 1; i--)
+        for (int j = 1; j &lt;= i; j++)
+            a[i][j] += max(a[i + 1][j], a[i + 1][j + 1]);
+    cout &lt;&lt; a[1][1] &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n^2) · 自顶向下要额外处理越界和负权，自底向上把初值交给最后一行最稳。</span></footer></article><article class="cpp-example" id="ex-4-02" data-example><header class="cpp-example-head"><span class="cpp-ex-id">4-02</span><div class="cpp-ex-heading"><h3>最长上升子序列 LIS（O(n^2)、O(n log n)）</h3><div class="cpp-ex-tags">LIS · lower_bound · 贪心加二分 · O(n log n)</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定 n 个整数，求最长严格上升子序列的长度。1&lt;=n&lt;=100000，0&lt;=a_i&lt;=1e9。</p><div class="cpp-label">思路</div><p>朴素写法是 f[i] 表示以 a[i] 结尾的 LIS 长度，向前找 a[j]&lt;a[i] 转移，O(n^2) 在 1e5 下超时。换贪心：维护 d[len] 表示长度为 len 的上升子序列能取到的最小结尾。结尾越小后面越容易接上，所以 d 单调不减，每个 a[i] 用 lower_bound 找到第一个大于等于它的位置替换即可。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 100005;
+int n, a[N], d[N];
+
+int main() {
+    cin &gt;&gt; n;
+    for (int i = 1; i &lt;= n; i++)
+        cin &gt;&gt; a[i];
+    int len = 0;
+    for (int i = 1; i &lt;= n; i++) {
+        int p = lower_bound(d + 1, d + len + 1, a[i]) - d;
+        d[p] = a[i];
+        if (p &gt; len)
+            len = p;
+    }
+    cout &lt;&lt; len &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n log n) · 严格上升用 lower_bound，非降要用 upper_bound，选错会把相等元素也算进长度。</span></footer></article><article class="cpp-example" id="ex-4-03" data-example><header class="cpp-example-head"><span class="cpp-ex-id">4-03</span><div class="cpp-ex-heading"><h3>最长公共子序列 LCS（二维 DP、滚动数组）</h3><div class="cpp-ex-tags">LCS · 二维 DP · 滚动数组 · 前缀状态</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>输入两个只含小写字母的字符串 s 和 t，求它们的最长公共子序列长度。1&lt;=|s|,|t|&lt;=5000。</p><div class="cpp-label">思路</div><p>f[i][j] 表示 s 前 i 个字符与 t 前 j 个字符的 LCS 长度：末位相同就接着左上角加一，否则取上方与左方的较大者。5000×5000 的二维表存不下，但每行只依赖上一行和本行左侧，于是压成一维；内层正序枚举 j，用 pre 暂存被覆盖的旧 f[j]，它就等于 f[i-1][j-1]。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 5005;
+char s[N], t[N];
+int f[N];
+
+int main() {
+    cin &gt;&gt; (s + 1) &gt;&gt; (t + 1);
+    int n = strlen(s + 1), m = strlen(t + 1);
+    for (int i = 1; i &lt;= n; i++) {
+        int pre = 0;
+        for (int j = 1; j &lt;= m; j++) {
+            int tmp = f[j];
+            if (s[i] == t[j])
+                f[j] = pre + 1;
+            else
+                f[j] = max(f[j], f[j - 1]);
+            pre = tmp;
+        }
+    }
+    cout &lt;&lt; f[m] &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(nm) 时间、O(m) 空间 · 滚动时必须先用临时变量存旧 f[j]，否则左上角已被本行覆盖。</span></footer></article><article class="cpp-example" id="ex-4-04" data-example><header class="cpp-example-head"><span class="cpp-ex-id">4-04</span><div class="cpp-ex-heading"><h3>最大子段和（Kadane、负数边界）</h3><div class="cpp-ex-tags">Kadane · 线性 DP · 全负边界</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定 n 个整数（可能全为负），求最大连续子段和，子段至少包含一个数。1&lt;=n&lt;=100000，|a_i|&lt;=10000。</p><div class="cpp-label">思路</div><p>cur 表示“以当前元素结尾的最大子段和”，它只有两种选择：接在前一段后面，或者从当前元素重新开始。前面的负贡献只会拖累，所以取较大者。ans 记录所有 cur 的最大值即可。关键是 cur 和 ans 都从 a[1] 起步，不能初始化成 0，否则全负数时会把空段当答案。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 100005;
+int n;
+long long a[N];
+
+int main() {
+    cin &gt;&gt; n;
+    for (int i = 1; i &lt;= n; i++)
+        cin &gt;&gt; a[i];
+    long long cur = a[1], ans = a[1];
+    for (int i = 2; i &lt;= n; i++) {
+        cur = max(a[i], cur + a[i]);
+        ans = max(ans, cur);
+    }
+    cout &lt;&lt; ans &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n) · 初值必须取 a[1]；只有允许空段时才能把 ans 置 0。</span></footer></article><article class="cpp-example" id="ex-4-05" data-example><header class="cpp-example-head"><span class="cpp-ex-id">4-05</span><div class="cpp-ex-heading"><h3>01 背包（倒序枚举容量）</h3><div class="cpp-ex-tags">01 背包 · 倒序枚举容量 · 一维滚动</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>有 n 件物品和一个容量为 V 的背包，第 i 件占体积 w_i、价值 v_i，每件最多取一次，求容量内能获得的最大价值。1&lt;=n,V&lt;=1000，1&lt;=w_i&lt;=V，0&lt;=v_i&lt;=1e9。</p><div class="cpp-label">思路</div><p>f[j] 表示容量上限为 j 时的最大价值，逐件物品考虑，每件只有不选和选两种转移。容量必须从 V 倒着枚举到 w_i：这样 f[j-w_i] 还是“没考虑第 i 件”时的旧值，每件物品最多被用一次。正序会让同一件在同一轮里被反复叠加，那就成了完全背包。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 1005;
+int n, V, w[N];
+long long v[N], f[N];
+
+int main() {
+    cin &gt;&gt; n &gt;&gt; V;
+    for (int i = 1; i &lt;= n; i++)
+        cin &gt;&gt; w[i] &gt;&gt; v[i];
+    for (int i = 1; i &lt;= n; i++)
+        for (int j = V; j &gt;= w[i]; j--)
+            f[j] = max(f[j], f[j - w[i]] + v[i]);
+    cout &lt;&lt; f[V] &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(nV) · 容量倒序；价值总和可达 1e12，f 和 v 都要 long long。</span></footer></article><article class="cpp-example" id="ex-4-06" data-example><header class="cpp-example-head"><span class="cpp-ex-id">4-06</span><div class="cpp-ex-heading"><h3>完全背包（正序枚举容量）</h3><div class="cpp-ex-tags">完全背包 · 正序枚举容量 · 无限件</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>有 n 种物品和一个容量为 V 的背包，第 i 种物品体积 w_i、价值 v_i，每种可取任意多件，求容量内能获得的最大价值。1&lt;=n,V&lt;=1000，1&lt;=w_i&lt;=V，0&lt;=v_i&lt;=1e9。</p><div class="cpp-label">思路</div><p>和 01 背包只差一个枚举方向：容量改成从 w_i 正序枚举到 V。正序时 f[j-w_i] 已经在本轮被第 i 种物品更新过，相当于允许“再拿一件”，逐层叠上去就实现了无限取。理解这个差别，比背“正序是完全背包”更有用。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 1005;
+int n, V, c[N];
+long long p[N], f[N];
+
+int main() {
+    cin &gt;&gt; n &gt;&gt; V;
+    for (int i = 1; i &lt;= n; i++)
+        cin &gt;&gt; c[i] &gt;&gt; p[i];
+    for (int i = 1; i &lt;= n; i++)
+        for (int j = c[i]; j &lt;= V; j++)
+            f[j] = max(f[j], f[j - c[i]] + p[i]);
+    cout &lt;&lt; f[V] &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(nV) · 正序是完全背包、倒序是 01 背包，写反两种题都会错。</span></footer></article><article class="cpp-example" id="ex-4-07" data-example><header class="cpp-example-head"><span class="cpp-ex-id">4-07</span><div class="cpp-ex-heading"><h3>多重背包（二进制拆分）</h3><div class="cpp-ex-tags">多重背包 · 二进制拆分 · 转 01 背包</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>有 n 种物品和一个容量为 V 的背包，第 i 种物品体积 w_i、价值 v_i、数量 c_i，求容量内能获得的最大价值。1&lt;=n&lt;=100，1&lt;=V&lt;=1000，1&lt;=c_i&lt;=1000，1&lt;=w_i&lt;=V，0&lt;=v_i&lt;=1e4。</p><div class="cpp-label">思路</div><p>把每件物品摊开会让物品数涨到 1e5，二进制拆分则把 c_i 写成 1+2+4+…+余数，例如 13=1+2+4+6，任何 0 到 13 的取件数都能由这几组凑出且不重复。拆完只有 n log c 件互不相同的物品，直接跑 01 背包即可。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 1005;
+int n, V, tot, w[N * 12];
+long long v[N * 12], f[N];
+
+int main() {
+    cin &gt;&gt; n &gt;&gt; V;
+    for (int i = 1; i &lt;= n; i++) {
+        int c, a;
+        long long p;
+        cin &gt;&gt; a &gt;&gt; p &gt;&gt; c;
+        for (int k = 1; k &lt;= c; k &lt;&lt;= 1) {
+            ++tot;
+            w[tot] = a * k;
+            v[tot] = p * k;
+            c -= k;
+        }
+        if (c) {
+            ++tot;
+            w[tot] = a * c;
+            v[tot] = p * c;
+        }
+    }
+    for (int i = 1; i &lt;= tot; i++)
+        for (int j = V; j &gt;= w[i]; j--)
+            f[j] = max(f[j], f[j - w[i]] + v[i]);
+    cout &lt;&lt; f[V] &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(V·n log c) · 最后那段余数要单独成一组，别硬凑成 2 的幂；数组按 n*11 开。</span></footer></article><article class="cpp-example" id="ex-4-08" data-example><header class="cpp-example-head"><span class="cpp-ex-id">4-08</span><div class="cpp-ex-heading"><h3>分组背包（每组至多选一个）</h3><div class="cpp-ex-tags">分组背包 · 组内至多一件 · 循环顺序</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>有 n 组物品和一个容量为 V 的背包，第 i 组有 s_i 件物品，每组至多选一件，求容量内能获得的最大价值。1&lt;=n&lt;=100，1&lt;=V&lt;=1000，各组合计不超过 1000 件。</p><div class="cpp-label">思路</div><p>分组背包的循环顺序是“组 → 容量（倒序）→ 组内物品”。容量必须包在组内物品的外层，这样某一格 f[j] 在本组内只会被一件物品更新，天然满足“每组至多选一件”。若把物品放到容量外层，同组两件会被先后选中，答案偏大。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 1005;
+int n, V, s, w[N];
+long long v[N], f[N];
+
+int main() {
+    cin &gt;&gt; n &gt;&gt; V;
+    for (int g = 1; g &lt;= n; g++) {
+        cin &gt;&gt; s;
+        for (int i = 1; i &lt;= s; i++)
+            cin &gt;&gt; w[i] &gt;&gt; v[i];
+        for (int j = V; j &gt;= 0; j--)
+            for (int i = 1; i &lt;= s; i++)
+                if (j &gt;= w[i])
+                    f[j] = max(f[j], f[j - w[i]] + v[i]);
+    }
+    cout &lt;&lt; f[V] &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(V·总件数) · 容量倒序且必须在组内物品外层，这是与 01 背包唯一的区别。</span></footer></article><article class="cpp-example" id="ex-4-09" data-example><header class="cpp-example-head"><span class="cpp-ex-id">4-09</span><div class="cpp-ex-heading"><h3>二维费用背包（两个容量维度）</h3><div class="cpp-ex-tags">二维费用背包 · 体积与载重 · 双重倒序</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>有 n 件物品，第 i 件占体积 w_i、重量 m_i、价值 v_i。背包容量 V、最大载重 M，每件最多取一次，求最大价值。1&lt;=n&lt;=100，1&lt;=V,M&lt;=200。</p><div class="cpp-label">思路</div><p>费用从一个维度变成两个：f[j][k] 表示体积不超过 j、重量不超过 k 的最大价值。转移依然只有选与不选，但 j 和 k 都依赖更小的下标，因此两个维度必须同时倒序枚举，才能保证读到的都是“还没考虑当前物品”的旧状态。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 205;
+int n, V, M, w[N], m[N];
+long long v[N], f[N][N];
+
+int main() {
+    cin &gt;&gt; n &gt;&gt; V &gt;&gt; M;
+    for (int i = 1; i &lt;= n; i++)
+        cin &gt;&gt; w[i] &gt;&gt; m[i] &gt;&gt; v[i];
+    for (int i = 1; i &lt;= n; i++)
+        for (int j = V; j &gt;= w[i]; j--)
+            for (int k = M; k &gt;= m[i]; k--)
+                f[j][k] = max(f[j][k], f[j - w[i]][k - m[i]] + v[i]);
+    cout &lt;&lt; f[V][M] &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(nVM) · 两个费用维度都要倒序，只倒一个等于允许重复选；数组按 (V+1)*(M+1) 开。</span></footer></article><article class="cpp-example" id="ex-4-10" data-example><header class="cpp-example-head"><span class="cpp-ex-id">4-10</span><div class="cpp-ex-heading"><h3>区间 DP·石子合并（断点枚举、环形）</h3><div class="cpp-ex-tags">区间 DP · 石子合并 · 断点枚举 · 断环成链</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>n 堆石子围成一圈，每次只能合并相邻两堆，代价为这两堆石子数之和，求合并成一堆的最小总代价。1&lt;=n&lt;=200，每堆不超过 1000。</p><div class="cpp-label">思路</div><p>f[l][r] 表示把 l..r 合并成一堆的最小代价。最后一次合并一定在某个断点 k 处把区间切成两半，于是枚举 k 取最小，再加上整段的和。枚举顺序必须按区间长度从小到大，两个子区间才已经算好。环形问题把数组复制一份接到后面，答案为长度为 n 的所有窗口中的最小值。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 405;
+int n, a[N], s[N], f[N][N];
+
+int main() {
+    cin &gt;&gt; n;
+    for (int i = 1; i &lt;= n; i++) {
+        cin &gt;&gt; a[i];
+        a[i + n] = a[i];
+    }
+    for (int i = 1; i &lt;= 2 * n; i++)
+        s[i] = s[i - 1] + a[i];
+    memset(f, 0x3f, sizeof f);
+    for (int i = 1; i &lt;= 2 * n; i++)
+        f[i][i] = 0;
+    for (int len = 2; len &lt;= n; len++)
+        for (int l = 1; l + len - 1 &lt;= 2 * n; l++) {
+            int r = l + len - 1;
+            for (int k = l; k &lt; r; k++)
+                f[l][r] = min(f[l][r], f[l][k] + f[k + 1][r] + s[r] - s[l - 1]);
+        }
+    int ans = INT_MAX;
+    for (int i = 1; i &lt;= n; i++)
+        ans = min(ans, f[i][i + n - 1]);
+    cout &lt;&lt; ans &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n^3) · 断环成链后数组开 2n；答案在 f[i][i+n-1] 里取 min，不是 f[1][n]。</span></footer></article><article class="cpp-example" id="ex-4-11" data-example><header class="cpp-example-head"><span class="cpp-ex-id">4-11</span><div class="cpp-ex-heading"><h3>区间 DP·回文与调度（回文子序列、区间调度辨析）</h3><div class="cpp-ex-tags">回文子序列 · 区间 DP 枚举顺序 · 区间调度辨析</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定一个只含小写字母的字符串 s，求它的最长回文子序列长度，子序列不要求连续。1&lt;=|s|&lt;=1000。</p><div class="cpp-label">思路</div><p>f[l][r] 表示 s[l..r] 中最长回文子序列的长度。两端字符相同就同时收进回文，从去掉两端的子区间加二；不同则至少丢一端，取 max(f[l][r-1],f[l+1][r])。按区间长度递增枚举，子区间一定先算好。顺带辨析：只求最多不交区间的区间调度按右端点贪心；带权区间调度是排序后线性 DP，都不是区间 DP。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 1005;
+char s[N];
+int f[N][N];
+
+int main() {
+    cin &gt;&gt; (s + 1);
+    int n = strlen(s + 1);
+    for (int i = 1; i &lt;= n; i++)
+        f[i][i] = 1;
+    for (int len = 2; len &lt;= n; len++)
+        for (int l = 1; l + len - 1 &lt;= n; l++) {
+            int r = l + len - 1;
+            if (s[l] == s[r])
+                f[l][r] = f[l + 1][r - 1] + 2;
+            else
+                f[l][r] = max(f[l][r - 1], f[l + 1][r]);
+        }
+    cout &lt;&lt; f[1][n] &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n^2) · 单字符先置 1；长度为 2 时 f[l+1][r-1] 落到 f[l+1][l]，靠全局 0 兜住，不要越界。</span></footer></article><article class="cpp-example" id="ex-4-12" data-example><header class="cpp-example-head"><span class="cpp-ex-id">4-12</span><div class="cpp-ex-heading"><h3>树形 DP（没有上司的舞会、选/不选）</h3><div class="cpp-ex-tags">树形 DP · 选与不选 · 后序 DFS · 邻接表</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>n 个人组成一棵以老板为根的管理树，每人有一个快乐值，直接上司参加舞会则其下属不能参加，求最大快乐值之和。1&lt;=n&lt;=6000，0&lt;=快乐值&lt;=10000。</p><div class="cpp-label">思路</div><p>f[u][0] 和 f[u][1] 分别表示 u 不参加、参加时以 u 为根的子树能得到的最大快乐。u 参加时儿子只能不参加，直接累加 f[v][0]；u 不参加时儿子来不来都行，累加 max(f[v][0],f[v][1])。状态只沿父子边传递，后序 DFS 一遍即可。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 6005;
+int n, rt, head[N], nxt[N], to[N], tot;
+long long h[N], f[N][2];
+bool son[N];
+
+void dfs(int u) {
+    f[u][1] = h[u];
+    for (int e = head[u]; e; e = nxt[e]) {
+        int v = to[e];
+        dfs(v);
+        f[u][0] += max(f[v][0], f[v][1]);
+        f[u][1] += f[v][0];
+    }
+}
+
+int main() {
+    cin &gt;&gt; n;
+    for (int i = 1; i &lt;= n; i++)
+        cin &gt;&gt; h[i];
+    for (int i = 1; i &lt; n; i++) {
+        int l, k;
+        cin &gt;&gt; l &gt;&gt; k;
+        ++tot;
+        to[tot] = l;
+        nxt[tot] = head[k];
+        head[k] = tot;
+        son[l] = 1;
+    }
+    for (int i = 1; i &lt;= n; i++)
+        if (!son[i])
+            rt = i;
+    dfs(rt);
+    cout &lt;&lt; max(f[rt][0], f[rt][1]) &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n) · 答案取 max(f[root][0],f[root][1])；根是唯一没有上司的点，快乐值用 long long。</span></footer></article><article class="cpp-example" id="ex-4-13" data-example><header class="cpp-example-head"><span class="cpp-ex-id">4-13</span><div class="cpp-ex-heading"><h3>树的直径（两次 DFS、树形 DP）</h3><div class="cpp-ex-tags">树的直径 · 两次 DFS · 树形 DP · 带权边</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定一棵 n 个点的带权树，求任意两点间距离的最大值，即树的直径。1&lt;=n&lt;=100000，边权不超过 1e9。</p><div class="cpp-label">思路</div><p>从任意点出发找到离它最远的点 p，再从 p 出发搜到的最远距离就是直径。依据是树上离某点最远的点一定是直径的一个端点，所以第一次 DFS 会落在端点上。也可以一次树形 DP：以每个点为最高点，把儿子返回的最长和次长链相加取最大。两次 DFS 要求边权非负。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 100005;
+int n, head[N], nxt[N * 2], to[N * 2], tot, st[N], par[N];
+long long w[N * 2], dis[N];
+
+void add(int u, int v, long long c) {
+    ++tot;
+    to[tot] = v;
+    w[tot] = c;
+    nxt[tot] = head[u];
+    head[u] = tot;
+}
+
+void dfs(int s) {
+    int top = 0;
+    st[++top] = s;
+    par[s] = 0;
+    dis[s] = 0;
+    while (top) {
+        int u = st[top--];
+        for (int e = head[u]; e; e = nxt[e]) {
+            int v = to[e];
+            if (v == par[u])
+                continue;
+            par[v] = u;
+            dis[v] = dis[u] + w[e];
+            st[++top] = v;
+        }
+    }
+}
+
+int main() {
+    cin &gt;&gt; n;
+    for (int i = 1; i &lt; n; i++) {
+        int a, b;
+        long long c;
+        cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;
+        add(a, b, c);
+        add(b, a, c);
+    }
+    dfs(1);
+    int p = 1;
+    for (int i = 2; i &lt;= n; i++)
+        if (dis[i] &gt; dis[p])
+            p = i;
+    dfs(p);
+    long long ans = 0;
+    for (int i = 1; i &lt;= n; i++)
+        ans = max(ans, dis[i]);
+    cout &lt;&lt; ans &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n) · 用数组栈代替递归，链状树不会爆栈；两次 DFS 只在非负权下成立。</span></footer></article><article class="cpp-example" id="ex-4-14" data-example><header class="cpp-example-head"><span class="cpp-ex-id">4-14</span><div class="cpp-ex-heading"><h3>状压 DP·TSP（旅行商、dist[mask][i]）</h3><div class="cpp-ex-tags">状压 DP · 旅行商 TSP · mask 枚举 · 回路</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>n 个城市两两之间的距离已知，从 0 号城市出发，每个城市恰好访问一次再回到 0 号，求最小总路程。1&lt;=n&lt;=16，距离不超过 10000。</p><div class="cpp-label">思路</div><p>把“已访问哪些城市”压成二进制 mask，f[mask][i] 表示走过 mask 中这些城市、最后停在 i 的最小路程。转移枚举下一个没去过的城市 j，用当前状态松弛它。初值 f[1][0]=0，其余为 INF。最终答案是全集状态下加回 0 号城市那段距离的最小值，别忘了回家。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 16, INF = 0x3f3f3f3f;
+int n, a[N][N], f[1 &lt;&lt; N][N];
+
+int main() {
+    cin &gt;&gt; n;
+    for (int i = 0; i &lt; n; i++)
+        for (int j = 0; j &lt; n; j++)
+            cin &gt;&gt; a[i][j];
+    memset(f, 0x3f, sizeof f);
+    f[1][0] = 0;
+    for (int m = 1; m &lt; (1 &lt;&lt; n); m++)
+        for (int i = 0; i &lt; n; i++) {
+            if (!(m &gt;&gt; i &amp; 1) || f[m][i] == INF)
+                continue;
+            for (int j = 0; j &lt; n; j++)
+                if (!(m &gt;&gt; j &amp; 1))
+                    f[m | 1 &lt;&lt; j][j] = min(f[m | 1 &lt;&lt; j][j], f[m][i] + a[i][j]);
+        }
+    int ans = INF;
+    for (int i = 0; i &lt; n; i++)
+        ans = min(ans, f[(1 &lt;&lt; n) - 1][i] + a[i][0]);
+    cout &lt;&lt; ans &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(2^n·n^2) · 只从包含 i 的 mask 转移；漏加 a[i][0] 得到的是哈密顿路径不是回路。</span></footer></article><article class="cpp-example" id="ex-4-15" data-example><header class="cpp-example-head"><span class="cpp-ex-id">4-15</span><div class="cpp-ex-heading"><h3>状压 DP·棋盘（互不侵犯、行内合法）</h3><div class="cpp-ex-tags">状压 DP · 互不侵犯 · 行内合法 · 相邻判定</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>在 n×n 的棋盘上放 k 个国王，任意两个国王不能相邻（含斜对角），求方案数。1&lt;=n&lt;=9，0&lt;=k&lt;=n*n。</p><div class="cpp-label">思路</div><p>一行的摆法就是一个 0 到 2^n-1 的二进制数，行内合法指没有相邻的两个 1。f[r][s][k] 表示第 r 行摆成 s、前 r 行共 k 个国王的方案数，转移枚举上一行 t，要求上下、左上、右上三处都不冲突。先把行内合法的行筛出来，状态数从 512 降到几十个。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 10;
+int n, K, m, ok[1 &lt;&lt; N], pc[1 &lt;&lt; N];
+long long f[N][1 &lt;&lt; N][N * N];
+
+int main() {
+    cin &gt;&gt; n &gt;&gt; K;
+    for (int s = 0; s &lt; (1 &lt;&lt; n); s++)
+        if (!(s &amp; (s &lt;&lt; 1))) {
+            ok[++m] = s;
+            pc[m] = __builtin_popcount(s);
+            f[1][m][pc[m]] = 1;
+        }
+    for (int r = 2; r &lt;= n; r++)
+        for (int i = 1; i &lt;= m; i++)
+            for (int j = 1; j &lt;= m; j++) {
+                int a = ok[i], b = ok[j];
+                if ((a &amp; b) || (a &amp; (b &lt;&lt; 1)) || (b &amp; (a &lt;&lt; 1)))
+                    continue;
+                for (int k = pc[i]; k &lt;= K; k++)
+                    f[r][i][k] += f[r - 1][j][k - pc[i]];
+            }
+    long long ans = 0;
+    for (int i = 1; i &lt;= m; i++)
+        ans += f[n][i][K];
+    cout &lt;&lt; ans &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n·S^2·k) · 三处冲突判定缺一不可；方案数用 long long，k 从本行人数起枚举。</span></footer></article><article class="cpp-example" id="ex-4-16" data-example><header class="cpp-example-head"><span class="cpp-ex-id">4-16</span><div class="cpp-ex-heading"><h3>数位 DP（不要 62、limit/lead）</h3><div class="cpp-ex-tags">数位 DP · 不要 62 · limit 与 lead · 记忆化搜索</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>求区间 [L,R] 中不含数字 4、也不含连续子串 62 的整数个数。1&lt;=L&lt;=R&lt;=1e9。</p><div class="cpp-label">思路</div><p>把询问拆成 count(R) 减 count(L-1)，再从高位到低位逐位填数。dfs 记录剩余位数、上一位是否为 6、是否贴着上界 limit、是否还在填前导零 lead。没有 limit 时答案只与位数和 six 有关，可以记忆化；贴边的那条链每个分支唯一，存了反而错。遇到 4 或 6 后接 2 直接跳过。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 15;
+int a[N];
+long long f[N][2];
+
+long long dfs(int pos, int six, int limit, int lead) {
+    if (pos == 0)
+        return 1;
+    if (!limit &amp;&amp; !lead &amp;&amp; f[pos][six] != -1)
+        return f[pos][six];
+    int up = limit ? a[pos] : 9;
+    long long res = 0;
+    for (int d = 0; d &lt;= up; d++) {
+        if (d == 4 || (six &amp;&amp; d == 2))
+            continue;
+        res += dfs(pos - 1, d == 6, limit &amp;&amp; d == up, lead &amp;&amp; d == 0);
+    }
+    if (!limit &amp;&amp; !lead)
+        f[pos][six] = res;
+    return res;
+}
+
+long long solve(long long x) {
+    if (x &lt; 0)
+        return 0;
+    int n = 0;
+    while (x) {
+        a[++n] = x % 10;
+        x /= 10;
+    }
+    return dfs(n, 0, 1, 1);
+}
+
+int main() {
+    long long L, R;
+    cin &gt;&gt; L &gt;&gt; R;
+    memset(f, -1, sizeof f);
+    cout &lt;&lt; solve(R) - solve(L - 1) &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(位数·2·10) · 只记忆化非 limit 状态；lead 为真时前导零不能当成数字参与判定。</span></footer></article><div class="cpp-empty" data-filter-empty>没有匹配的例题，换个关键词试试。</div></section><aside class="cpp-pitfalls"><div class="cpp-label">PITFALLS</div><h2>本模块易错点</h2><ul class="cpp-pitfall-list"><li>01 背包正序枚举容量，当成完全背包</li><li>最大子段和初值取 0，全负数时答案错</li><li>区间 DP 不按区间长度从小到大枚举</li><li>数位 DP 把 limit=1 的状态也记忆化</li><li>树形 DP 选父亲时儿子还能选，转移写反</li></ul></aside><nav class="cpp-pager" aria-label="模块翻页"><a href="module-03.html"><small>← 上一站</small><strong>模块 03 · 搜索</strong></a><a class="cpp-pager-next" href="module-05.html"><small>下一站 →</small><strong>模块 05 · 图论</strong></a></nav>
+</div>
+</main>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="返回顶部">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+</button>
+</body>
+</html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模块 01 基础语法与 STL · SIIU C++ 算法一本通</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="flat.css">
+    <script src="main.js"></script>
+    <script src="cpp.js" defer></script>
+</head>
+<body class="cpp-page">
+<script>
+    // 立即恢复，无闪烁
+    if (localStorage.getItem('sidebarCollapsed') === '1') {
+        document.body.classList.add('sidebar-collapsed');
+    }
+</script>
+<aside class="sidebar" id="sidebar"><div class="sidebar-header"><button class="toggle-btn" onclick="toggleSidebar()"><img src="menu.svg" alt="菜单"></button><span class="logo-text" onclick="toggleSidebar()">SIIU</span><span class="system-time" id="systemTime"></span></div><nav class="sidebar-nav"><ul><li><a href="index.html"><img src="cpp.svg" class="nav-icon" alt=""><span class="nav-text">C++ 一本通</span></a></li><li><a href="stl.html"><img src="stl.svg" class="nav-icon" alt=""><span class="nav-text">STL 三件套</span></a></li><li><a href="lab.html"><img src="lab.svg" class="nav-icon" alt=""><span class="nav-text">STL 实验室</span></a></li><li class="cpp-nav-label">12 个模块</li><li class="active"><a href="module-01.html"><img src="01.svg" class="nav-icon" alt=""><span class="nav-text">01 语法与 STL</span></a></li><li><a href="module-02.html"><img src="02.svg" class="nav-icon" alt=""><span class="nav-text">02 基础算法</span></a></li><li><a href="module-03.html"><img src="03.svg" class="nav-icon" alt=""><span class="nav-text">03 搜索</span></a></li><li><a href="module-04.html"><img src="04.svg" class="nav-icon" alt=""><span class="nav-text">04 动态规划</span></a></li><li><a href="module-05.html"><img src="05.svg" class="nav-icon" alt=""><span class="nav-text">05 图论</span></a></li><li><a href="module-06.html"><img src="06.svg" class="nav-icon" alt=""><span class="nav-text">06 数据结构</span></a></li><li><a href="module-07.html"><img src="07.svg" class="nav-icon" alt=""><span class="nav-text">07 数学</span></a></li><li><a href="module-08.html"><img src="08.svg" class="nav-icon" alt=""><span class="nav-text">08 计算几何</span></a></li><li><a href="module-09.html"><img src="09.svg" class="nav-icon" alt=""><span class="nav-text">09 杂项</span></a></li><li><a href="module-10.html"><img src="10.svg" class="nav-icon" alt=""><span class="nav-text">10 常考题型</span></a></li><li><a href="module-11.html"><img src="11.svg" class="nav-icon" alt=""><span class="nav-text">11 竞赛技巧</span></a></li><li><a href="module-12.html"><img src="12.svg" class="nav-icon" alt=""><span class="nav-text">12 模板清单</span></a></li></ul></nav><div class="sidebar-footer"><p>&copy; 2027</p><p>ωγτ</p></div></aside>
+<button class="expand-btn" id="expandBtn" onclick="toggleSidebar()">
+    <img src="menu.svg" alt="展开">
+</button>
+<main class="main-content" id="mainContent">
+<div class="cpp-shell">
+<header class="cpp-page-head"><span class="cpp-eyebrow">MODULE 01 / FOUNDATION &amp; STL</span><div class="cpp-page-title-row"><img class="cpp-page-icon" src="01.svg" alt=""><div><h1 class="cpp-title">基础语法与 STL</h1><div class="cpp-page-meta">13 道例题  ·  ★★★★★</div></div></div><p class="cpp-lead">模块 1 是全书地基：输入输出决定程序能否跑通，分支循环与数组决定写得对不对，STL 容器和算法决定写得快不快。蓝桥杯前四题几乎全靠这些工具在十几分钟内落地，练熟它们，后面才有力气谈算法。</p><div class="cpp-must"><span class="cpp-label">必会</span><div class="cpp-chip-list"><span class="cpp-chip">cin/cout 与 getline 整行读入</span><span class="cpp-chip">vector 与 pair 组织数据</span><span class="cpp-chip">stack / queue 选择容器</span><span class="cpp-chip">sort 多关键字排序</span><span class="cpp-chip">lower_bound 求下标</span></div></div><div class="cpp-note">本模块 13 道例题全部按 C++17 / STL 写法重排：优先用 <code>vector</code>、<code>string</code>、<code>stack</code>、<code>queue</code> 与 <code>pair</code>，不再手工管理静态数组上限。默认省略 <code>#include &lt;bits/stdc++.h&gt;</code> 与 <code>using namespace std;</code>。</div><div class="cpp-actions" style="margin-top:16px;"><a class="cpp-btn cpp-btn-primary" href="lab.html?autoplay=1">用实验室跑一遍 →</a><a class="cpp-btn" href="stl.html">STL 三件套</a><a class="cpp-btn cpp-btn-quiet" href="stl.html#migration">C 风格 → C++</a></div></header><section class="cpp-section" id="examples"><div class="cpp-section-head"><div><span class="cpp-eyebrow">WORKED EXAMPLES</span><h2 class="cpp-section-title">例题</h2></div><span class="cpp-chip">13 道</span></div><div class="cpp-ex-index"><span class="cpp-label">本模块例题</span><div class="cpp-chip-list"><a class="cpp-chip" href="#ex-1-01">1-01</a><a class="cpp-chip" href="#ex-1-02">1-02</a><a class="cpp-chip" href="#ex-1-03">1-03</a><a class="cpp-chip" href="#ex-1-04">1-04</a><a class="cpp-chip" href="#ex-1-05">1-05</a><a class="cpp-chip" href="#ex-1-06">1-06</a><a class="cpp-chip" href="#ex-1-07">1-07</a><a class="cpp-chip" href="#ex-1-08">1-08</a><a class="cpp-chip" href="#ex-1-09">1-09</a><a class="cpp-chip" href="#ex-1-10">1-10</a><a class="cpp-chip" href="#ex-1-11">1-11</a><a class="cpp-chip" href="#ex-1-12">1-12</a><a class="cpp-chip" href="#ex-1-13">1-13</a></div></div><div class="cpp-filter"><label for="exFilter">筛选本模块</label><input id="exFilter" type="search" placeholder="输入关键词，例如 vector / 二分 / 排序" data-example-filter autocomplete="off"><span class="cpp-filter-count" data-filter-count>13 / 13</span></div><article class="cpp-example" id="ex-1-01" data-example><header class="cpp-example-head"><span class="cpp-ex-id">1-01</span><div class="cpp-ex-heading"><h3>输入输出与整行读入</h3><div class="cpp-ex-tags">cin/cout · getline · ignore</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>第一行一个整数 n（1&lt;=n&lt;=100），接下来 n 行，每行一个可能含空格的字符串（行长不超过 1000，总长不超过 1e5）。对每行输出它的长度与原内容，中间用冒号隔开。</p><div class="cpp-label">思路</div><p>cin &gt;&gt; 读到空白就停，整行要用 getline；读完 n 后换行符还留在缓冲区，用 cin.ignore(numeric_limits&lt;streamsize&gt;::max(), '\n') 清到行尾。输出直接交给 cout，string 不需要 c_str()，也省掉格式串和类型转换。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n;
+    cin &gt;&gt; n;
+    cin.ignore(numeric_limits&lt;streamsize&gt;::max(), '\n');
+
+    string s;
+    while (n--) {
+        getline(cin, s);
+        cout &lt;&lt; s.size() &lt;&lt; ':' &lt;&lt; s &lt;&lt; '\n';
+    }
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(总长) · 忘记 ignore 时，第一次 getline 会读到空串。</span></footer></article><article class="cpp-example" id="ex-1-02" data-example><header class="cpp-example-head"><span class="cpp-ex-id">1-02</span><div class="cpp-ex-heading"><h3>分支、循环与 vector</h3><div class="cpp-ex-tags">if-else · switch · vector · range-for</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>第一行 n,m（1&lt;=n,m&lt;=100），随后 n 行每行 m 个 0~100 的整数。先输出一行 n 个字符：第 i 行平均分（向下取整）&gt;=90 为 A，&gt;=80 为 B，&gt;=70 为 C，&gt;=60 为 D，其余 E；再读若干行，每行一个 k（1&lt;=k&lt;=n），输出第 k 行的等级，读到 0 结束。</p><div class="cpp-label">思路</div><p>用 vector&lt;vector&lt;int&gt;&gt; 存二维表，每行和与等级各用一个 vector，不必预估数组上限。每读一个数就顺手累加，平均分取整后除以 10 分档；等级预先放进 vector&lt;char&gt;，查询 O(1)。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>int main() {
+    int n, m;
+    cin &gt;&gt; n &gt;&gt; m;
+    vector&lt;vector&lt;int&gt;&gt; a(n, vector&lt;int&gt;(m));
+    vector&lt;int&gt; sum(n);
+
+    for (int i = 0; i &lt; n; ++i) {
+        for (int j = 0; j &lt; m; ++j) {
+            cin &gt;&gt; a[i][j];
+            sum[i] += a[i][j];
+        }
+    }
+
+    vector&lt;char&gt; grade(n);
+    for (int i = 0; i &lt; n; ++i) {
+        int v = sum[i] / m;
+        switch (v / 10) {
+            case 10:
+            case 9:
+                grade[i] = 'A';
+                break;
+            case 8:
+                grade[i] = 'B';
+                break;
+            case 7:
+                grade[i] = 'C';
+                break;
+            case 6:
+                grade[i] = 'D';
+                break;
+            default:
+                grade[i] = 'E';
+        }
+    }
+
+    for (char g : grade)
+        cout &lt;&lt; g;
+    cout &lt;&lt; '\n';
+
+    int k;
+    do {
+        cin &gt;&gt; k;
+        if (k &gt;= 1 &amp;&amp; k &lt;= n)
+            cout &lt;&lt; grade[k - 1] &lt;&lt; '\n';
+    } while (k != 0);
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(nm + q) · 平均分 100 时 v/10 为 10，漏写 case 10 会掉进 default。</span></footer></article><article class="cpp-example" id="ex-1-03" data-example><header class="cpp-example-head"><span class="cpp-ex-id">1-03</span><div class="cpp-ex-heading"><h3>string 常用操作</h3><div class="cpp-ex-tags">substr · find · size_t</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>第一行一个只含小写字母的字符串 s（1&lt;=|s|&lt;=1e5），第二行两个整数 l,r（0&lt;=l&lt;=r&lt;|s|），第三行一个非空子串 t（|t|&lt;=100）。输出三行：s 的长度、s[l..r] 这一段、t 在 s 中出现的次数与第一次出现的下标（下标从 0 起，不存在输出 -1）。</p><div class="cpp-label">思路</div><p>substr 的第二个参数是长度，不是右端点，所以写 r-l+1。find 返回 size_t，用 string::npos 作哨兵，别把它和 int 混比；记录答案时再转成 int。计数时从 p+1 继续找，重叠出现才不会漏。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>int main() {
+    string s, t;
+    int l, r;
+    cin &gt;&gt; s &gt;&gt; l &gt;&gt; r &gt;&gt; t;
+
+    cout &lt;&lt; s.size() &lt;&lt; '\n';
+    cout &lt;&lt; s.substr(l, r - l + 1) &lt;&lt; '\n';
+
+    int count = 0, first = -1;
+    size_t p = s.find(t);
+    while (p != string::npos) {
+        if (first &lt; 0)
+            first = (int)p;
+        ++count;
+        p = s.find(t, p + 1);
+    }
+    cout &lt;&lt; count &lt;&lt; ' ' &lt;&lt; first &lt;&lt; '\n';
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(|s||t|) · npos 是 size_t 的哨兵，用 int 存下标时才转。</span></footer></article><article class="cpp-example" id="ex-1-04" data-example><header class="cpp-example-head"><span class="cpp-ex-id">1-04</span><div class="cpp-ex-heading"><h3>函数与递归</h3><div class="cpp-ex-tags">引用参数 · long long · vector</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>第一行 n（1&lt;=n&lt;=20），第二行 n 个整数（|a_i|&lt;=1e9）。输出三个数：全部元素之和、最大值、n 的阶乘。</p><div class="cpp-label">思路</div><p>递归要带回两个结果时，返回值只能给一个；用引用参数直接改写调用者的变量，一次遍历拿齐和与最大值。n! 必须用 long long，13! 已经超出 int。遍历用 vector，函数用 const vector&lt;long long&gt;&amp; 避免复制。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>void scan(const vector&lt;long long&gt;&amp; a, int i, long long&amp; sum, long long&amp; mx) {
+    if (i == (int)a.size())
+        return;
+    sum += a[i];
+    mx = max(mx, a[i]);
+    scan(a, i + 1, sum, mx);
+}
+
+long long factorial(int n) {
+    return n &lt;= 1 ? 1LL : 1LL * n * factorial(n - 1);
+}
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    vector&lt;long long&gt; a(n);
+    for (long long&amp; x : a)
+        cin &gt;&gt; x;
+
+    long long sum = 0;
+    long long mx = numeric_limits&lt;long long&gt;::min();
+    scan(a, 0, sum, mx);
+    cout &lt;&lt; sum &lt;&lt; ' ' &lt;&lt; mx &lt;&lt; ' ' &lt;&lt; factorial(n) &lt;&lt; '\n';
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n) · 阶乘用 long long；引用参数前漏写 &amp;，调用者的值不会变。</span></footer></article><article class="cpp-example" id="ex-1-05" data-example><header class="cpp-example-head"><span class="cpp-ex-id">1-05</span><div class="cpp-ex-heading"><h3>vector / pair / tuple</h3><div class="cpp-ex-tags">vector&lt;tuple&gt; · pair · 结构化绑定</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>第一行一个整数 n（1&lt;=n&lt;=2e5），随后 n 行每行三个整数 x,y,z（|x|,|y|,|z|&lt;=1e4）。输出离原点最远的点的三个坐标，距离相同输出先出现的那个。</p><div class="cpp-label">思路</div><p>点用 tuple&lt;int,int,int&gt; 存进 vector，三个坐标不拆成三个数组，搬动和比较都是一个整体。最远点只比较距离平方，不开根号；距离用 long long 存，坐标放大后 x*x 会溢出 int。pair&lt;long long,int&gt; 把距离和下标绑在一起，结构化绑定直接解包。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>int main() {
+    int n;
+    cin &gt;&gt; n;
+    vector&lt;tuple&lt;int, int, int&gt;&gt; points;
+    points.reserve(n);
+    for (int i = 0; i &lt; n; ++i) {
+        int x, y, z;
+        cin &gt;&gt; x &gt;&gt; y &gt;&gt; z;
+        points.emplace_back(x, y, z);
+    }
+
+    pair&lt;long long, int&gt; best{-1, 0};
+    for (int i = 0; i &lt; n; ++i) {
+        auto [x, y, z] = points[i];
+        long long d = 1LL * x * x + 1LL * y * y + 1LL * z * z;
+        if (d &gt; best.first)
+            best = {d, i};
+    }
+
+    auto [x, y, z] = points[best.second];
+    cout &lt;&lt; x &lt;&lt; ' ' &lt;&lt; y &lt;&lt; ' ' &lt;&lt; z &lt;&lt; '\n';
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n) · 用平方距离比较；x*x 先乘 1LL，坐标放大后会溢出 int。</span></footer></article><article class="cpp-example" id="ex-1-06" data-example><header class="cpp-example-head"><span class="cpp-ex-id">1-06</span><div class="cpp-ex-heading"><h3>stack 与 queue</h3><div class="cpp-ex-tags">stack · queue · 容器语义</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>输入 n,m（1&lt;=m&lt;=n&lt;=2000）。n 个人编号 1..n 围成一圈，从 1 号开始报数，报到 m 的人出列，下一个人重新从 1 报数，直到所有人出列。按出列顺序的逆序输出 n 个编号，空格分隔。</p><div class="cpp-label">思路</div><p>报数出列天然是先进先出：把队首的人移到队尾算作跳过，重复 m-1 次后队首正好是第 m 个出列的人。题目要求逆序输出，于是出列时压栈、最后弹栈，栈把顺序自动翻过来，比存数组再倒着扫更贴合容器的语义。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>int main() {
+    int n, m;
+    cin &gt;&gt; n &gt;&gt; m;
+
+    queue&lt;int&gt; q;
+    for (int i = 1; i &lt;= n; ++i)
+        q.push(i);
+
+    stack&lt;int&gt; st;
+    while (!q.empty()) {
+        for (int i = 1; i &lt; m; ++i) {
+            q.push(q.front());
+            q.pop();
+        }
+        st.push(q.front());
+        q.pop();
+    }
+
+    while (!st.empty()) {
+        cout &lt;&lt; st.top() &lt;&lt; ' ';
+        st.pop();
+    }
+    cout &lt;&lt; '\n';
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(nm) · queue 只能访问 front，逆序输出靠栈而不是再存数组。</span></footer></article><article class="cpp-example" id="ex-1-07" data-example><header class="cpp-example-head"><span class="cpp-ex-id">1-07</span><div class="cpp-ex-heading"><h3>deque 与 priority_queue</h3><div class="cpp-ex-tags">deque · priority_queue · 懒删除</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>第一行 q（1&lt;=q&lt;=2e5）。随后 q 行操作：1 x 放队尾，2 x 放队头，3 弹出队首，4 弹出队尾，5 输出当前最大值（空则 -1）。所有 x 互不相同且 1&lt;=x&lt;=1e5，操作 3 和 4 只在队列非空时出现。</p><div class="cpp-label">思路</div><p>两端增删是 deque 的看家本领，push_front 和 pop_back 都是 O(1)，vector 做不到。最大值用 priority_queue 另存一份，但它不能删任意元素：弹出首尾时只把标记位清 0，问最大值时再把堆顶的无效元素扔掉，每个元素最多被扔一次，总复杂度仍是 O(q log q)。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>int main() {
+    int q;
+    cin &gt;&gt; q;
+
+    deque&lt;int&gt; dq;
+    priority_queue&lt;int&gt; pq;
+    vector&lt;char&gt; alive(100001, 0);
+
+    while (q--) {
+        int op;
+        cin &gt;&gt; op;
+
+        if (op == 1 || op == 2) {
+            int x;
+            cin &gt;&gt; x;
+            if (op == 1)
+                dq.push_back(x);
+            else
+                dq.push_front(x);
+            alive[x] = 1;
+            pq.push(x);
+        } else if (op == 3) {
+            alive[dq.front()] = 0;
+            dq.pop_front();
+        } else if (op == 4) {
+            alive[dq.back()] = 0;
+            dq.pop_back();
+        } else {
+            while (!pq.empty() &amp;&amp; !alive[pq.top()])
+                pq.pop();
+            cout &lt;&lt; (pq.empty() ? -1 : pq.top()) &lt;&lt; '\n';
+        }
+    }
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(q log q) · 堆不会自动删旧值，靠 vector&lt;char&gt; 标记位懒删除，别找 erase。</span></footer></article><article class="cpp-example" id="ex-1-08" data-example><header class="cpp-example-head"><span class="cpp-ex-id">1-08</span><div class="cpp-ex-heading"><h3>set 与 map</h3><div class="cpp-ex-tags">set · map · 有序</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>第一行 n（1&lt;=n&lt;=1e5），第二行 n 个整数 a_i（1&lt;=a_i&lt;=1e9）。输出三行：不同数值的个数；最小值与最大值；出现次数最多的数值及其次数（并列取较小者）。</p><div class="cpp-label">思路</div><p>map 的 key 天然升序，扫一遍就是有序序列，不必再 sort；set 负责去重，begin() 和 rbegin() 直接给最小与最大。单次插入、查找 O(log n)，n=1e5 大约 1.7e6 次比较，比手写平衡树省事。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>int main() {
+    int n;
+    cin &gt;&gt; n;
+    map&lt;int, int&gt; mp;
+    for (int i = 0; i &lt; n; ++i) {
+        int x;
+        cin &gt;&gt; x;
+        ++mp[x];
+    }
+
+    set&lt;int&gt; st;
+    int bestValue = 0, bestCount = 0;
+    for (const auto&amp; [value, count] : mp) {
+        st.insert(value);
+        if (count &gt; bestCount) {
+            bestCount = count;
+            bestValue = value;
+        }
+    }
+
+    cout &lt;&lt; st.size() &lt;&lt; '\n';
+    cout &lt;&lt; *st.begin() &lt;&lt; ' ' &lt;&lt; *st.rbegin() &lt;&lt; '\n';
+    cout &lt;&lt; bestValue &lt;&lt; ' ' &lt;&lt; bestCount &lt;&lt; '\n';
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n log n) · mp[x] 会插入新 key，判存在要用 count 或 find。</span></footer></article><article class="cpp-example" id="ex-1-09" data-example><header class="cpp-example-head"><span class="cpp-ex-id">1-09</span><div class="cpp-ex-heading"><h3>unordered_set 与 unordered_map</h3><div class="cpp-ex-tags">哈希 · unordered_map · unordered_set</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>第一行 n 与 target（1&lt;=n&lt;=2e5，|target|&lt;=2e9），第二行 n 个整数 a_i（|a_i|&lt;=1e9，可重复）。输出不同数值的个数，以及满足 i&lt;j 且 a_i+a_j=target 的下标对数。</p><div class="cpp-label">思路</div><p>两数之和用哈希表从 O(n^2) 降到 O(n)：扫到 x 时看 target-x 之前出现过几次，再把自己计入。计数要用 unordered_map，只判存在 unordered_set 就够；去重同样靠 unordered_set。答案最坏有 n(n-1)/2 对，必须用 long long。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>int main() {
+    int n;
+    long long target;
+    cin &gt;&gt; n &gt;&gt; target;
+
+    unordered_map&lt;long long, int&gt; cnt;
+    unordered_set&lt;long long&gt; vis;
+    long long ans = 0;
+
+    for (int i = 0; i &lt; n; ++i) {
+        long long x;
+        cin &gt;&gt; x;
+        vis.insert(x);
+        ans += cnt[target - x];
+        ++cnt[x];
+    }
+
+    cout &lt;&lt; vis.size() &lt;&lt; ' ' &lt;&lt; ans &lt;&lt; '\n';
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n) 期望 · cnt[t-x] 会插入新 key，同时数 cnt.size() 会偏大。</span></footer></article><article class="cpp-example" id="ex-1-10" data-example><header class="cpp-example-head"><span class="cpp-ex-id">1-10</span><div class="cpp-ex-heading"><h3>bitset</h3><div class="cpp-ex-tags">bitset · 整体移位 · count</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>第一行 n（1&lt;=n&lt;=1000），第二行 n 个正整数 a_i（1&lt;=a_i&lt;=1e5），保证总和不超过 1e5。输出这些数能凑出的不同整数和的个数（空集算 0）。</p><div class="cpp-label">思路</div><p>把能不能凑出某个和压缩成一串 0/1 位：第 s 位为 1 表示和 s 可达。加入 a_i 就是把整个位集左移 a_i 再或回原集合，一条语句处理完所有和，而逐个枚举状态要 S 次。n 个数、总和 1e5 时约 1.6e8 次位运算，跑得动。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>constexpr int S = 100005;
+bitset&lt;S&gt; reachable;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    reachable[0] = true;
+    for (int i = 0; i &lt; n; ++i) {
+        int x;
+        cin &gt;&gt; x;
+        reachable |= reachable &lt;&lt; x;
+    }
+    cout &lt;&lt; reachable.count() &lt;&lt; '\n';
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(nS/64) · bitset 长度必须是编译期常量，S 要大于最大可能和。</span></footer></article><article class="cpp-example" id="ex-1-11" data-example><header class="cpp-example-head"><span class="cpp-ex-id">1-11</span><div class="cpp-ex-heading"><h3>sort 与自定义排序</h3><div class="cpp-ex-tags">sort · lambda · 严格弱序</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>第一行 n（1&lt;=n&lt;=1e5），随后 n 行每行一个不含空格且互不相同的姓名（长度&lt;=10）和三科成绩（0~100）。排序规则：总分降序，总分相同按语文降序，仍相同按姓名升序。输出 n 行姓名与总分。</p><div class="cpp-label">思路</div><p>多关键字排序的本质是把比较写成先比第一关键字、相等才比下一关键字，最后用一个能区分两者的字段兜底。写成一个 lambda 最直观；若希望相等元素保持原输入顺序，再换 stable_sort。cmp 里两个元素相等必须返回 false，写成 &gt;= 会破坏严格弱序。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>struct Student {
+    string name;
+    int chinese, math, english, total;
+};
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    vector&lt;Student&gt; v(n);
+    for (auto&amp; s : v) {
+        cin &gt;&gt; s.name &gt;&gt; s.chinese &gt;&gt; s.math &gt;&gt; s.english;
+        s.total = s.chinese + s.math + s.english;
+    }
+
+    sort(v.begin(), v.end(), [](const Student&amp; a, const Student&amp; b) {
+        if (a.total != b.total)
+            return a.total &gt; b.total;
+        if (a.chinese != b.chinese)
+            return a.chinese &gt; b.chinese;
+        return a.name &lt; b.name;
+    });
+
+    for (const auto&amp; s : v) {
+        cout &lt;&lt; s.name &lt;&lt; ' ' &lt;&lt; s.total &lt;&lt; '\n';
+    }
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n log n) · cmp 必须严格弱序；相等时返回 false，写 &gt;= 可能越界崩溃。</span></footer></article><article class="cpp-example" id="ex-1-12" data-example><header class="cpp-example-head"><span class="cpp-ex-id">1-12</span><div class="cpp-ex-heading"><h3>lower_bound / upper_bound</h3><div class="cpp-ex-tags">lower_bound · upper_bound · vector</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>第一行 n 与 q（1&lt;=n,q&lt;=1e5），第二行 n 个不降的整数（|a_i|&lt;=1e9），随后 q 行每行一个整数 x。对每个 x 输出它第一次出现的下标（从 1 起）与出现次数；不存在输出 0 0。</p><div class="cpp-label">思路</div><p>手写二分怕边界，lower_bound 给第一个大于等于 x 的位置，upper_bound 给第一个大于 x 的位置，两者相减就是出现次数，差为 0 即不存在。只判存在用 binary_search 更省事，但要拿到下标只能靠这两个函数。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>int main() {
+    int n, q;
+    cin &gt;&gt; n &gt;&gt; q;
+    vector&lt;int&gt; a(n);
+    for (int&amp; x : a)
+        cin &gt;&gt; x;
+
+    while (q--) {
+        int x;
+        cin &gt;&gt; x;
+        auto l = lower_bound(a.begin(), a.end(), x);
+        auto r = upper_bound(a.begin(), a.end(), x);
+        if (l != r) {
+            cout &lt;&lt; (l - a.begin() + 1) &lt;&lt; ' ' &lt;&lt; (r - l) &lt;&lt; '\n';
+        } else {
+            cout &lt;&lt; "0 0\n";
+        }
+    }
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(q log n) · 数组必须已排序；返回的是迭代器，减去 begin() 才是下标。</span></footer></article><article class="cpp-example" id="ex-1-13" data-example><header class="cpp-example-head"><span class="cpp-ex-id">1-13</span><div class="cpp-ex-heading"><h3>unique 与全排列</h3><div class="cpp-ex-tags">unique · erase · next_permutation</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>第一行 n（1&lt;=n&lt;=1e5），第二行 n 个整数（|a_i|&lt;=1e9）。排序去重后输出元素个数、总和、最大值，再把去重结果逆序输出；随后读入 k（1&lt;=k&lt;=6），按字典序输出 1..k 的全部排列，每行一个。</p><div class="cpp-label">思路</div><p>unique 只搬走相邻的重复项，所以必须先 sort；它返回去重后的尾迭代器，再配合 erase 删除尾部空位。next_permutation 从当前排列生成下一个字典序排列，初始序列 1..k 正好升序，用 do-while 才能把第一个排列也打印出来。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>int main() {
+    int n;
+    cin &gt;&gt; n;
+    vector&lt;int&gt; a(n);
+    for (int&amp; x : a)
+        cin &gt;&gt; x;
+
+    sort(a.begin(), a.end());
+    a.erase(unique(a.begin(), a.end()), a.end());
+
+    long long sum = accumulate(a.begin(), a.end(), 0LL);
+    cout &lt;&lt; a.size() &lt;&lt; ' ' &lt;&lt; sum &lt;&lt; ' ' &lt;&lt; *max_element(a.begin(), a.end()) &lt;&lt; '\n';
+
+    reverse(a.begin(), a.end());
+    for (int i = 0; i &lt; (int)a.size(); ++i) {
+        if (i)
+            cout &lt;&lt; ' ';
+        cout &lt;&lt; a[i];
+    }
+    cout &lt;&lt; '\n';
+
+    int k;
+    cin &gt;&gt; k;
+    vector&lt;int&gt; p(k);
+    iota(p.begin(), p.end(), 1);
+    do {
+        for (int i = 0; i &lt; k; ++i) {
+            if (i)
+                cout &lt;&lt; ' ';
+            cout &lt;&lt; p[i];
+        }
+        cout &lt;&lt; '\n';
+    } while (next_permutation(p.begin(), p.end()));
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n log n + k!·k) · unique 前必须 sort；erase 掉尾迭代器之后的无用元素。</span></footer></article><div class="cpp-empty" data-filter-empty>没有匹配的例题，换个关键词试试。</div></section><aside class="cpp-pitfalls"><div class="cpp-label">PITFALLS</div><h2>本模块易错点</h2><ul class="cpp-pitfall-list"><li>cin 与 getline 混用，换行符残留会读到空串。</li><li>sort 的 cmp 写成 &gt;= 会破坏严格弱序。</li><li>unique 之前不排序，只能去掉相邻重复。</li><li>unordered 容器 O(1) 只是期望，不是最坏。</li><li>lower_bound 前忘记排序，答案无意义。</li></ul></aside><nav class="cpp-pager" aria-label="模块翻页"><a href="index.html"><small>← 上一站</small><strong>C++ 一本通首页</strong></a><a class="cpp-pager-next" href="module-02.html"><small>下一站 →</small><strong>模块 02 · 基础算法</strong></a></nav>
+</div>
+</main>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="返回顶部">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+</button>
+</body>
+</html>

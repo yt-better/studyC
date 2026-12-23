@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STL 三件套：vector / stack / pair · SIIU</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="flat.css">
+    <script src="main.js"></script>
+    <script src="cpp.js" defer></script>
+</head>
+<body class="cpp-page">
+<script>
+    // 立即恢复，无闪烁
+    if (localStorage.getItem('sidebarCollapsed') === '1') {
+        document.body.classList.add('sidebar-collapsed');
+    }
+</script>
+<aside class="sidebar" id="sidebar"><div class="sidebar-header"><button class="toggle-btn" onclick="toggleSidebar()"><img src="menu.svg" alt="菜单"></button><span class="logo-text" onclick="toggleSidebar()">SIIU</span><span class="system-time" id="systemTime"></span></div><nav class="sidebar-nav"><ul><li><a href="index.html"><img src="cpp.svg" class="nav-icon" alt=""><span class="nav-text">C++ 一本通</span></a></li><li class="active"><a href="stl.html"><img src="stl.svg" class="nav-icon" alt=""><span class="nav-text">STL 三件套</span></a></li><li><a href="lab.html"><img src="lab.svg" class="nav-icon" alt=""><span class="nav-text">STL 实验室</span></a></li><li class="cpp-nav-label">12 个模块</li><li><a href="module-01.html"><img src="01.svg" class="nav-icon" alt=""><span class="nav-text">01 语法与 STL</span></a></li><li><a href="module-02.html"><img src="02.svg" class="nav-icon" alt=""><span class="nav-text">02 基础算法</span></a></li><li><a href="module-03.html"><img src="03.svg" class="nav-icon" alt=""><span class="nav-text">03 搜索</span></a></li><li><a href="module-04.html"><img src="04.svg" class="nav-icon" alt=""><span class="nav-text">04 动态规划</span></a></li><li><a href="module-05.html"><img src="05.svg" class="nav-icon" alt=""><span class="nav-text">05 图论</span></a></li><li><a href="module-06.html"><img src="06.svg" class="nav-icon" alt=""><span class="nav-text">06 数据结构</span></a></li><li><a href="module-07.html"><img src="07.svg" class="nav-icon" alt=""><span class="nav-text">07 数学</span></a></li><li><a href="module-08.html"><img src="08.svg" class="nav-icon" alt=""><span class="nav-text">08 计算几何</span></a></li><li><a href="module-09.html"><img src="09.svg" class="nav-icon" alt=""><span class="nav-text">09 杂项</span></a></li><li><a href="module-10.html"><img src="10.svg" class="nav-icon" alt=""><span class="nav-text">10 常考题型</span></a></li><li><a href="module-11.html"><img src="11.svg" class="nav-icon" alt=""><span class="nav-text">11 竞赛技巧</span></a></li><li><a href="module-12.html"><img src="12.svg" class="nav-icon" alt=""><span class="nav-text">12 模板清单</span></a></li></ul></nav><div class="sidebar-footer"><p>&copy; 2027</p><p>ωγτ</p></div></aside>
+<button class="expand-btn" id="expandBtn" onclick="toggleSidebar()">
+    <img src="menu.svg" alt="展开">
+</button>
+<main class="main-content" id="mainContent">
+<div class="cpp-shell">
+<header class="cpp-page-head"><span class="cpp-eyebrow">STL / VECTOR · STACK · PAIR</span><div class="cpp-page-title-row"><img class="cpp-page-icon" src="stl.svg" alt=""><div><h1 class="cpp-title">先把 <span class="cpp-accent">三件套</span> 用顺手</h1><div class="cpp-page-meta">VECTOR · STACK · PAIR  /  C++17</div></div></div><p class="cpp-lead">这三个容器覆盖了蓝桥杯里最常见的数据组织：vector 管顺序和随机访问，stack 管后进先出，pair 把两个值绑成一个整体。下面不是 API 手册，而是能在题里直接落地的写法。</p><div class="cpp-note">默认省略 <code>#include &lt;bits/stdc++.h&gt;</code> 与 <code>using namespace std;</code>。想先看它们动起来，直接去 <a href="lab.html">STL 实验室</a>。</div><div class="cpp-ex-index"><span class="cpp-label">快速跳转</span><div class="cpp-chip-list"><a class="cpp-chip" href="#vector">vector</a><a class="cpp-chip" href="#stack">stack</a><a class="cpp-chip" href="#pair">pair</a><a class="cpp-chip" href="#migration">C++ 写法迁移</a></div></div></header><section class="cpp-section" id="vector"><div class="cpp-section-head"><div><span class="cpp-eyebrow">CONTAINER 01</span><h2 class="cpp-section-title">vector：能随机访问的动态数组</h2><p class="cpp-section-sub">默认选它。知道要存多少就 reserve，知道容量就 vector&lt;int&gt; a(n)；不要一上来就写 int a[N]。</p></div><a class="cpp-chip" href="module-01.html#ex-1-05">原书 1-05 / 1-12 / 1-13</a></div><p class="cpp-lead">vector 的下标访问和数组一样快，但它会自己管理内存、知道自己有多长，也能直接传给 sort、lower_bound 和 range-for。</p><div class="cpp-table-wrap"><table class="cpp-table"><thead><tr><th>操作</th><th>复杂度</th><th>说明</th></tr></thead><tbody><tr><td>v[i]</td><td>O(1)</td><td>连续存储，随机访问</td></tr><tr><td>push_back / emplace_back</td><td>均摊 O(1)</td><td>可能触发扩容并搬动，先 reserve 更稳</td></tr><tr><td>pop_back</td><td>O(1)</td><td>删除尾部</td></tr><tr><td>insert / erase 中间</td><td>O(n)</td><td>会搬动后面的元素</td></tr><tr><td>lower_bound（有序）</td><td>O(log n)</td><td>返回迭代器，不是下标</td></tr><tr><td>find（无序）</td><td>O(n)</td><td>线性查找</td></tr></tbody></table></div><div class="cpp-recipe-grid"><article class="cpp-recipe"><div class="cpp-recipe-head"><h3>先 reserve，再 push_back</h3><span class="cpp-recipe-tag">vector 01</span></div><p>已知元素个数时先 reserve，避免反复重新分配和搬动元素。</p><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>int n;
+cin &gt;&gt; n;
+
+vector&lt;int&gt; a;
+a.reserve(n);
+for (int i = 0; i &lt; n; ++i) {
+    int x;
+    cin &gt;&gt; x;
+    a.push_back(x);
+}</code></pre></div></article><article class="cpp-recipe"><div class="cpp-recipe-head"><h3>emplace_back 与 pop_back</h3><span class="cpp-recipe-tag">vector 02</span></div><p>尾部插入用 emplace_back，省去临时对象；pop_back 删除最后一个元素。</p><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>vector&lt;int&gt; v{1, 2, 3};
+v.emplace_back(4);  // 直接构造在尾部
+v.pop_back();       // 删除最后一个元素</code></pre></div></article><article class="cpp-recipe"><div class="cpp-recipe-head"><h3>排序 + 去重 + 删除</h3><span class="cpp-recipe-tag">vector 03</span></div><p>unique 只处理相邻重复，前置条件是 sort；erase 负责真正删除。</p><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>sort(v.begin(), v.end());
+v.erase(unique(v.begin(), v.end()), v.end());</code></pre></div></article><article class="cpp-recipe"><div class="cpp-recipe-head"><h3>lower_bound / upper_bound 定位</h3><span class="cpp-recipe-tag">vector 04</span></div><p>在有序 vector 上二分；两个迭代器相减就是区间长度。</p><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>auto l = lower_bound(v.begin(), v.end(), x);
+auto r = upper_bound(v.begin(), v.end(), x);
+int count = int(r - l);
+int index = int(l - v.begin());</code></pre></div></article><article class="cpp-recipe"><div class="cpp-recipe-head"><h3>二维 vector</h3><span class="cpp-recipe-tag">vector 05</span></div><p>matrix(n, vector&lt;int&gt;(m)) 比 int a[N][M] 更安全，也更容易传参。</p><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>int n, m;
+cin &gt;&gt; n &gt;&gt; m;
+vector&lt;vector&lt;int&gt;&gt; g(n, vector&lt;int&gt;(m));
+for (auto&amp; row : g)
+    for (int&amp; x : row)
+        cin &gt;&gt; x;</code></pre></div></article><article class="cpp-recipe"><div class="cpp-recipe-head"><h3>前缀和 + 区间和</h3><span class="cpp-recipe-tag">vector 06</span></div><p>pre[i] 存前 i 个数的和，闭区间 [l, r) 的和就是 pre[r] - pre[l]。</p><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>vector&lt;long long&gt; pre(n + 1);
+for (int i = 0; i &lt; n; ++i)
+    pre[i + 1] = pre[i] + a[i];
+
+auto rangeSum = [&amp;](int l, int r) {
+    return pre[r] - pre[l];
+};</code></pre></div></article><article class="cpp-recipe"><div class="cpp-recipe-head"><h3>删除所有值为 x 的元素</h3><span class="cpp-recipe-tag">vector 07</span></div><p>erase-remove 惯用法，一行写完整；remove 只搬移元素，erase 才改变大小。</p><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>v.erase(remove(v.begin(), v.end(), x), v.end());</code></pre></div></article><article class="cpp-recipe"><div class="cpp-recipe-head"><h3>按引用传参，避免复制</h3><span class="cpp-recipe-tag">vector 08</span></div><p>大容器传参用引用；只读就加 const，避免买一次 O(n) 的拷贝。</p><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>void read(vector&lt;int&gt;&amp; a) {
+    for (int&amp; x : a)
+        cin &gt;&gt; x;
+}
+
+int sum(const vector&lt;int&gt;&amp; a) {
+    int s = 0;
+    for (int x : a)
+        s += x;
+    return s;
+}</code></pre></div></article></div><div class="cpp-actions"><a class="cpp-btn cpp-btn-primary" href="lab.html">在实验室里看 size / capacity →</a></div></section><section class="cpp-section" id="stack"><div class="cpp-section-head"><div><span class="cpp-eyebrow">CONTAINER 02</span><h2 class="cpp-section-title">stack：只看最上面那一个</h2><p class="cpp-section-sub">stack 默认用 deque 做底层，push / pop / top / empty 都是 O(1)；它不提供下标和遍历，这是限制，也是提醒。</p></div><a class="cpp-chip" href="module-01.html#ex-1-06">原书 1-06</a></div><p class="cpp-lead">需要“最后进来的先出去”时就用它：括号匹配、表达式、撤销操作、单调栈、DFS 的现场。如果还需要随机访问，说明你用错了容器，换 vector 或 deque。</p><div class="cpp-table-wrap"><table class="cpp-table"><thead><tr><th>操作</th><th>复杂度</th><th>说明</th></tr></thead><tbody><tr><td>push</td><td>O(1)</td><td>压栈</td></tr><tr><td>pop</td><td>O(1)</td><td>弹出栈顶（先判空）</td></tr><tr><td>top</td><td>O(1)</td><td>只读栈顶</td></tr><tr><td>empty / size</td><td>O(1)</td><td>判空、取大小</td></tr><tr><td>用栈遍历</td><td>O(n)</td><td>只能边弹边读</td></tr></tbody></table></div><div class="cpp-recipe-grid"><article class="cpp-recipe"><div class="cpp-recipe-head"><h3>括号匹配</h3><span class="cpp-recipe-tag">stack 01</span></div><p>遇到左括号入栈；遇到右括号检查栈顶是否成对。</p><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>bool match(char a, char b) {
+    return (a == '(' &amp;&amp; b == ')') || (a == '[' &amp;&amp; b == ']') || (a == '{' &amp;&amp; b == '}');
+}
+
+bool check(const string&amp; s) {
+    stack&lt;char&gt; st;
+    for (char c : s) {
+        if (c == '(' || c == '[' || c == '{') {
+            st.push(c);
+        } else {
+            if (st.empty() || !match(st.top(), c))
+                return false;
+            st.pop();
+        }
+    }
+    return st.empty();
+}</code></pre></div></article><article class="cpp-recipe"><div class="cpp-recipe-head"><h3>下一个更大元素（单调栈）</h3><span class="cpp-recipe-tag">stack 02</span></div><p>栈内存下标，栈内对应值保持递减；当前值更大时依次弹出并结算。</p><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>vector&lt;int&gt; nextGreater(const vector&lt;int&gt;&amp; a) {
+    vector&lt;int&gt; ans(a.size(), -1);
+    stack&lt;int&gt; st;  // 存下标
+
+    for (int i = 0; i &lt; (int)a.size(); ++i) {
+        while (!st.empty() &amp;&amp; a[st.top()] &lt; a[i]) {
+            ans[st.top()] = a[i];
+            st.pop();
+        }
+        st.push(i);
+    }
+    return ans;
+}</code></pre></div></article><article class="cpp-recipe"><div class="cpp-recipe-head"><h3>用栈逆序输出</h3><span class="cpp-recipe-tag">stack 03</span></div><p>先全部入栈，再逐个弹出；后进先出天然反转顺序。</p><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>vector&lt;int&gt; order{1, 2, 3, 4};
+stack&lt;int&gt; st;
+for (int x : order)
+    st.push(x);
+
+while (!st.empty()) {
+    cout &lt;&lt; st.top() &lt;&lt; ' ';
+    st.pop();
+}</code></pre></div></article><article class="cpp-recipe"><div class="cpp-recipe-head"><h3>最小栈 = stack + pair</h3><span class="cpp-recipe-tag">stack 04</span></div><p>每个元素顺手存“截至当前的栈内最小值”，查询 O(1)。</p><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>class MinStack {
+    stack&lt;pair&lt;int, int&gt;&gt; st;  // {value, min_so_far}
+public:
+    void push(int x) {
+        int mn = st.empty() ? x : min(x, st.top().second);
+        st.push({x, mn});
+    }
+
+    void pop() {
+        st.pop();
+    }
+
+    int top() {
+        return st.top().first;
+    }
+
+    int getMin() {
+        return st.top().second;
+    }
+};</code></pre></div></article><article class="cpp-recipe"><div class="cpp-recipe-head"><h3>两个栈实现队列</h3><span class="cpp-recipe-tag">stack 05</span></div><p>一个栈负责入队，一个栈负责出队；out 空了才把 in 倒过去。</p><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>class MyQueue {
+    stack&lt;int&gt; in, out;
+
+    void move() {
+        if (!out.empty())
+            return;
+        while (!in.empty()) {
+            out.push(in.top());
+            in.pop();
+        }
+    }
+
+public:
+    void push(int x) {
+        in.push(x);
+    }
+
+    int pop() {
+        move();
+        int x = out.top();
+        out.pop();
+        return x;
+    }
+
+    int peek() {
+        move();
+        return out.top();
+    }
+
+    bool empty() {
+        return in.empty() &amp;&amp; out.empty();
+    }
+};</code></pre></div></article></div></section><section class="cpp-section" id="pair"><div class="cpp-section-head"><div><span class="cpp-eyebrow">CONTAINER 03</span><h2 class="cpp-section-title">pair：把两个值绑在一起</h2><p class="cpp-section-sub">pair 的默认比较先看 first、再看 second；想按第二字段排序，就写 comparator。</p></div><a class="cpp-chip" href="module-01.html#ex-1-05">原书 1-05</a></div><p class="cpp-lead">pair 最适合“两个字段总是一起出现”的场景：priority_queue 的 (距离, 点)、map 的 key、排序后的排行、函数返回两个值。三个以上字段就该考虑 tuple 或带名字的 struct。</p><div class="cpp-table-wrap"><table class="cpp-table"><thead><tr><th>操作</th><th>复杂度</th><th>说明</th></tr></thead><tbody><tr><td>构造 / 比较</td><td>O(1)</td><td>按字典序，先 first 后 second</td></tr><tr><td>vector&lt;pair&gt; 排序</td><td>O(n log n)</td><td>默认按字典序</td></tr><tr><td>priority_queue&lt;pair&gt;</td><td>O(log n) / 次</td><td>配 greater 得到小根堆</td></tr><tr><td>pair 作为 map key</td><td>O(log n)</td><td>有序映射；哈希映射需自定义 hash</td></tr><tr><td>pair 作为 set 元素</td><td>O(log n)</td><td>天然去重、排序</td></tr></tbody></table></div><div class="cpp-recipe-grid"><article class="cpp-recipe"><div class="cpp-recipe-head"><h3>pair 的两个字段</h3><span class="cpp-recipe-tag">pair 01</span></div><p>first / second 直接访问；C++17 的结构化绑定会更好读。</p><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>pair&lt;string, int&gt; p{"林", 88};
+cout &lt;&lt; p.first &lt;&lt; ' ' &lt;&lt; p.second &lt;&lt; '\n';
+
+auto [name, score] = p;
+cout &lt;&lt; name &lt;&lt; ' ' &lt;&lt; score &lt;&lt; '\n';</code></pre></div></article><article class="cpp-recipe"><div class="cpp-recipe-head"><h3>默认按字典序比较</h3><span class="cpp-recipe-tag">pair 02</span></div><p>pair 的比较先看 first，first 相同再看 second；vector 排序也遵循这个规则。</p><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>vector&lt;pair&lt;int, int&gt;&gt; v{{2, 1}, {1, 9}, {1, 3}};
+sort(v.begin(), v.end());
+// 结果：(1,3) (1,9) (2,1)</code></pre></div></article><article class="cpp-recipe"><div class="cpp-recipe-head"><h3>成绩排序：第二字段降序</h3><span class="cpp-recipe-tag">pair 03</span></div><p>排行榜先按分数降序，同分按姓名升序；这正是自定义 comparator 的典型用例。</p><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>vector&lt;pair&lt;string, int&gt;&gt; v{{"林", 88}, {"周", 92}, {"陈", 88}, {"许", 95}};
+sort(v.begin(), v.end(), [](const auto&amp; a, const auto&amp; b) {
+    if (a.second != b.second)
+        return a.second &gt; b.second;
+    return a.first &lt; b.first;
+});</code></pre></div></article><article class="cpp-recipe"><div class="cpp-recipe-head"><h3>小根堆与 Dijkstra</h3><span class="cpp-recipe-tag">pair 04</span></div><p>priority_queue 默认大根堆；把 State 定义成 pair，并用 greater 得到按距离排序的小根堆。</p><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>using State = pair&lt;long long, int&gt;;  // {dist, node}
+priority_queue&lt;State, vector&lt;State&gt;, greater&lt;State&gt;&gt; pq;
+pq.push({0, s});
+
+while (!pq.empty()) {
+    auto [d, u] = pq.top();
+    pq.pop();
+    // 用 d 松弛 u 的邻边……
+}</code></pre></div></article><article class="cpp-recipe"><div class="cpp-recipe-head"><h3>map / set 的复合 key</h3><span class="cpp-recipe-tag">pair 05</span></div><p>pair 可以作为 map 的 key 或 set 的元素，默认按字典序维护。</p><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>map&lt;pair&lt;int, int&gt;, int&gt; cnt;
+cnt[{1, 2}]++;
+cnt[{1, 2}]++;
+
+for (const auto&amp; [key, value] : cnt) {
+    cout &lt;&lt; key.first &lt;&lt; ' ' &lt;&lt; key.second &lt;&lt; ' ' &lt;&lt; value &lt;&lt; '\n';
+}</code></pre></div></article><article class="cpp-recipe"><div class="cpp-recipe-head"><h3>一个函数返回两个值</h3><span class="cpp-recipe-tag">pair 06</span></div><p>需要返回多值又不想写结构体时，pair 是最短的选择。</p><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>pair&lt;int, int&gt; range(const vector&lt;int&gt;&amp; a) {
+    int mn = *min_element(a.begin(), a.end());
+    int mx = *max_element(a.begin(), a.end());
+    return {mn, mx};
+}
+
+auto [lo, hi] = range(a);</code></pre></div></article></div></section><section class="cpp-section cpp-migration" id="migration"><div class="cpp-section-head"><div><span class="cpp-eyebrow">FROM C TO C++</span><h2 class="cpp-section-title">C++ 兼容 C，但别把 C++ 写成 C</h2><p class="cpp-section-sub">把 C 风格工具换成 STL，代码通常更短，也更不容易写错边界。</p></div></div><div class="cpp-table-wrap"><table class="cpp-table"><thead><tr><th>C 风格 / 旧写法</th><th>C++ 写法</th></tr></thead><tbody><tr><td>int a[100005]; int n;</td><td>vector&lt;int&gt; a(n);</td></tr><tr><td>printf("%d\n", x);</td><td>cout &lt;&lt; x &lt;&lt; '\n';</td></tr><tr><td>char s[100005];</td><td>string s;</td></tr><tr><td>qsort / 手写冒泡</td><td>sort(v.begin(), v.end());</td></tr><tr><td>memset(a, 0, sizeof a);</td><td>fill(a.begin(), a.end(), 0);</td></tr><tr><td>NULL</td><td>nullptr</td></tr><tr><td>手写栈 / 队列数组</td><td>stack / queue / deque</td></tr><tr><td>int g[N][N] 邻接矩阵</td><td>vector&lt;vector&lt;int&gt;&gt; g(n + 1);</td></tr><tr><td>new[] / delete[]</td><td>vector 自动管理内存</td></tr><tr><td>返回多个值靠全局变量</td><td>pair / tuple 或结构体</td></tr></tbody></table></div><div class="cpp-note">赛场上的现实也要承认：极限时限下，静态数组仍有价值。先用 STL 把逻辑写对，再用数据范围证明是否需要换成底层数组。</div></section><section class="cpp-section" id="lab-cta"><div class="cpp-panel" style="padding:24px;"><span class="cpp-eyebrow">INTERACTIVE CASE</span><h2 class="cpp-section-title">光看不够，去跑一遍</h2><p class="cpp-lead" style="margin-top:12px;">实验室提供 3 个可交互案例：vector 扩容与 lower_bound、stack 括号匹配、pair 成绩排序。可以改输入、单步、自动播放、点时间线回看。</p><div class="cpp-actions" style="margin-top:16px;"><a class="cpp-btn cpp-btn-primary" href="lab.html">打开 STL 实验室 →</a></div></div></section>
+</div>
+</main>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="返回顶部">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+</button>
+</body>
+</html>

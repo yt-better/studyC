@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模块 07 数学 · SIIU C++ 算法一本通</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="flat.css">
+    <script src="main.js"></script>
+    <script src="cpp.js" defer></script>
+</head>
+<body class="cpp-page">
+<script>
+    // 立即恢复，无闪烁
+    if (localStorage.getItem('sidebarCollapsed') === '1') {
+        document.body.classList.add('sidebar-collapsed');
+    }
+</script>
+<aside class="sidebar" id="sidebar"><div class="sidebar-header"><button class="toggle-btn" onclick="toggleSidebar()"><img src="menu.svg" alt="菜单"></button><span class="logo-text" onclick="toggleSidebar()">SIIU</span><span class="system-time" id="systemTime"></span></div><nav class="sidebar-nav"><ul><li><a href="index.html"><img src="cpp.svg" class="nav-icon" alt=""><span class="nav-text">C++ 一本通</span></a></li><li><a href="stl.html"><img src="stl.svg" class="nav-icon" alt=""><span class="nav-text">STL 三件套</span></a></li><li><a href="lab.html"><img src="lab.svg" class="nav-icon" alt=""><span class="nav-text">STL 实验室</span></a></li><li class="cpp-nav-label">12 个模块</li><li><a href="module-01.html"><img src="01.svg" class="nav-icon" alt=""><span class="nav-text">01 语法与 STL</span></a></li><li><a href="module-02.html"><img src="02.svg" class="nav-icon" alt=""><span class="nav-text">02 基础算法</span></a></li><li><a href="module-03.html"><img src="03.svg" class="nav-icon" alt=""><span class="nav-text">03 搜索</span></a></li><li><a href="module-04.html"><img src="04.svg" class="nav-icon" alt=""><span class="nav-text">04 动态规划</span></a></li><li><a href="module-05.html"><img src="05.svg" class="nav-icon" alt=""><span class="nav-text">05 图论</span></a></li><li><a href="module-06.html"><img src="06.svg" class="nav-icon" alt=""><span class="nav-text">06 数据结构</span></a></li><li class="active"><a href="module-07.html"><img src="07.svg" class="nav-icon" alt=""><span class="nav-text">07 数学</span></a></li><li><a href="module-08.html"><img src="08.svg" class="nav-icon" alt=""><span class="nav-text">08 计算几何</span></a></li><li><a href="module-09.html"><img src="09.svg" class="nav-icon" alt=""><span class="nav-text">09 杂项</span></a></li><li><a href="module-10.html"><img src="10.svg" class="nav-icon" alt=""><span class="nav-text">10 常考题型</span></a></li><li><a href="module-11.html"><img src="11.svg" class="nav-icon" alt=""><span class="nav-text">11 竞赛技巧</span></a></li><li><a href="module-12.html"><img src="12.svg" class="nav-icon" alt=""><span class="nav-text">12 模板清单</span></a></li></ul></nav><div class="sidebar-footer"><p>&copy; 2027</p><p>ωγτ</p></div></aside>
+<button class="expand-btn" id="expandBtn" onclick="toggleSidebar()">
+    <img src="menu.svg" alt="展开">
+</button>
+<main class="main-content" id="mainContent">
+<div class="cpp-shell">
+<header class="cpp-page-head"><span class="cpp-eyebrow">MODULE 07 / MATH &amp; NUMBER THEORY</span><div class="cpp-page-title-row"><img class="cpp-page-icon" src="07.svg" alt=""><div><h1 class="cpp-title">数学</h1><div class="cpp-page-meta">18 道例题  ·  ★★★</div></div></div><p class="cpp-lead">数学是蓝桥杯最稳的得分点：填空与编程题里反复出现素数、同余、组合数，压轴题又常把矩阵和博弈变形。本模块按筛法、同余、组合、矩阵、博弈五条主线排列，每个模板配一道可运行的小例题，重点是把条件、取模和溢出写对，而不是背公式。</p><div class="cpp-must"><span class="cpp-label">必会</span><div class="cpp-chip-list"><span class="cpp-chip">线性筛与质因数分解</span><span class="cpp-chip">扩欧、快速幂与逆元</span><span class="cpp-chip">组合数取模与 Lucas 定理</span><span class="cpp-chip">矩阵快速幂与高斯消元</span><span class="cpp-chip">容斥、卡特兰与 SG 博弈</span></div></div><div class="cpp-note">本模块沿用原书的 C++17 赛场写法；部分模板为了贴近时限保留静态数组。用容器组织的写法见 <a href="stl.html">STL 三件套</a> 与 <a href="stl.html#migration">写法迁移表</a>。所有代码默认省略 <code>#include &lt;bits/stdc++.h&gt;</code> 与 <code>using namespace std;</code>。</div></header><section class="cpp-section" id="examples"><div class="cpp-section-head"><div><span class="cpp-eyebrow">WORKED EXAMPLES</span><h2 class="cpp-section-title">例题</h2></div><span class="cpp-chip">18 道</span></div><div class="cpp-ex-index"><span class="cpp-label">本模块例题</span><div class="cpp-chip-list"><a class="cpp-chip" href="#ex-7-01">7-01</a><a class="cpp-chip" href="#ex-7-02">7-02</a><a class="cpp-chip" href="#ex-7-03">7-03</a><a class="cpp-chip" href="#ex-7-04">7-04</a><a class="cpp-chip" href="#ex-7-05">7-05</a><a class="cpp-chip" href="#ex-7-06">7-06</a><a class="cpp-chip" href="#ex-7-07">7-07</a><a class="cpp-chip" href="#ex-7-08">7-08</a><a class="cpp-chip" href="#ex-7-09">7-09</a><a class="cpp-chip" href="#ex-7-10">7-10</a><a class="cpp-chip" href="#ex-7-11">7-11</a><a class="cpp-chip" href="#ex-7-12">7-12</a><a class="cpp-chip" href="#ex-7-13">7-13</a><a class="cpp-chip" href="#ex-7-14">7-14</a><a class="cpp-chip" href="#ex-7-15">7-15</a><a class="cpp-chip" href="#ex-7-16">7-16</a><a class="cpp-chip" href="#ex-7-17">7-17</a><a class="cpp-chip" href="#ex-7-18">7-18</a></div></div><div class="cpp-filter"><label for="exFilter">筛选本模块</label><input id="exFilter" type="search" placeholder="输入关键词，例如 vector / 二分 / 排序" data-example-filter autocomplete="off"><span class="cpp-filter-count" data-filter-count>18 / 18</span></div><article class="cpp-example" id="ex-7-01" data-example><header class="cpp-example-head"><span class="cpp-ex-id">7-01</span><div class="cpp-ex-heading"><h3>质数筛（埃氏筛、线性筛）</h3><div class="cpp-ex-tags">埃氏筛 · 线性筛 · 最小质因子</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定 n（2&lt;=n&lt;=1e6），统计 1 到 n 之间素数的个数。</p><div class="cpp-label">思路</div><p>埃氏筛用每个素数去筛掉它的倍数，复杂度 O(n log log n)；线性筛让每个合数只被它的最小质因子筛一次，因此是严格 O(n)。内层在 i%p[j]==0 时立刻 break，正是只筛一次的关键，漏掉这句就会退化成埃氏筛。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 1000010;
+int n, cnt, p[N];
+bool vis[N];
+
+int main() {
+    cin &gt;&gt; n;
+    for (int i = 2; i &lt;= n; i++) {
+        if (!vis[i])
+            p[++cnt] = i;
+        for (int j = 1; j &lt;= cnt &amp;&amp; 1LL * i * p[j] &lt;= n; j++) {
+            vis[i * p[j]] = true;
+            if (i % p[j] == 0)
+                break;
+        }
+    }
+    cout &lt;&lt; cnt &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n) · 内层条件必须写 i*p[j]&lt;=n，1LL 提升是为了防乘溢出。</span></footer></article><article class="cpp-example" id="ex-7-02" data-example><header class="cpp-example-head"><span class="cpp-ex-id">7-02</span><div class="cpp-ex-heading"><h3>质因数分解（试除法、指数）</h3><div class="cpp-ex-tags">试除法 · 指数统计 · long long</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定 n（2&lt;=n&lt;=1e12），把 n 分解为质因数，按质因子从小到大每行输出“质因子 指数”。</p><div class="cpp-label">思路</div><p>只需试除到 sqrt(n)：若 i 整除 n 就连续除尽并累计指数。扫完后若剩余 n&gt;1，它必是大于 sqrt(原 n) 的质数，指数为 1。复杂度 O(sqrt n)，不会漏掉大质因子。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>long long n;
+
+int main() {
+    cin &gt;&gt; n;
+    for (long long i = 2; i * i &lt;= n; i++) {
+        if (n % i)
+            continue;
+        int c = 0;
+        while (n % i == 0) {
+            n /= i;
+            c++;
+        }
+        cout &lt;&lt; i &lt;&lt; " " &lt;&lt; c &lt;&lt; "\n";
+    }
+    if (n &gt; 1)
+        cout &lt;&lt; n &lt;&lt; " 1\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(sqrt n) · 循环变量必须用 long long，int 下 i*i 在 1e12 时溢出。</span></footer></article><article class="cpp-example" id="ex-7-03" data-example><header class="cpp-example-head"><span class="cpp-ex-id">7-03</span><div class="cpp-ex-heading"><h3>最大公约数（GCD、LCM、溢出）</h3><div class="cpp-ex-tags">欧几里得算法 · lcm · 溢出</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>输入两个整数 a、b（1&lt;=a,b&lt;=1e9），输出 gcd(a,b) 与 lcm(a,b)，数据保证 lcm 不超过 1e18。</p><div class="cpp-label">思路</div><p>gcd 用辗转相除，lcm(a,b)=a/gcd(a,b)*b。必须先除后乘：a*b 在 a、b 接近 1e9 时已到 1e18 量级，多余一个因子就溢出，先约掉 gcd 能把中间值降到 lcm 本身。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>long long a, b;
+
+long long g(long long x, long long y) {
+    return y ? g(y, x % y) : x;
+}
+
+int main() {
+    cin &gt;&gt; a &gt;&gt; b;
+    long long d = g(a, b);
+    cout &lt;&lt; d &lt;&lt; " " &lt;&lt; a / d * b &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(log min(a,b)) · 写成 a*b/d 在 int 下直接溢出，必须 a/d*b。</span></footer></article><article class="cpp-example" id="ex-7-04" data-example><header class="cpp-example-head"><span class="cpp-ex-id">7-04</span><div class="cpp-ex-heading"><h3>扩展欧几里得（ax+by=gcd、通解）</h3><div class="cpp-ex-tags">exgcd · 裴蜀定理 · 通解</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>输入两个整数 a、b（1&lt;=a,b&lt;=2e9），求一组整数 x,y 满足 a*x+b*y=gcd(a,b)，依次输出 gcd、x、y。</p><div class="cpp-label">思路</div><p>递归到 b=0 时取 x=1,y=0；回溯时把上一层解的参数交换，再令 y-=a/b*x，就得到本层的解，这同时是裴蜀定理的构造性证明。通解为 x+k*b/g、y-k*a/g，k 取任意整数。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>long long a, b, x, y;
+
+long long ex(long long a, long long b, long long&amp; x, long long&amp; y) {
+    if (!b) {
+        x = 1;
+        y = 0;
+        return a;
+    }
+    long long g = ex(b, a % b, y, x);
+    y -= a / b * x;
+    return g;
+}
+
+int main() {
+    cin &gt;&gt; a &gt;&gt; b;
+    long long g = ex(a, b, x, y);
+    cout &lt;&lt; g &lt;&lt; " " &lt;&lt; x &lt;&lt; " " &lt;&lt; y &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(log max(a,b)) · 回溯写 y-=a/b*x，此时 a、b 已被形参拷贝，不能用被覆盖的值。</span></footer></article><article class="cpp-example" id="ex-7-05" data-example><header class="cpp-example-head"><span class="cpp-ex-id">7-05</span><div class="cpp-ex-heading"><h3>快速幂（二进制拆分、取模）</h3><div class="cpp-ex-tags">二进制拆分 · 快速幂 · 取模</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>输入 a、b、m（1&lt;=a&lt;=1e18，0&lt;=b&lt;=1e18，1&lt;=m&lt;=1e9），输出 a^b mod m。</p><div class="cpp-label">思路</div><p>把指数 b 写成二进制，a^b 就是所有 a^(2^k) 的乘积。每轮底数平方、指数右移一位，当前位为 1 就把当前底数乘进答案，共 O(log b) 次乘法。先对底数取模，可避免底数过大。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>long long a, b, m;
+
+long long qp(long long a, long long b) {
+    long long r = 1 % m;
+    a %= m;
+    while (b) {
+        if (b &amp; 1)
+            r = r * a % m;
+        a = a * a % m;
+        b &gt;&gt;= 1;
+    }
+    return r;
+}
+
+int main() {
+    cin &gt;&gt; a &gt;&gt; b &gt;&gt; m;
+    cout &lt;&lt; qp(a, b) &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(log b) · m=1 时答案恒为 0，r 要初始化成 1%m 而不是 1。</span></footer></article><article class="cpp-example" id="ex-7-06" data-example><header class="cpp-example-head"><span class="cpp-ex-id">7-06</span><div class="cpp-ex-heading"><h3>逆元（费马小定理、扩欧）</h3><div class="cpp-ex-tags">费马小定理 · 快速幂 · 逆元</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>输入 n 与质数 p（1&lt;=n&lt;p&lt;=1e9），输出 n 在模 p 下的逆元，即满足 n*x≡1 (mod p) 的最小正整数 x。</p><div class="cpp-label">思路</div><p>p 为质数且 p 不整除 n 时，由费马小定理 n^(p-1)≡1，故 n^(p-2) 就是逆元，用快速幂 O(log p) 求出。若模数不是质数，费马小定理不成立，只能在 gcd(n,p)=1 时用扩欧解 n*x+p*y=1。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>long long n, p;
+
+long long qp(long long a, long long b) {
+    long long r = 1;
+    a %= p;
+    while (b) {
+        if (b &amp; 1)
+            r = r * a % p;
+        a = a * a % p;
+        b &gt;&gt;= 1;
+    }
+    return r;
+}
+
+int main() {
+    cin &gt;&gt; n &gt;&gt; p;
+    cout &lt;&lt; qp(n, p - 2) &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(log p) · 逆元存在要求 n 与 p 互质；p&lt;=1e9 时乘积不超 1e18。</span></footer></article><article class="cpp-example" id="ex-7-07" data-example><header class="cpp-example-head"><span class="cpp-ex-id">7-07</span><div class="cpp-ex-heading"><h3>欧拉函数（定义、分解求 phi）</h3><div class="cpp-ex-tags">欧拉函数 · 质因数分解 · 积性</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定 1&lt;=n&lt;=1e12，输出 phi(n)，即 1 到 n 中与 n 互质的数的个数。</p><div class="cpp-label">思路</div><p>phi(n)=n*prod(1-1/p)，p 取遍 n 的不同质因子。试除时每发现一个质因子，就先把它的幂全部除尽，再执行 r=r/p*(p-1)；剩余 n&gt;1 时它本身就是一个质因子。这样全程整数运算，没有浮点误差。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>long long n;
+
+int main() {
+    cin &gt;&gt; n;
+    long long r = n;
+    for (long long i = 2; i * i &lt;= n; i++)
+        if (n % i == 0) {
+            while (n % i == 0)
+                n /= i;
+            r = r / i * (i - 1);
+        }
+    if (n &gt; 1)
+        r = r / n * (n - 1);
+    cout &lt;&lt; r &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(sqrt n) · 必须先除尽该质因子再更新 r，否则同一个 p 会被重复计算。</span></footer></article><article class="cpp-example" id="ex-7-08" data-example><header class="cpp-example-head"><span class="cpp-ex-id">7-08</span><div class="cpp-ex-heading"><h3>中国剩余定理（互质同余方程）</h3><div class="cpp-ex-tags">CRT · 两两互质模数 · 扩欧求逆</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>第一行 k（1&lt;=k&lt;=10），接下来 k 行每行 m_i、a_i（1&lt;=a_i&lt;m_i，模数两两互质，乘积不超过 1e18），求同余方程组的最小非负解 x。</p><div class="cpp-label">思路</div><p>令 M=prod(m_i)，M_i=M/m_i。因模数两两互质，M_i 与 m_i 互质，可用扩欧求出 M_i 在模 m_i 下的逆元 t_i，则 x=sum(a_i*M_i*t_i) mod M。每一项只有在模 m_i 意义下留 a_i，对其它模为 0，构造式一次成立。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>int k;
+long long m[12], a[12];
+
+long long ex(long long a, long long b, long long&amp; x, long long&amp; y) {
+    if (!b) {
+        x = 1;
+        y = 0;
+        return a;
+    }
+    long long g = ex(b, a % b, y, x);
+    y -= a / b * x;
+    return g;
+}
+
+int main() {
+    cin &gt;&gt; k;
+    long long M = 1, s = 0;
+    for (int i = 0; i &lt; k; i++) {
+        cin &gt;&gt; m[i] &gt;&gt; a[i];
+        M *= m[i];
+    }
+    for (int i = 0; i &lt; k; i++) {
+        long long Mi = M / m[i], x, y;
+        ex(Mi, m[i], x, y);
+        x = (x % m[i] + m[i]) % m[i];
+        s = (s + (__int128)a[i] * Mi % M * x) % M;
+    }
+    cout &lt;&lt; s % M &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(k log M) · 不互质时本模板不适用，要合并同余方程；乘积累加用 __int128。</span></footer></article><article class="cpp-example" id="ex-7-09" data-example><header class="cpp-example-head"><span class="cpp-ex-id">7-09</span><div class="cpp-ex-heading"><h3>排列组合与杨辉三角（阶乘、逆元、C(n,m)）</h3><div class="cpp-ex-tags">阶乘 · 逆元 · 组合数</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>输入 n、m（0&lt;=m&lt;=n&lt;=1e6），输出组合数 C(n,m) mod 1e9+7。</p><div class="cpp-label">思路</div><p>C(n,m)=n!/(m!*(n-m)!)，模数是质数且 n&lt;1e9+7，所以分母的阶乘都可逆。预处理阶乘 f 和它的逆元 g：先用快速幂求 (f[n])^(p-2)，再倒推 g[i-1]=g[i]*i，之后 O(1) 回答一个组合数。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 1000005, MOD = 1000000007;
+int n, m;
+long long f[N], g[N];
+
+long long qp(long long a, long long b) {
+    long long r = 1;
+    a %= MOD;
+    while (b) {
+        if (b &amp; 1)
+            r = r * a % MOD;
+        a = a * a % MOD;
+        b &gt;&gt;= 1;
+    }
+    return r;
+}
+
+int main() {
+    cin &gt;&gt; n &gt;&gt; m;
+    f[0] = 1;
+    for (int i = 1; i &lt;= n; i++)
+        f[i] = f[i - 1] * i % MOD;
+    g[n] = qp(f[n], MOD - 2);
+    for (int i = n; i &gt;= 1; i--)
+        g[i - 1] = g[i] * i % MOD;
+    cout &lt;&lt; f[n] * g[m] % MOD * g[n - m] % MOD &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n) 预处理 · n 达到 MOD 时阶乘为 0、逆元不存在，要改用 Lucas。</span></footer></article><article class="cpp-example" id="ex-7-10" data-example><header class="cpp-example-head"><span class="cpp-ex-id">7-10</span><div class="cpp-ex-heading"><h3>Lucas 定理（大 n 小 p）</h3><div class="cpp-ex-tags">Lucas 定理 · p 进制拆分 · 小模数组合数</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>输入 n、m、p（0&lt;=m&lt;=n&lt;=1e18，p 为不超过 1e5 的质数），输出 C(n,m) mod p。</p><div class="cpp-label">思路</div><p>n 很大时阶乘里 p 的因子太多，费马逆元失效。Lucas 定理把组合数拆成 p 进制各位：C(n,m)≡prod C(n_i,m_i) (mod p)。每一位都小于 p，用 p 以内的阶乘和逆元直接算，递归层数是 O(log_p n)。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int NP = 100005;
+long long n, m;
+int p;
+long long f[NP];
+
+long long qp(long long a, long long b) {
+    long long r = 1 % p;
+    a %= p;
+    while (b) {
+        if (b &amp; 1)
+            r = r * a % p;
+        a = a * a % p;
+        b &gt;&gt;= 1;
+    }
+    return r;
+}
+
+long long C(int a, int b) {
+    if (b &lt; 0 || b &gt; a)
+        return 0;
+    return f[a] * qp(f[b], p - 2) % p * qp(f[a - b], p - 2) % p;
+}
+
+int main() {
+    cin &gt;&gt; n &gt;&gt; m &gt;&gt; p;
+    f[0] = 1;
+    for (int i = 1; i &lt; p; i++)
+        f[i] = f[i - 1] * i % p;
+    long long r = 1 % p;
+    while (n || m) {
+        r = r * C(n % p, m % p) % p;
+        n /= p;
+        m /= p;
+    }
+    cout &lt;&lt; r &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(p+log_p n) · p 必须为质数；某一位 m_i&gt;n_i 时该位组合数为 0。</span></footer></article><article class="cpp-example" id="ex-7-11" data-example><header class="cpp-example-head"><span class="cpp-ex-id">7-11</span><div class="cpp-ex-heading"><h3>容斥原理（并集计数、二进制枚举）</h3><div class="cpp-ex-tags">容斥原理 · 二进制枚举 · 并集计数</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>第一行 n、m（n&lt;=1e18，m&lt;=20），第二行 m 个互不相同的质数，求 1 到 n 中至少能被其中一个整除的数的个数。</p><div class="cpp-label">思路</div><p>并集大小按子集符号展开：ans=sum (-1)^(|S|+1)*floor(n/prod S)，S 取所有非空子集。二进制枚举子集，奇数个质因子取正、偶数个取负；乘积超过 n 时该项贡献为 0，可以提前剪枝。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>int m;
+long long n, p[22];
+
+int main() {
+    cin &gt;&gt; n &gt;&gt; m;
+    for (int i = 0; i &lt; m; i++)
+        cin &gt;&gt; p[i];
+    long long s = 0;
+    for (int t = 1; t &lt; (1 &lt;&lt; m); t++) {
+        long long q = 1;
+        int c = 0;
+        bool ok = 1;
+        for (int i = 0; i &lt; m &amp;&amp; ok; i++)
+            if (t &gt;&gt; i &amp; 1) {
+                c++;
+                if (q &gt; n / p[i])
+                    ok = 0;
+                else
+                    q *= p[i];
+            }
+        if (ok)
+            s += (c &amp; 1 ? n / q : -n / q);
+    }
+    cout &lt;&lt; s &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(2^m*m) · 先判 q&gt;n/p[i] 再乘，直接 q*p[i] 会溢出 long long。</span></footer></article><article class="cpp-example" id="ex-7-12" data-example><header class="cpp-example-head"><span class="cpp-ex-id">7-12</span><div class="cpp-ex-heading"><h3>卡特兰数（出栈序列、括号匹配）</h3><div class="cpp-ex-tags">卡特兰数 · 组合数 · 逆元</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>输入 n（1&lt;=n&lt;=1e6），输出 n 对括号的合法匹配方案数 mod 1e9+7。</p><div class="cpp-label">思路</div><p>任何前缀中右括号不超过左括号的序列，数量是卡特兰数 Cat(n)=C(2n,n)-C(2n,n+1)=(2n)!/(n!(n+1)!)，n 个元素的出栈序列数同样是 Cat(n)。模数为质数且 2n&lt;MOD，预处理阶乘后乘两个逆元即可。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 2000005, MOD = 1000000007;
+int n;
+long long f[N];
+
+long long qp(long long a, long long b) {
+    long long r = 1;
+    a %= MOD;
+    while (b) {
+        if (b &amp; 1)
+            r = r * a % MOD;
+        a = a * a % MOD;
+        b &gt;&gt;= 1;
+    }
+    return r;
+}
+
+int main() {
+    cin &gt;&gt; n;
+    f[0] = 1;
+    for (int i = 1; i &lt;= 2 * n; i++)
+        f[i] = f[i - 1] * i % MOD;
+    cout &lt;&lt; f[2 * n] * qp(f[n], MOD - 2) % MOD * qp(f[n + 1], MOD - 2) % MOD &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n) · 别把 C(2n,n)/(n+1) 写成整除，模意义下必须乘 (n+1) 的逆元。</span></footer></article><article class="cpp-example" id="ex-7-13" data-example><header class="cpp-example-head"><span class="cpp-ex-id">7-13</span><div class="cpp-ex-heading"><h3>矩阵乘法（定义、优化）</h3><div class="cpp-ex-tags">矩阵乘法 · 三重循环 · 取模</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>第一行 n、m、k（1&lt;=n,m,k&lt;=200），接着 n 行 m 列的 A、m 行 k 列的 B（元素为 1e4 以内整数），输出 A*B mod 1e9+7，每行 k 个数。</p><div class="cpp-label">思路</div><p>C[i][j]=sum A[i][t]*B[t][j]。循环写成 i-t-j，把 A[i][t] 提到最内层外面只取一次，内层访问 B 的一整行连续内存，常数比 i-j-t 小好几倍。乘法结果用 long long 接，累加后立即取模。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 205, MOD = 1000000007;
+int n, m, k;
+long long a[N][N], b[N][N], c[N][N];
+
+int main() {
+    cin &gt;&gt; n &gt;&gt; m &gt;&gt; k;
+    for (int i = 0; i &lt; n; i++)
+        for (int j = 0; j &lt; m; j++)
+            cin &gt;&gt; a[i][j];
+    for (int i = 0; i &lt; m; i++)
+        for (int j = 0; j &lt; k; j++)
+            cin &gt;&gt; b[i][j];
+    for (int i = 0; i &lt; n; i++)
+        for (int t = 0; t &lt; m; t++) {
+            long long x = a[i][t];
+            for (int j = 0; j &lt; k; j++)
+                c[i][j] = (c[i][j] + x * b[t][j]) % MOD;
+        }
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; k; j++)
+            cout &lt;&lt; c[i][j] &lt;&lt; " \n"[j == k - 1];
+    }
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(nmk) · x*b[t][j] 要用 long long 承接，int 下 1e9*1e4 直接溢出。</span></footer></article><article class="cpp-example" id="ex-7-14" data-example><header class="cpp-example-head"><span class="cpp-ex-id">7-14</span><div class="cpp-ex-heading"><h3>矩阵快速幂（斐波那契）</h3><div class="cpp-ex-tags">矩阵快速幂 · 斐波那契 · 递推优化</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>输入 n（1&lt;=n&lt;=1e18），输出斐波那契数列第 n 项 mod 1e9+7（F1=F2=1）。</p><div class="cpp-label">思路</div><p>把递推写成向量形式 [F(n+1),F(n)]^T = [[1,1],[1,0]]*[F(n),F(n-1)]^T，于是只需求这个矩阵的 n-1 次幂。矩阵快速幂与整数快速幂同构，单次乘法 O(8)，总复杂度 O(log n)。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int MOD = 1000000007;
+long long n;
+
+struct M {
+    long long a[2][2];
+
+    M operator*(const M&amp; o) const {
+        M r{};
+        for (int i = 0; i &lt; 2; i++)
+            for (int t = 0; t &lt; 2; t++)
+                for (int j = 0; j &lt; 2; j++)
+                    r.a[i][j] = (r.a[i][j] + a[i][t] * o.a[t][j]) % MOD;
+        return r;
+    }
+};
+
+int main() {
+    cin &gt;&gt; n;
+    M r{};
+    r.a[0][0] = r.a[1][1] = 1;
+    M b{};
+    b.a[0][0] = b.a[0][1] = b.a[1][0] = 1;
+    for (long long e = n - 1; e; e &gt;&gt;= 1) {
+        if (e &amp; 1)
+            r = r * b;
+        b = b * b;
+    }
+    cout &lt;&lt; r.a[0][0] &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(log n) · 单位矩阵要手动置对角 1，默认全 0 会让答案恒为 0。</span></footer></article><article class="cpp-example" id="ex-7-15" data-example><header class="cpp-example-head"><span class="cpp-ex-id">7-15</span><div class="cpp-ex-heading"><h3>高斯消元（线性方程组、无解/多解）</h3><div class="cpp-ex-tags">高斯消元 · 主元选取 · 无解与多解判定</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>输入 n&lt;=100 和 n 行 n+1 列的整数增广矩阵（元素绝对值不超过 100），解 n 元线性方程组：唯一解每行输出一个数保留 2 位小数，无解输出 No solution，无穷多解输出 Multiple solutions。</p><div class="cpp-label">思路</div><p>逐列选绝对值最大的行当主元，交换后用它消去下方各行，最终得到行阶梯形并回代。主元小于 eps 就跳过该列，说明秩不足；再看剩余行的增广列是否有非零，有则无解，否则有无穷多解。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 105;
+const double EPS = 1e-8;
+int n;
+double a[N][N];
+
+int main() {
+    cin &gt;&gt; n;
+    for (int i = 0; i &lt; n; i++)
+        for (int j = 0; j &lt;= n; j++)
+            cin &gt;&gt; a[i][j];
+    int r = 0;
+    for (int c = 0; c &lt; n &amp;&amp; r &lt; n; c++) {
+        int t = r;
+        for (int i = r; i &lt; n; i++)
+            if (fabs(a[i][c]) &gt; fabs(a[t][c]))
+                t = i;
+        if (fabs(a[t][c]) &lt; EPS)
+            continue;
+        for (int j = c; j &lt;= n; j++)
+            swap(a[t][j], a[r][j]);
+        for (int i = r + 1; i &lt; n; i++) {
+            double f = a[i][c] / a[r][c];
+            for (int j = c; j &lt;= n; j++)
+                a[i][j] -= f * a[r][j];
+        }
+        r++;
+    }
+    if (r &lt; n) {
+        for (int i = r; i &lt; n; i++)
+            if (fabs(a[i][n]) &gt; EPS) {
+                cout &lt;&lt; "No solution\n";
+                return 0;
+            }
+        cout &lt;&lt; "Multiple solutions\n";
+        return 0;
+    }
+    for (int i = n - 1; i &gt;= 0; i--) {
+        for (int j = i + 1; j &lt; n; j++)
+            a[i][n] -= a[i][j] * a[j][n];
+        a[i][n] /= a[i][i];
+    }
+    for (int i = 0; i &lt; n; i++)
+        printf("%.2f\n", a[i][n]);
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n^3) · 判多解要扫剩余行的增广列，只看系数列会把无解误判成多解。</span></footer></article><article class="cpp-example" id="ex-7-16" data-example><header class="cpp-example-head"><span class="cpp-ex-id">7-16</span><div class="cpp-ex-heading"><h3>概率与期望（期望线性性、集齐礼物）</h3><div class="cpp-ex-tags">期望线性性 · 调和级数 · 集齐问题</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>输入 n（1&lt;=n&lt;=1e6），每次等概率获得 n 种礼物中的一种，求集齐全部 n 种所需次数的期望，保留 6 位小数。</p><div class="cpp-label">思路</div><p>已收集 i 种时，抽到新礼物的概率是 (n-i)/n，由几何分布凑齐下一种的期望次数是 n/(n-i)。把每一步的期望直接相加（期望线性性，不需要管状态之间的依赖），得到 n*H(n)，即 n 乘调和级数。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>int n;
+
+int main() {
+    cin &gt;&gt; n;
+    double s = 0;
+    for (int i = 1; i &lt;= n; i++)
+        s += 1.0 / i;
+    printf("%.6f\n", s * n);
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n) · 累加项写成 1.0/i，用 1/i 会做整数除法得到 0。</span></footer></article><article class="cpp-example" id="ex-7-17" data-example><header class="cpp-example-head"><span class="cpp-ex-id">7-17</span><div class="cpp-ex-heading"><h3>Nim 游戏（异或和）</h3><div class="cpp-ex-tags">Nim 游戏 · 异或和 · 必胜态</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>第一行 n（n&lt;=1e5），第二行 n 堆石子数（不超过 1e9）。两人轮流选一堆取走任意正数，取走最后一颗者胜，先手必胜输出 First，否则输出 Second。</p><div class="cpp-label">思路</div><p>Nim 的必败态恰是各堆异或和为 0：异或和非零时总能把某堆取到使总和归零，为零时任何一步都会把它变成非零。所以只需一次线性扫描求异或，不必搜索状态，这是所有公平组合游戏的起点结论。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>int n;
+
+int main() {
+    cin &gt;&gt; n;
+    int s = 0;
+    for (int i = 0, x; i &lt; n; i++) {
+        cin &gt;&gt; x;
+        s ^= x;
+    }
+    cout &lt;&lt; (s ? "First\n" : "Second\n");
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n) · 异或结果别用 bool 存，0 与非 0 的区分要靠整型值。</span></footer></article><article class="cpp-example" id="ex-7-18" data-example><header class="cpp-example-head"><span class="cpp-ex-id">7-18</span><div class="cpp-ex-heading"><h3>SG 函数（mex、多堆组合）</h3><div class="cpp-ex-tags">SG 函数 · mex · 多堆异或</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>第一行 m（m&lt;=10），第二行 m 个可取数量，第三行 n（n&lt;=1000），第四行 n 堆石子数（不超过 1000）。每次从一堆取走给定数量中的一种，取完者胜，先手胜输出 First，否则 Second。</p><div class="cpp-label">思路</div><p>单堆的 SG 值 g(x)=mex{g(x-s)}，s 取所有不超过 x 的可取数；多堆局面是各堆 SG 的异或和，非零先手必胜。SG 把规则相同的各堆拆成独立子游戏再异或，这就是 Sprague-Grundy 定理。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 1005;
+int m, n, a[N], s[15], g[N];
+bool v[N];
+
+int main() {
+    cin &gt;&gt; m;
+    for (int i = 0; i &lt; m; i++)
+        cin &gt;&gt; s[i];
+    cin &gt;&gt; n;
+    int mx = 0;
+    for (int i = 0; i &lt; n; i++) {
+        cin &gt;&gt; a[i];
+        mx = max(mx, a[i]);
+    }
+    for (int x = 1; x &lt;= mx; x++) {
+        for (int j = 0; j &lt;= m; j++)
+            v[j] = 0;
+        for (int j = 0; j &lt; m; j++)
+            if (s[j] &lt;= x)
+                v[g[x - s[j]]] = 1;
+        int t = 0;
+        while (v[t])
+            t++;
+        g[x] = t;
+    }
+    int z = 0;
+    for (int i = 0; i &lt; n; i++)
+        z ^= g[a[i]];
+    cout &lt;&lt; (z ? "First" : "Second") &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(max a*m) · mex 标记数组只需 m+1 长，g 的最大值不会超过 m。</span></footer></article><div class="cpp-empty" data-filter-empty>没有匹配的例题，换个关键词试试。</div></section><aside class="cpp-pitfalls"><div class="cpp-label">PITFALLS</div><h2>本模块易错点</h2><ul class="cpp-pitfall-list"><li>lcm 先乘后除导致 long long 溢出</li><li>逆元只在 gcd(a,m)=1 时存在</li><li>筛法里 i*p 越界或数组开小</li><li>高斯消元用 0 判主元造成误判</li><li>组合数漏判 m&gt;n 或阶乘越界</li></ul></aside><nav class="cpp-pager" aria-label="模块翻页"><a href="module-06.html"><small>← 上一站</small><strong>模块 06 · 数据结构</strong></a><a class="cpp-pager-next" href="module-08.html"><small>下一站 →</small><strong>模块 08 · 计算几何（基础）</strong></a></nav>
+</div>
+</main>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="返回顶部">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+</button>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模块 08 计算几何（基础） · SIIU C++ 算法一本通</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="flat.css">
+    <script src="main.js"></script>
+    <script src="cpp.js" defer></script>
+</head>
+<body class="cpp-page">
+<script>
+    // 立即恢复，无闪烁
+    if (localStorage.getItem('sidebarCollapsed') === '1') {
+        document.body.classList.add('sidebar-collapsed');
+    }
+</script>
+<aside class="sidebar" id="sidebar"><div class="sidebar-header"><button class="toggle-btn" onclick="toggleSidebar()"><img src="menu.svg" alt="菜单"></button><span class="logo-text" onclick="toggleSidebar()">SIIU</span><span class="system-time" id="systemTime"></span></div><nav class="sidebar-nav"><ul><li><a href="index.html"><img src="cpp.svg" class="nav-icon" alt=""><span class="nav-text">C++ 一本通</span></a></li><li><a href="stl.html"><img src="stl.svg" class="nav-icon" alt=""><span class="nav-text">STL 三件套</span></a></li><li><a href="lab.html"><img src="lab.svg" class="nav-icon" alt=""><span class="nav-text">STL 实验室</span></a></li><li class="cpp-nav-label">12 个模块</li><li><a href="module-01.html"><img src="01.svg" class="nav-icon" alt=""><span class="nav-text">01 语法与 STL</span></a></li><li><a href="module-02.html"><img src="02.svg" class="nav-icon" alt=""><span class="nav-text">02 基础算法</span></a></li><li><a href="module-03.html"><img src="03.svg" class="nav-icon" alt=""><span class="nav-text">03 搜索</span></a></li><li><a href="module-04.html"><img src="04.svg" class="nav-icon" alt=""><span class="nav-text">04 动态规划</span></a></li><li><a href="module-05.html"><img src="05.svg" class="nav-icon" alt=""><span class="nav-text">05 图论</span></a></li><li><a href="module-06.html"><img src="06.svg" class="nav-icon" alt=""><span class="nav-text">06 数据结构</span></a></li><li><a href="module-07.html"><img src="07.svg" class="nav-icon" alt=""><span class="nav-text">07 数学</span></a></li><li class="active"><a href="module-08.html"><img src="08.svg" class="nav-icon" alt=""><span class="nav-text">08 计算几何</span></a></li><li><a href="module-09.html"><img src="09.svg" class="nav-icon" alt=""><span class="nav-text">09 杂项</span></a></li><li><a href="module-10.html"><img src="10.svg" class="nav-icon" alt=""><span class="nav-text">10 常考题型</span></a></li><li><a href="module-11.html"><img src="11.svg" class="nav-icon" alt=""><span class="nav-text">11 竞赛技巧</span></a></li><li><a href="module-12.html"><img src="12.svg" class="nav-icon" alt=""><span class="nav-text">12 模板清单</span></a></li></ul></nav><div class="sidebar-footer"><p>&copy; 2027</p><p>ωγτ</p></div></aside>
+<button class="expand-btn" id="expandBtn" onclick="toggleSidebar()">
+    <img src="menu.svg" alt="展开">
+</button>
+<main class="main-content" id="mainContent">
+<div class="cpp-shell">
+<header class="cpp-page-head"><span class="cpp-eyebrow">MODULE 08 / COMPUTATIONAL GEOMETRY</span><div class="cpp-page-title-row"><img class="cpp-page-icon" src="08.svg" alt=""><div><h1 class="cpp-title">计算几何（基础）</h1><div class="cpp-page-meta">4 道例题  ·  ★★</div></div></div><p class="cpp-lead">计算几何在蓝桥杯里出现频率不高，却常以一道二十分题卡住人。主线只有三件事：用叉积判方向和面积，用跨立实验判线段相交，用单调栈维护凸包；把判定全部化成整数运算，就能绕开浮点误差。</p><div class="cpp-must"><span class="cpp-label">必会</span><div class="cpp-chip-list"><span class="cpp-chip">叉积判方向与面积</span><span class="cpp-chip">跨立实验判线段相交</span><span class="cpp-chip">Andrew 单调栈建凸包</span><span class="cpp-chip">旋转卡壳求凸包直径</span></div></div><div class="cpp-note">本模块沿用原书的 C++17 赛场写法；部分模板为了贴近时限保留静态数组。用容器组织的写法见 <a href="stl.html">STL 三件套</a> 与 <a href="stl.html#migration">写法迁移表</a>。所有代码默认省略 <code>#include &lt;bits/stdc++.h&gt;</code> 与 <code>using namespace std;</code>。</div></header><section class="cpp-section" id="examples"><div class="cpp-section-head"><div><span class="cpp-eyebrow">WORKED EXAMPLES</span><h2 class="cpp-section-title">例题</h2></div><span class="cpp-chip">4 道</span></div><div class="cpp-ex-index"><span class="cpp-label">本模块例题</span><div class="cpp-chip-list"><a class="cpp-chip" href="#ex-8-01">8-01</a><a class="cpp-chip" href="#ex-8-02">8-02</a><a class="cpp-chip" href="#ex-8-03">8-03</a><a class="cpp-chip" href="#ex-8-04">8-04</a></div></div><div class="cpp-filter"><label for="exFilter">筛选本模块</label><input id="exFilter" type="search" placeholder="输入关键词，例如 vector / 二分 / 排序" data-example-filter autocomplete="off"><span class="cpp-filter-count" data-filter-count>4 / 4</span></div><article class="cpp-example" id="ex-8-01" data-example><header class="cpp-example-head"><span class="cpp-ex-id">8-01</span><div class="cpp-ex-heading"><h3>点、线、向量</h3><div class="cpp-ex-tags">点积 · 叉积 · 有向面积 · 方向判定</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给出 n 个点和一条由 a、b 两点确定的直线，对每个点判断它在直线的哪一侧。坐标绝对值不超过 1e9，n 不超过 1e5；左侧输出 1，右侧输出 -1，共线输出 0。</p><div class="cpp-label">思路</div><p>叉积 a×b 的符号就是 b 相对 a 的转向：正为左转、负为右转、零为共线，它等于平行四边形有向面积的二倍，所以能同时判方向和算面积。把点 p 平移成向量 p-a，再与方向向量 b-a 做叉积，符号就是答案，全程只用整数。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>struct P {
+    long long x, y;
+};
+
+P operator-(P a, P b) {
+    return {a.x - b.x, a.y - b.y};
+}
+
+long long cr(P a, P b) {
+    return a.x * b.y - a.y * b.x;
+}
+
+int n;
+P p[100005];
+
+int main() {
+    cin &gt;&gt; n;
+    for (int i = 0; i &lt; n; i++)
+        cin &gt;&gt; p[i].x &gt;&gt; p[i].y;
+    P a, b;
+    cin &gt;&gt; a.x &gt;&gt; a.y &gt;&gt; b.x &gt;&gt; b.y;
+    for (int i = 0; i &lt; n; i++) {
+        long long s = cr(b - a, p[i] - a);
+        cout &lt;&lt; (s &gt; 0 ? 1 : (s &lt; 0 ? -1 : 0)) &lt;&lt; "\n";
+    }
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n) · 两个乘积都能到 1e18，叉积必须用 long long，int 会直接溢出。</span></footer></article><article class="cpp-example" id="ex-8-02" data-example><header class="cpp-example-head"><span class="cpp-ex-id">8-02</span><div class="cpp-ex-heading"><h3>线段相交</h3><div class="cpp-ex-tags">跨立实验 · 端点共线 · 点积判在线段内</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给出 T 组线段 AB 与 CD 的端点坐标，判断两条线段是否有公共点，端点相交、共线重叠都算相交。坐标绝对值不超过 1e9，T 不超过 1e5；相交输出 Yes，否则输出 No。</p><div class="cpp-label">思路</div><p>先做端点特判：任何一个端点落在另一条线段上（叉积为零且点积非正），就已经相交，这一步同时覆盖了共线重叠。剩下的一般情况用跨立实验：C、D 分居 AB 两侧，同时 A、B 也分居 CD 两侧，两条线段必然相交。符号函数把叉积化成 -1、0、1，两侧判断就变成乘积小于零。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>struct P {
+    long long x, y;
+};
+
+P operator-(P a, P b) {
+    return {a.x - b.x, a.y - b.y};
+}
+
+long long cr(P a, P b) {
+    return a.x * b.y - a.y * b.x;
+}
+
+long long dot(P a, P b) {
+    return a.x * b.x + a.y * b.y;
+}
+
+int sg(long long v) {
+    return v &gt; 0 ? 1 : (v &lt; 0 ? -1 : 0);
+}
+
+bool on(P a, P b, P p) {
+    return cr(b - a, p - a) == 0 &amp;&amp; dot(p - a, p - b) &lt;= 0;
+}
+
+bool hit(P a, P b, P c, P d) {
+    if (on(a, b, c) || on(a, b, d) || on(c, d, a) || on(c, d, b))
+        return true;
+    return sg(cr(b - a, c - a)) * sg(cr(b - a, d - a)) &lt; 0 &amp;&amp;
+           sg(cr(d - c, a - c)) * sg(cr(d - c, b - c)) &lt; 0;
+}
+
+int T;
+
+int main() {
+    cin &gt;&gt; T;
+    while (T--) {
+        P a, b, c, d;
+        cin &gt;&gt; a.x &gt;&gt; a.y &gt;&gt; b.x &gt;&gt; b.y &gt;&gt; c.x &gt;&gt; c.y &gt;&gt; d.x &gt;&gt; d.y;
+        cout &lt;&lt; (hit(a, b, c, d) ? "Yes" : "No") &lt;&lt; "\n";
+    }
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(1) · 点积判点在线段内要用 &lt;=0，写成 &lt;0 会漏掉端点重合。</span></footer></article><article class="cpp-example" id="ex-8-03" data-example><header class="cpp-example-head"><span class="cpp-ex-id">8-03</span><div class="cpp-ex-heading"><h3>凸包</h3><div class="cpp-ex-tags">Andrew · 单调栈 · 极角排序</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给出 n 个整数坐标点，可能重复，求凸包的顶点个数，落在凸包边上的中间点不算顶点。坐标绝对值不超过 1e9，n 不超过 1e5。</p><div class="cpp-label">思路</div><p>按 x 再按 y 排序后，点的极角顺序天然确定：从左到右扫出下凸壳，再从右到左扫出上凸壳，这就是 Andrew 的极角排序替代写法。栈里维护的折线必须一直左转，一旦新点让最后一段右转或共线，说明栈顶点被包在里面，弹出即可。两趟扫描拼成完整凸包，排序是唯一瓶颈。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>struct P {
+    long long x, y;
+};
+
+bool operator&lt;(P a, P b) {
+    return a.x &lt; b.x || (a.x == b.x &amp;&amp; a.y &lt; b.y);
+}
+
+bool operator==(P a, P b) {
+    return a.x == b.x &amp;&amp; a.y == b.y;
+}
+
+P operator-(P a, P b) {
+    return {a.x - b.x, a.y - b.y};
+}
+
+long long cr(P a, P b) {
+    return a.x * b.y - a.y * b.x;
+}
+
+int n;
+P p[100005], h[200005];
+
+int main() {
+    cin &gt;&gt; n;
+    for (int i = 0; i &lt; n; i++)
+        cin &gt;&gt; p[i].x &gt;&gt; p[i].y;
+    sort(p, p + n);
+    n = unique(p, p + n) - p;
+    if (n &lt; 3) {
+        cout &lt;&lt; n &lt;&lt; "\n";
+        return 0;
+    }
+    int k = 0;
+    for (int i = 0; i &lt; n; i++) {
+        while (k &gt; 1 &amp;&amp; cr(h[k - 1] - h[k - 2], p[i] - h[k - 2]) &lt;= 0)
+            k--;
+        h[k++] = p[i];
+    }
+    for (int i = n - 2, t = k; i &gt;= 0; i--) {
+        while (k &gt; t &amp;&amp; cr(h[k - 1] - h[k - 2], p[i] - h[k - 2]) &lt;= 0)
+            k--;
+        h[k++] = p[i];
+    }
+    cout &lt;&lt; k - 1 &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n log n) · 弹栈条件取 &lt;=0 才会删掉共线中间点，答案是 k-1。</span></footer></article><article class="cpp-example" id="ex-8-04" data-example><header class="cpp-example-head"><span class="cpp-ex-id">8-04</span><div class="cpp-ex-heading"><h3>旋转卡壳</h3><div class="cpp-ex-tags">凸包直径 · 对踵点 · 叉积比面积</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给出 n 个整数坐标点，求凸包直径的平方，即最远两点距离的平方。坐标绝对值不超过 1e9，n 不超过 1e5。</p><div class="cpp-label">思路</div><p>直径的两个端点一定在凸包顶点上。沿凸包逆时针移动边 ab 时，离 ab 最远的顶点 j 也只会单调前进，这就是对踵点：底固定时三角形面积正比于高，所以用叉积比较面积，j 一直走到不再增大为止。每条边只需检查 j 与两个端点，全部点对不必枚举。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>struct P {
+    long long x, y;
+};
+
+bool operator&lt;(P a, P b) {
+    return a.x &lt; b.x || (a.x == b.x &amp;&amp; a.y &lt; b.y);
+}
+
+P operator-(P a, P b) {
+    return {a.x - b.x, a.y - b.y};
+}
+
+long long cr(P a, P b) {
+    return a.x * b.y - a.y * b.x;
+}
+
+long long dis(P a, P b) {
+    return (a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y);
+}
+
+int n, m;
+P p[100005], h[200005];
+
+int main() {
+    cin &gt;&gt; n;
+    for (int i = 0; i &lt; n; i++)
+        cin &gt;&gt; p[i].x &gt;&gt; p[i].y;
+    sort(p, p + n);
+    m = 0;
+    for (int i = 0; i &lt; n; i++) {
+        while (m &gt; 1 &amp;&amp; cr(h[m - 1] - h[m - 2], p[i] - h[m - 2]) &lt;= 0)
+            m--;
+        h[m++] = p[i];
+    }
+    for (int i = n - 2, t = m; i &gt;= 0; i--) {
+        while (m &gt; t &amp;&amp; cr(h[m - 1] - h[m - 2], p[i] - h[m - 2]) &lt;= 0)
+            m--;
+        h[m++] = p[i];
+    }
+    m--;
+    if (m &lt; 3) {
+        cout &lt;&lt; (m &lt; 2 ? 0 : dis(h[0], h[1])) &lt;&lt; "\n";
+        return 0;
+    }
+    long long ans = 0;
+    int j = 1;
+    for (int i = 0; i &lt; m; i++) {
+        P a = h[i], b = h[(i + 1) % m];
+        while (cr(b - a, h[(j + 1) % m] - a) &gt; cr(b - a, h[j] - a))
+            j = (j + 1) % m;
+        ans = max(max(ans, dis(a, h[j])), dis(b, h[j]));
+    }
+    cout &lt;&lt; ans &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n log n) · 距离比平方避免开方，两个 1e9 的差平方相加要开 long long。</span></footer></article><div class="cpp-empty" data-filter-empty>没有匹配的例题，换个关键词试试。</div></section><aside class="cpp-pitfalls"><div class="cpp-label">PITFALLS</div><h2>本模块易错点</h2><ul class="cpp-pitfall-list"><li>叉积用 int 存，坐标一大就溢出</li><li>共线点删不删没想清，凸包点数错</li><li>去重后只剩一个点还按三点处理</li><li>旋转卡壳面积比较写成距离比较</li></ul></aside><nav class="cpp-pager" aria-label="模块翻页"><a href="module-07.html"><small>← 上一站</small><strong>模块 07 · 数学</strong></a><a class="cpp-pager-next" href="module-09.html"><small>下一站 →</small><strong>模块 09 · 杂项</strong></a></nav>
+</div>
+</main>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="返回顶部">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+</button>
+</body>
+</html>

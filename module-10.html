@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模块 10 常考题型与综合例 · SIIU C++ 算法一本通</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="flat.css">
+    <script src="main.js"></script>
+    <script src="cpp.js" defer></script>
+</head>
+<body class="cpp-page">
+<script>
+    // 立即恢复，无闪烁
+    if (localStorage.getItem('sidebarCollapsed') === '1') {
+        document.body.classList.add('sidebar-collapsed');
+    }
+</script>
+<aside class="sidebar" id="sidebar"><div class="sidebar-header"><button class="toggle-btn" onclick="toggleSidebar()"><img src="menu.svg" alt="菜单"></button><span class="logo-text" onclick="toggleSidebar()">SIIU</span><span class="system-time" id="systemTime"></span></div><nav class="sidebar-nav"><ul><li><a href="index.html"><img src="cpp.svg" class="nav-icon" alt=""><span class="nav-text">C++ 一本通</span></a></li><li><a href="stl.html"><img src="stl.svg" class="nav-icon" alt=""><span class="nav-text">STL 三件套</span></a></li><li><a href="lab.html"><img src="lab.svg" class="nav-icon" alt=""><span class="nav-text">STL 实验室</span></a></li><li class="cpp-nav-label">12 个模块</li><li><a href="module-01.html"><img src="01.svg" class="nav-icon" alt=""><span class="nav-text">01 语法与 STL</span></a></li><li><a href="module-02.html"><img src="02.svg" class="nav-icon" alt=""><span class="nav-text">02 基础算法</span></a></li><li><a href="module-03.html"><img src="03.svg" class="nav-icon" alt=""><span class="nav-text">03 搜索</span></a></li><li><a href="module-04.html"><img src="04.svg" class="nav-icon" alt=""><span class="nav-text">04 动态规划</span></a></li><li><a href="module-05.html"><img src="05.svg" class="nav-icon" alt=""><span class="nav-text">05 图论</span></a></li><li><a href="module-06.html"><img src="06.svg" class="nav-icon" alt=""><span class="nav-text">06 数据结构</span></a></li><li><a href="module-07.html"><img src="07.svg" class="nav-icon" alt=""><span class="nav-text">07 数学</span></a></li><li><a href="module-08.html"><img src="08.svg" class="nav-icon" alt=""><span class="nav-text">08 计算几何</span></a></li><li><a href="module-09.html"><img src="09.svg" class="nav-icon" alt=""><span class="nav-text">09 杂项</span></a></li><li class="active"><a href="module-10.html"><img src="10.svg" class="nav-icon" alt=""><span class="nav-text">10 常考题型</span></a></li><li><a href="module-11.html"><img src="11.svg" class="nav-icon" alt=""><span class="nav-text">11 竞赛技巧</span></a></li><li><a href="module-12.html"><img src="12.svg" class="nav-icon" alt=""><span class="nav-text">12 模板清单</span></a></li></ul></nav><div class="sidebar-footer"><p>&copy; 2027</p><p>ωγτ</p></div></aside>
+<button class="expand-btn" id="expandBtn" onclick="toggleSidebar()">
+    <img src="menu.svg" alt="展开">
+</button>
+<main class="main-content" id="mainContent">
+<div class="cpp-shell">
+<header class="cpp-page-head"><span class="cpp-eyebrow">MODULE 10 / EXAM PATTERNS</span><div class="cpp-page-title-row"><img class="cpp-page-icon" src="10.svg" alt=""><div><h1 class="cpp-title">常考题型与综合例</h1><div class="cpp-page-meta">2 道例题  ·  ★★★★★</div></div></div><p class="cpp-lead">蓝桥杯的题型分布很稳定：前段是模拟、枚举、日期与进制，中段是排序贪心、搜索与 DP，后段才拉开差距。先把必拿分做稳，再谈算法上限。</p><div class="cpp-must"><span class="cpp-label">必会</span><div class="cpp-chip-list"><span class="cpp-chip">模拟与枚举一次写对</span><span class="cpp-chip">DP 先想暴力再优化</span><span class="cpp-chip">图论先判连通与重边</span></div></div><div class="cpp-note">本模块沿用原书的 C++17 赛场写法；部分模板为了贴近时限保留静态数组。用容器组织的写法见 <a href="stl.html">STL 三件套</a> 与 <a href="stl.html#migration">写法迁移表</a>。所有代码默认省略 <code>#include &lt;bits/stdc++.h&gt;</code> 与 <code>using namespace std;</code>。</div></header><section class="cpp-section" id="examples"><div class="cpp-section-head"><div><span class="cpp-eyebrow">WORKED EXAMPLES</span><h2 class="cpp-section-title">例题</h2></div><span class="cpp-chip">2 道</span></div><div class="cpp-ex-index"><span class="cpp-label">本模块例题</span><div class="cpp-chip-list"><a class="cpp-chip" href="#ex-10-01">10-01</a><a class="cpp-chip" href="#ex-10-02">10-02</a></div></div><div class="cpp-filter"><label for="exFilter">筛选本模块</label><input id="exFilter" type="search" placeholder="输入关键词，例如 vector / 二分 / 排序" data-example-filter autocomplete="off"><span class="cpp-filter-count" data-filter-count>2 / 2</span></div><article class="cpp-example" id="ex-10-01" data-example><header class="cpp-example-head"><span class="cpp-ex-id">10-01</span><div class="cpp-ex-heading"><h3>综合例·日期枚举</h3><div class="cpp-ex-tags">填空题 · 日期模拟 · 回文判定 · 星期推算</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>统计 2000-01-01 至 2024-12-31 中，八位日期 YYYYMMDD 是回文且当天为星期日的天数。</p><div class="cpp-label">思路</div><p>枚举每一天最稳：先按闰年规则取当月天数，再把日期拼成八位数并翻转比较；星期用 2000-01-01 是星期六起步，逐日加一。填空题不怕慢，就怕漏边界。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>int md[] = {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+
+int main() {
+    int ans = 0, w = 6;
+    for (int y = 2000; y &lt;= 2024; y++)
+        for (int m = 1; m &lt;= 12; m++) {
+            int dm = md[m] + (m == 2 &amp;&amp; (y % 400 == 0 || (y % 4 == 0 &amp;&amp; y % 100)));
+            for (int d = 1; d &lt;= dm; d++) {
+                int x = y * 10000 + m * 100 + d, r = 0, t = x;
+                while (t) {
+                    r = r * 10 + t % 10;
+                    t /= 10;
+                }
+                if (r == x &amp;&amp; w == 0)
+                    ans++;
+                w = (w + 1) % 7;
+            }
+        }
+    cout &lt;&lt; ans;
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(天数) · 星期编号 0=周日；闰年只加在 2 月。</span></footer></article><article class="cpp-example" id="ex-10-02" data-example><header class="cpp-example-head"><span class="cpp-ex-id">10-02</span><div class="cpp-ex-heading"><h3>综合例·前缀和+哈希</h3><div class="cpp-ex-tags">区间和为 k · 负数 · map 计数</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定 n 个整数和 k，统计有多少个连续子数组的和等于 k；n ≤ 2e5，元素可能为负。</p><div class="cpp-label">思路</div><p>设前缀和 s[i]，区间 (j,i] 的和为 s[i]-s[j]=k，即 s[j]=s[i]-k。从左到右扫描，用 map 记录每个前缀和出现次数，边扫边查即可；负数让双指针失效，所以必须用哈希计数。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>int n, k, a[200005];
+long long s[200005];
+
+int main() {
+    cin &gt;&gt; n &gt;&gt; k;
+    map&lt;long long, int&gt; mp;
+    mp[0] = 1;
+    long long ans = 0;
+    for (int i = 1; i &lt;= n; i++) {
+        cin &gt;&gt; a[i];
+        s[i] = s[i - 1] + a[i];
+        if (mp.count(s[i] - k))
+            ans += mp[s[i] - k];
+        mp[s[i]]++;
+    }
+    cout &lt;&lt; ans;
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n log n) · 先查后加，避免把当前元素自己算进去。</span></footer></article><div class="cpp-empty" data-filter-empty>没有匹配的例题，换个关键词试试。</div></section><section class="cpp-section" id="exam-patterns"><div class="cpp-section-head"><div><span class="cpp-eyebrow">EXAM PATTERNS</span><h2 class="cpp-section-title">题型频率与识别信号</h2><p class="cpp-section-sub">刷题不是越多越好。先看题型频率，再看“题目里出现什么词，就该想到什么算法”。</p></div></div><div class="cpp-table-wrap"><table class="cpp-table"><thead><tr><th>题型</th><th>出现频率</th><th>首选算法</th></tr></thead><tbody><tr><td>模拟、枚举</td><td>★★★★★</td><td>直接模拟 / 子集枚举</td></tr><tr><td>排序、贪心</td><td>★★★★★</td><td>排序后扫描 / 堆</td></tr><tr><td>DFS / BFS</td><td>★★★★★</td><td>回溯 / 队列</td></tr><tr><td>动态规划</td><td>★★★★★</td><td>背包 / 线性 / 区间</td></tr><tr><td>最短路、生成树</td><td>★★★★</td><td>Dijkstra / Kruskal</td></tr><tr><td>并查集</td><td>★★★★</td><td>连通块 / 合并</td></tr><tr><td>二分、前缀和</td><td>★★★★</td><td>二分答案 / 差分</td></tr><tr><td>线段树、树状数组</td><td>★★★</td><td>区间维护</td></tr><tr><td>数论、组合数学</td><td>★★★</td><td>筛法 / 快速幂 / 逆元</td></tr><tr><td>计算几何</td><td>★★</td><td>叉积 / 凸包</td></tr></tbody></table></div><h3 style="margin:24px 0 0;font-size:18px;">看到这些信号，先想这些算法</h3><div class="cpp-table-wrap"><table class="cpp-table"><thead><tr><th>题目信号</th><th>第一反应</th></tr></thead><tbody><tr><td>数据范围 n ≤ 20</td><td>状压、二进制枚举、DFS</td></tr><tr><td>n ≤ 5000，求方案数</td><td>O(n^2) DP、区间 DP</td></tr><tr><td>n ≤ 1e5，最大化最小值</td><td>二分答案 + 贪心 check</td></tr><tr><td>无权图最少步数</td><td>BFS；多起点则多源 BFS</td></tr><tr><td>非负权最短路</td><td>Dijkstra；多源则 Floyd</td></tr><tr><td>合并集合、判连通</td><td>并查集；带权则扩展域</td></tr><tr><td>区间加、区间和</td><td>线段树 / 树状数组 + 差分</td></tr><tr><td>子串匹配、循环节</td><td>KMP / Z 函数 / 哈希</td></tr></tbody></table></div></section><section class="cpp-section" id="choose-algo"><div class="cpp-section-head"><div><span class="cpp-eyebrow">THREE STEPS</span><h2 class="cpp-section-title">选算法三步：范围 → 结构 → 问法</h2></div></div><div class="cpp-tile-grid"><article class="cpp-tile"><span class="cpp-tile-meta">① 看范围</span><h3>n 决定复杂度上限</h3><p>n ≤ 20 想状压 / DFS；n ≤ 5000 想 O(n²) DP；n ≤ 1e5 想 O(n log n)。</p></article><article class="cpp-tile"><span class="cpp-tile-meta">② 看结构</span><h3>图、树、区间、字符串</h3><p>每种结构对应一套固定套路：图论先判连通与重边，区间先想前缀和 / 差分 / 区间 DP。</p></article><article class="cpp-tile"><span class="cpp-tile-meta">③ 看问法</span><h3>问题决定工具</h3><p>方案数 → DP，最值 → 贪心 / 二分，是否存在 → BFS / 并查集。</p></article></div></section><aside class="cpp-pitfalls"><div class="cpp-label">PITFALLS</div><h2>本模块易错点</h2><ul class="cpp-pitfall-list"><li>日期题忘记闰年与跨月</li><li>二分答案的 check 写反</li><li>多测题忘记清空容器</li></ul></aside><nav class="cpp-pager" aria-label="模块翻页"><a href="module-09.html"><small>← 上一站</small><strong>模块 09 · 杂项</strong></a><a class="cpp-pager-next" href="module-11.html"><small>下一站 →</small><strong>模块 11 · 竞赛技巧</strong></a></nav>
+</div>
+</main>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="返回顶部">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+</button>
+</body>
+</html>

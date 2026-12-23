@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模块 03 搜索 · SIIU C++ 算法一本通</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="flat.css">
+    <script src="main.js"></script>
+    <script src="cpp.js" defer></script>
+</head>
+<body class="cpp-page">
+<script>
+    // 立即恢复，无闪烁
+    if (localStorage.getItem('sidebarCollapsed') === '1') {
+        document.body.classList.add('sidebar-collapsed');
+    }
+</script>
+<aside class="sidebar" id="sidebar"><div class="sidebar-header"><button class="toggle-btn" onclick="toggleSidebar()"><img src="menu.svg" alt="菜单"></button><span class="logo-text" onclick="toggleSidebar()">SIIU</span><span class="system-time" id="systemTime"></span></div><nav class="sidebar-nav"><ul><li><a href="index.html"><img src="cpp.svg" class="nav-icon" alt=""><span class="nav-text">C++ 一本通</span></a></li><li><a href="stl.html"><img src="stl.svg" class="nav-icon" alt=""><span class="nav-text">STL 三件套</span></a></li><li><a href="lab.html"><img src="lab.svg" class="nav-icon" alt=""><span class="nav-text">STL 实验室</span></a></li><li class="cpp-nav-label">12 个模块</li><li><a href="module-01.html"><img src="01.svg" class="nav-icon" alt=""><span class="nav-text">01 语法与 STL</span></a></li><li><a href="module-02.html"><img src="02.svg" class="nav-icon" alt=""><span class="nav-text">02 基础算法</span></a></li><li class="active"><a href="module-03.html"><img src="03.svg" class="nav-icon" alt=""><span class="nav-text">03 搜索</span></a></li><li><a href="module-04.html"><img src="04.svg" class="nav-icon" alt=""><span class="nav-text">04 动态规划</span></a></li><li><a href="module-05.html"><img src="05.svg" class="nav-icon" alt=""><span class="nav-text">05 图论</span></a></li><li><a href="module-06.html"><img src="06.svg" class="nav-icon" alt=""><span class="nav-text">06 数据结构</span></a></li><li><a href="module-07.html"><img src="07.svg" class="nav-icon" alt=""><span class="nav-text">07 数学</span></a></li><li><a href="module-08.html"><img src="08.svg" class="nav-icon" alt=""><span class="nav-text">08 计算几何</span></a></li><li><a href="module-09.html"><img src="09.svg" class="nav-icon" alt=""><span class="nav-text">09 杂项</span></a></li><li><a href="module-10.html"><img src="10.svg" class="nav-icon" alt=""><span class="nav-text">10 常考题型</span></a></li><li><a href="module-11.html"><img src="11.svg" class="nav-icon" alt=""><span class="nav-text">11 竞赛技巧</span></a></li><li><a href="module-12.html"><img src="12.svg" class="nav-icon" alt=""><span class="nav-text">12 模板清单</span></a></li></ul></nav><div class="sidebar-footer"><p>&copy; 2027</p><p>ωγτ</p></div></aside>
+<button class="expand-btn" id="expandBtn" onclick="toggleSidebar()">
+    <img src="menu.svg" alt="展开">
+</button>
+<main class="main-content" id="mainContent">
+<div class="cpp-shell">
+<header class="cpp-page-head"><span class="cpp-eyebrow">MODULE 03 / SEARCH &amp; TRAVERSAL</span><div class="cpp-page-title-row"><img class="cpp-page-icon" src="03.svg" alt=""><div><h1 class="cpp-title">搜索</h1><div class="cpp-page-meta">9 道例题  ·  ★★★★★</div></div></div><p class="cpp-lead">搜索是蓝桥杯最稳定的得分点：DFS 穷举所有可能并回退现场，BFS 在无权图上求最短路。本章从全排列、N 皇后讲到记忆化、多源与双向 BFS、迭代加深和 A*，最后用 dist[x][y][mask] 讲透多维状态。</p><div class="cpp-must"><span class="cpp-label">必会</span><div class="cpp-chip-list"><span class="cpp-chip">DFS 回溯与现场恢复</span><span class="cpp-chip">BFS 层序与距离数组</span><span class="cpp-chip">剪枝与记忆化的取舍</span><span class="cpp-chip">双向、多源与迭代加深</span><span class="cpp-chip">压缩状态与估价函数</span></div></div><div class="cpp-note">本模块沿用原书的 C++17 赛场写法；部分模板为了贴近时限保留静态数组。用容器组织的写法见 <a href="stl.html">STL 三件套</a> 与 <a href="stl.html#migration">写法迁移表</a>。所有代码默认省略 <code>#include &lt;bits/stdc++.h&gt;</code> 与 <code>using namespace std;</code>。</div></header><section class="cpp-section" id="examples"><div class="cpp-section-head"><div><span class="cpp-eyebrow">WORKED EXAMPLES</span><h2 class="cpp-section-title">例题</h2></div><span class="cpp-chip">9 道</span></div><div class="cpp-ex-index"><span class="cpp-label">本模块例题</span><div class="cpp-chip-list"><a class="cpp-chip" href="#ex-3-01">3-01</a><a class="cpp-chip" href="#ex-3-02">3-02</a><a class="cpp-chip" href="#ex-3-03">3-03</a><a class="cpp-chip" href="#ex-3-04">3-04</a><a class="cpp-chip" href="#ex-3-05">3-05</a><a class="cpp-chip" href="#ex-3-06">3-06</a><a class="cpp-chip" href="#ex-3-07">3-07</a><a class="cpp-chip" href="#ex-3-08">3-08</a><a class="cpp-chip" href="#ex-3-09">3-09</a></div></div><div class="cpp-filter"><label for="exFilter">筛选本模块</label><input id="exFilter" type="search" placeholder="输入关键词，例如 vector / 二分 / 排序" data-example-filter autocomplete="off"><span class="cpp-filter-count" data-filter-count>9 / 9</span></div><article class="cpp-example" id="ex-3-01" data-example><header class="cpp-example-head"><span class="cpp-ex-id">3-01</span><div class="cpp-ex-heading"><h3>DFS 与回溯（递归、全排列、现场恢复）</h3><div class="cpp-ex-tags">递归 · 全排列 · 现场恢复</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定 n（1≤n≤8），按字典序输出 1 到 n 的全部排列，每行输出一个排列，同一行的数字之间用一个空格分隔。</p><div class="cpp-label">思路</div><p>把排列看成逐位做决策：第 k 位枚举还没用过的数字，vis 数组保证同一个数字不重复。递归返回后必须把 vis 清回 0，否则该数字在兄弟分支里仍被占用，那条分支会凭空少一个选择，这正是回溯的现场恢复。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>int n, a[10], vis[10];
+
+void dfs(int k) {
+    if (k &gt; n) {
+        for (int i = 1; i &lt;= n; i++)
+            cout &lt;&lt; a[i] &lt;&lt; " \n"[i == n];
+        return;
+    }
+    for (int i = 1; i &lt;= n; i++)
+        if (!vis[i]) {
+            vis[i] = 1;
+            a[k] = i;
+            dfs(k + 1);
+            vis[i] = 0;
+        }
+}
+
+int main() {
+    cin &gt;&gt; n;
+    dfs(1);
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n·n!) · 漏写 vis[i]=0 时后面的分支会少用数字，方案数变少。</span></footer></article><article class="cpp-example" id="ex-3-02" data-example><header class="cpp-example-head"><span class="cpp-ex-id">3-02</span><div class="cpp-ex-heading"><h3>剪枝（N 皇后、可行性/最优性剪枝）</h3><div class="cpp-ex-tags">N 皇后 · 可行性剪枝 · 最优性剪枝 · 对角线映射</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定 n（1≤n≤13），在 n×n 的棋盘上放 n 个互不攻击的皇后，输出合法方案数。</p><div class="cpp-label">思路</div><p>逐行放皇后，枚举列时用列和两组对角线共三组标记做到 O(1) 判冲突，冲突就换列，这是可行性剪枝：与其放满再检验，不如提前不进死路。求最优解时先用当前代价和已知答案比较再决定是否深入，就是最优性剪枝。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 20;
+int n, ans;
+int col[N], d1[N * 2], d2[N * 2];
+
+void dfs(int r) {
+    if (r &gt; n) {
+        ans++;
+        return;
+    }
+    for (int k = 1; k &lt;= n; k++) {
+        if (col[k] || d1[r + k] || d2[r - k + n])
+            continue;
+        col[k] = d1[r + k] = d2[r - k + n] = 1;
+        dfs(r + 1);
+        col[k] = d1[r + k] = d2[r - k + n] = 0;
+    }
+}
+
+int main() {
+    cin &gt;&gt; n;
+    dfs(1);
+    cout &lt;&lt; ans &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n!) 量级 · 斜线下标 r-k+n 要加 n 防负，三个标记回溯后都要清 0。</span></footer></article><article class="cpp-example" id="ex-3-03" data-example><header class="cpp-example-head"><span class="cpp-ex-id">3-03</span><div class="cpp-ex-heading"><h3>记忆化搜索（滑雪、状态缓存）</h3><div class="cpp-ex-tags">记忆化 · 状态缓存 · DAG 上的 DFS</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定 n 行 m 列的高度矩阵（1≤n,m≤100，高度 0 到 10000），从任意格子出发，每次滑向相邻且更低的格子，求最多经过多少个格子。</p><div class="cpp-label">思路</div><p>朴素 DFS 会把同一个格子的答案反复重算，最坏指数级。把 f[x][y] 定义成“从 (x,y) 出发最多还能滑多少格”，算过一次就缓存；只能往低处滑，状态图是 DAG，不存在环，所以每个状态只算一次，总代价降到 O(nm)。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 105;
+int n, m, h[N][N], f[N][N];
+int dx[4] = {0, 0, 1, -1}, dy[4] = {1, -1, 0, 0};
+
+int dfs(int x, int y) {
+    int &amp;r = f[x][y];
+    if (r)
+        return r;
+    r = 1;
+    for (int k = 0; k &lt; 4; k++) {
+        int nx = x + dx[k], ny = y + dy[k];
+        if (nx &lt; 1 || nx &gt; n || ny &lt; 1 || ny &gt; m || h[nx][ny] &gt;= h[x][y])
+            continue;
+        r = max(r, dfs(nx, ny) + 1);
+    }
+    return r;
+}
+
+int main() {
+    cin &gt;&gt; n &gt;&gt; m;
+    for (int i = 1; i &lt;= n; i++)
+        for (int j = 1; j &lt;= m; j++)
+            cin &gt;&gt; h[i][j];
+    int ans = 0;
+    for (int i = 1; i &lt;= n; i++)
+        for (int j = 1; j &lt;= m; j++)
+            ans = max(ans, dfs(i, j));
+    cout &lt;&lt; ans &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(nm) · 0 表示没算过，而合法答案至少为 1，别拿 0 当有效值。</span></footer></article><article class="cpp-example" id="ex-3-04" data-example><header class="cpp-example-head"><span class="cpp-ex-id">3-04</span><div class="cpp-ex-heading"><h3>BFS 最短路（队列、无权图、距离数组）</h3><div class="cpp-ex-tags">队列 · 距离数组 · 无权图最短路</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定 n 个点 m 条边的无向无权图（1≤n≤1e5，0≤m≤2e5），求点 1 到点 n 的最少边数，无法到达输出 -1。</p><div class="cpp-label">思路</div><p>BFS 按层扩展，队列保证距离小的点先出队，某点第一次被访问时的距离就是它到起点的最少边数。把 d 初始化为 -1 兼作访问标记，并在入队时就写入距离，可以避免同一点被重复入队，也省掉额外的 visited 数组。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 100005;
+vector&lt;int&gt; g[N];
+int d[N];
+
+int main() {
+    int n, m;
+    cin &gt;&gt; n &gt;&gt; m;
+    for (int i = 0; i &lt; m; i++) {
+        int u, v;
+        cin &gt;&gt; u &gt;&gt; v;
+        g[u].push_back(v);
+        g[v].push_back(u);
+    }
+    fill(d, d + n + 1, -1);
+    queue&lt;int&gt; q;
+    d[1] = 0;
+    q.push(1);
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();
+        for (int v : g[u])
+            if (d[v] &lt; 0) {
+                d[v] = d[u] + 1;
+                q.push(v);
+            }
+    }
+    cout &lt;&lt; d[n] &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n+m) · 距离要在入队时赋值，出队再赋值会让同一点多次进队。</span></footer></article><article class="cpp-example" id="ex-3-05" data-example><header class="cpp-example-head"><span class="cpp-ex-id">3-05</span><div class="cpp-ex-heading"><h3>双向 BFS（从起点/终点同时扩展）</h3><div class="cpp-ex-tags">双向 BFS · 层扩展 · 两侧相遇</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定两个整数 a 和 b（1≤a≤b≤1e6），一次操作可以把 x 变成 x+1 或 2x，求把 a 变成 b 的最少操作次数。</p><div class="cpp-label">思路</div><p>起点侧每层做 x+1 和 2x，终点侧反过来做 x-1 和 x/2，两侧各走一半深度。每轮只扩展队列较小的一侧，某个点被两侧都标上距离时，两段距离相加就是答案；这样实际访问的状态远少于从单侧一路扫过去。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 1000005;
+int A, B, d[2][N];
+
+int go(queue&lt;int&gt;&amp; q, int s) {
+    int cnt = q.size(), best = 1 &lt;&lt; 30;
+    while (cnt--) {
+        int x = q.front();
+        q.pop();
+        for (int k = 0; k &lt; 2; k++) {
+            int t;
+            if (s == 0)
+                t = k ? x * 2 : x + 1;
+            else
+                t = k ? (x % 2 ? -1 : x / 2) : x - 1;
+            if (t &lt; A || t &gt; B || d[s][t] &gt;= 0)
+                continue;
+            d[s][t] = d[s][x] + 1;
+            q.push(t);
+            if (d[1 - s][t] &gt;= 0)
+                best = min(best, d[s][t] + d[1 - s][t]);
+        }
+    }
+    return best;
+}
+
+int main() {
+    cin &gt;&gt; A &gt;&gt; B;
+    if (A == B) {
+        cout &lt;&lt; 0 &lt;&lt; "\n";
+        return 0;
+    }
+    memset(d, -1, sizeof d);
+    d[0][A] = 0;
+    d[1][B] = 0;
+    queue&lt;int&gt; qa, qb;
+    qa.push(A);
+    qb.push(B);
+    while (!qa.empty() &amp;&amp; !qb.empty()) {
+        int ans = qa.size() &lt;= qb.size() ? go(qa, 0) : go(qb, 1);
+        if (ans &lt; (1 &lt;&lt; 30)) {
+            cout &lt;&lt; ans &lt;&lt; "\n";
+            return 0;
+        }
+    }
+    cout &lt;&lt; -1 &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(b) 个状态 · 折半的反向操作要求 x 是偶数，奇数只能先减一。</span></footer></article><article class="cpp-example" id="ex-3-06" data-example><header class="cpp-example-head"><span class="cpp-ex-id">3-06</span><div class="cpp-ex-heading"><h3>多源 BFS（超级源点、01 矩阵）</h3><div class="cpp-ex-tags">多源 BFS · 超级源点 · 01 矩阵</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定 n 行 m 列的 01 矩阵（1≤n,m≤1000），每行以不含空格的 01 串给出，对每个位置输出它到最近的 0 的曼哈顿距离。</p><div class="cpp-label">思路</div><p>对每个 1 单独做 BFS 最坏要 O((nm)^2)。把所有 0 一开始就按距离 0 入队，等价于接上一个超级源点连向每个 0，一次 BFS 就能同时求出所有格子到最近 0 的距离，每个格子只在第一次被访问时更新一次。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 1005;
+int n, m, d[N][N], qx[N * N], qy[N * N];
+
+int main() {
+    cin &gt;&gt; n &gt;&gt; m;
+    char s[N];
+    int h = 0, t = 0;
+    for (int i = 1; i &lt;= n; i++) {
+        cin &gt;&gt; s + 1;
+        for (int j = 1; j &lt;= m; j++) {
+            if (s[j] == '0') {
+                d[i][j] = 0;
+                qx[t] = i;
+                qy[t++] = j;
+            } else
+                d[i][j] = -1;
+        }
+    }
+    int dx[4] = {1, -1, 0, 0}, dy[4] = {0, 0, 1, -1};
+    while (h &lt; t) {
+        int x = qx[h], y = qy[h];
+        h++;
+        for (int k = 0; k &lt; 4; k++) {
+            int nx = x + dx[k], ny = y + dy[k];
+            if (nx &lt; 1 || nx &gt; n || ny &lt; 1 || ny &gt; m || d[nx][ny] != -1)
+                continue;
+            d[nx][ny] = d[x][y] + 1;
+            qx[t] = nx;
+            qy[t++] = ny;
+        }
+    }
+    for (int i = 1; i &lt;= n; i++)
+        for (int j = 1; j &lt;= m; j++)
+            cout &lt;&lt; d[i][j] &lt;&lt; " \n"[j == m];
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(nm) · 源点距离就是 0，未访问必须用 -1 标记，否则源点会被当成未访问。</span></footer></article><article class="cpp-example" id="ex-3-07" data-example><header class="cpp-example-head"><span class="cpp-ex-id">3-07</span><div class="cpp-ex-heading"><h3>迭代加深（IDDFS、深度上限）</h3><div class="cpp-ex-tags">迭代加深 · 深度上限 · 下界剪枝</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定 n 行 m 列的迷宫（1≤n,m≤20），S 是起点、T 是终点、# 是墙、. 是通路，求 S 到 T 的最少步数，走不到输出 -1。</p><div class="cpp-label">思路</div><p>状态空间可能大到存不下判重表，而直接 DFS 又会陷进长路径。迭代加深让深度上限从 0 每次加 1，做深度受限 DFS，第一次到达 T 时的上限就是最短步数；每层用曼哈顿距离这个下界剪掉剩余步数不够的分支，压住重复搜索的代价。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 25;
+int n, m, sx, sy, tx, ty;
+char g[N][N];
+int dx[4] = {1, -1, 0, 0}, dy[4] = {0, 0, 1, -1};
+
+bool dfs(int x, int y, int rem) {
+    if (x == tx &amp;&amp; y == ty)
+        return true;
+    if (abs(x - tx) + abs(y - ty) &gt; rem)
+        return false;
+    for (int k = 0; k &lt; 4; k++) {
+        int nx = x + dx[k], ny = y + dy[k];
+        if (nx &lt; 1 || nx &gt; n || ny &lt; 1 || ny &gt; m || g[nx][ny] == '#')
+            continue;
+        g[nx][ny] = '#';
+        if (dfs(nx, ny, rem - 1))
+            return true;
+        g[nx][ny] = '.';
+    }
+    return false;
+}
+
+int main() {
+    cin &gt;&gt; n &gt;&gt; m;
+    for (int i = 1; i &lt;= n; i++)
+        for (int j = 1; j &lt;= m; j++) {
+            cin &gt;&gt; g[i][j];
+            if (g[i][j] == 'S')
+                sx = i, sy = j;
+            if (g[i][j] == 'T')
+                tx = i, ty = j;
+        }
+    g[sx][sy] = '#';
+    for (int dep = 0; dep &lt;= n * m; dep++)
+        if (dfs(sx, sy, dep)) {
+            cout &lt;&lt; dep &lt;&lt; "\n";
+            return 0;
+        }
+    cout &lt;&lt; -1 &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(d·2^d) 最坏 · 上限从 0 递增会重复搜索浅层，没有下界剪枝就直接爆掉。</span></footer></article><article class="cpp-example" id="ex-3-08" data-example><header class="cpp-example-head"><span class="cpp-ex-id">3-08</span><div class="cpp-ex-heading"><h3>A* 算法（了解，估价函数、优先队列）</h3><div class="cpp-ex-tags">A* · 估价函数 · 优先队列</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定 n 行 m 列的正整数代价矩阵（1≤n,m≤100，代价 1 到 9），从左上走到右下，每步走上下左右相邻格，进入格子要付该格代价（含起点），求最小总代价。</p><div class="cpp-label">思路</div><p>Dijkstra 按已花代价 g 出队，A* 改按 f=g+h 出队，h 取当前位置到终点的曼哈顿距离：每走一步至少付 1，所以 h 不会高估剩余代价。终点第一次出队时它的 g 就是最优解；h 越接近真实剩余代价，被展开的无用状态越少。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 105;
+int n, m, c[N][N], d[N][N];
+
+struct S {
+    int x, y, g, f;
+
+    bool operator&lt;(const S&amp; o) const {
+        return f &gt; o.f;
+    }
+};
+
+int dx[4] = {1, -1, 0, 0}, dy[4] = {0, 0, 1, -1};
+
+int main() {
+    cin &gt;&gt; n &gt;&gt; m;
+    for (int i = 1; i &lt;= n; i++)
+        for (int j = 1; j &lt;= m; j++)
+            cin &gt;&gt; c[i][j];
+    memset(d, 0x3f, sizeof d);
+    priority_queue&lt;S&gt; pq;
+    d[1][1] = c[1][1];
+    pq.push({1, 1, d[1][1], d[1][1] + n + m - 2});
+    while (!pq.empty()) {
+        S u = pq.top();
+        pq.pop();
+        if (u.g &gt; d[u.x][u.y])
+            continue;
+        if (u.x == n &amp;&amp; u.y == m) {
+            cout &lt;&lt; u.g &lt;&lt; "\n";
+            return 0;
+        }
+        for (int k = 0; k &lt; 4; k++) {
+            int x = u.x + dx[k], y = u.y + dy[k];
+            if (x &lt; 1 || x &gt; n || y &lt; 1 || y &gt; m)
+                continue;
+            int ng = u.g + c[x][y];
+            if (ng &lt; d[x][y]) {
+                d[x][y] = ng;
+                pq.push({x, y, ng, ng + abs(x - n) + abs(y - m)});
+            }
+        }
+    }
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(nm log(nm)) · 估价函数一旦高估剩余代价，A* 会提前停在次优解上。</span></footer></article><article class="cpp-example" id="ex-3-09" data-example><header class="cpp-example-head"><span class="cpp-ex-id">3-09</span><div class="cpp-ex-heading"><h3>状态压缩搜索（钥匙迷宫、dist[x][y][mask]）</h3><div class="cpp-ex-tags">状态压缩 · 位掩码 · 三维距离数组</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定 n 行 m 列的迷宫（1≤n,m≤30），S 是起点、T 是终点、# 是墙、. 是通路、a 到 e 是钥匙、A 到 E 是对应的门，求 S 到 T 的最少步数，走不到输出 -1。</p><div class="cpp-label">思路</div><p>只记坐标会把“带着不同钥匙到达同一格”混成一个状态，剪掉本来合法的路径。把 5 把钥匙压成 mask 的一位，状态变成 (x,y,mask)：踩到钥匙就把对应位置 1，遇到门先检查那一位，然后在三维状态上跑 BFS，每个三元组只入队一次。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 35;
+int n, m, sx, sy, d[N][N][32];
+char g[N][N];
+int dx[4] = {1, -1, 0, 0}, dy[4] = {0, 0, 1, -1};
+
+struct S {
+    int x, y, k;
+};
+
+int main() {
+    cin &gt;&gt; n &gt;&gt; m;
+    for (int i = 1; i &lt;= n; i++)
+        for (int j = 1; j &lt;= m; j++) {
+            cin &gt;&gt; g[i][j];
+            if (g[i][j] == 'S')
+                sx = i, sy = j;
+        }
+    memset(d, -1, sizeof d);
+    queue&lt;S&gt; q;
+    d[sx][sy][0] = 0;
+    q.push({sx, sy, 0});
+    while (!q.empty()) {
+        S u = q.front();
+        q.pop();
+        if (g[u.x][u.y] == 'T') {
+            cout &lt;&lt; d[u.x][u.y][u.k] &lt;&lt; "\n";
+            return 0;
+        }
+        for (int t = 0; t &lt; 4; t++) {
+            int x = u.x + dx[t], y = u.y + dy[t];
+            if (x &lt; 1 || x &gt; n || y &lt; 1 || y &gt; m || g[x][y] == '#')
+                continue;
+            if (g[x][y] &gt;= 'A' &amp;&amp; g[x][y] &lt;= 'E' &amp;&amp; !((u.k &gt;&gt; (g[x][y] - 'A')) &amp; 1))
+                continue;
+            int k = u.k;
+            if (g[x][y] &gt;= 'a' &amp;&amp; g[x][y] &lt;= 'e')
+                k |= 1 &lt;&lt; (g[x][y] - 'a');
+            if (d[x][y][k] &gt;= 0)
+                continue;
+            d[x][y][k] = d[u.x][u.y][u.k] + 1;
+            q.push({x, y, k});
+        }
+    }
+    cout &lt;&lt; -1 &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(nm·2^5) · 判重必须用带 mask 的三维距离，只按坐标判重会挡掉合法路径。</span></footer></article><div class="cpp-empty" data-filter-empty>没有匹配的例题，换个关键词试试。</div></section><aside class="cpp-pitfalls"><div class="cpp-label">PITFALLS</div><h2>本模块易错点</h2><ul class="cpp-pitfall-list"><li>回溯后忘记清标记，兄弟分支少用数字</li><li>距离数组在出队时才赋值，同一点会重复入队</li><li>记忆化把合法值 0 当成未访问</li><li>迭代加深漏写下界剪枝，退化成指数 DFS</li><li>状态压缩只按坐标判重，丢掉了钥匙信息</li></ul></aside><nav class="cpp-pager" aria-label="模块翻页"><a href="module-02.html"><small>← 上一站</small><strong>模块 02 · 基础算法</strong></a><a class="cpp-pager-next" href="module-04.html"><small>下一站 →</small><strong>模块 04 · 动态规划</strong></a></nav>
+</div>
+</main>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="返回顶部">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+</button>
+</body>
+</html>

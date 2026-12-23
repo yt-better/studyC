@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模块 05 图论 · SIIU C++ 算法一本通</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="flat.css">
+    <script src="main.js"></script>
+    <script src="cpp.js" defer></script>
+</head>
+<body class="cpp-page">
+<script>
+    // 立即恢复，无闪烁
+    if (localStorage.getItem('sidebarCollapsed') === '1') {
+        document.body.classList.add('sidebar-collapsed');
+    }
+</script>
+<aside class="sidebar" id="sidebar"><div class="sidebar-header"><button class="toggle-btn" onclick="toggleSidebar()"><img src="menu.svg" alt="菜单"></button><span class="logo-text" onclick="toggleSidebar()">SIIU</span><span class="system-time" id="systemTime"></span></div><nav class="sidebar-nav"><ul><li><a href="index.html"><img src="cpp.svg" class="nav-icon" alt=""><span class="nav-text">C++ 一本通</span></a></li><li><a href="stl.html"><img src="stl.svg" class="nav-icon" alt=""><span class="nav-text">STL 三件套</span></a></li><li><a href="lab.html"><img src="lab.svg" class="nav-icon" alt=""><span class="nav-text">STL 实验室</span></a></li><li class="cpp-nav-label">12 个模块</li><li><a href="module-01.html"><img src="01.svg" class="nav-icon" alt=""><span class="nav-text">01 语法与 STL</span></a></li><li><a href="module-02.html"><img src="02.svg" class="nav-icon" alt=""><span class="nav-text">02 基础算法</span></a></li><li><a href="module-03.html"><img src="03.svg" class="nav-icon" alt=""><span class="nav-text">03 搜索</span></a></li><li><a href="module-04.html"><img src="04.svg" class="nav-icon" alt=""><span class="nav-text">04 动态规划</span></a></li><li class="active"><a href="module-05.html"><img src="05.svg" class="nav-icon" alt=""><span class="nav-text">05 图论</span></a></li><li><a href="module-06.html"><img src="06.svg" class="nav-icon" alt=""><span class="nav-text">06 数据结构</span></a></li><li><a href="module-07.html"><img src="07.svg" class="nav-icon" alt=""><span class="nav-text">07 数学</span></a></li><li><a href="module-08.html"><img src="08.svg" class="nav-icon" alt=""><span class="nav-text">08 计算几何</span></a></li><li><a href="module-09.html"><img src="09.svg" class="nav-icon" alt=""><span class="nav-text">09 杂项</span></a></li><li><a href="module-10.html"><img src="10.svg" class="nav-icon" alt=""><span class="nav-text">10 常考题型</span></a></li><li><a href="module-11.html"><img src="11.svg" class="nav-icon" alt=""><span class="nav-text">11 竞赛技巧</span></a></li><li><a href="module-12.html"><img src="12.svg" class="nav-icon" alt=""><span class="nav-text">12 模板清单</span></a></li></ul></nav><div class="sidebar-footer"><p>&copy; 2027</p><p>ωγτ</p></div></aside>
+<button class="expand-btn" id="expandBtn" onclick="toggleSidebar()">
+    <img src="menu.svg" alt="展开">
+</button>
+<main class="main-content" id="mainContent">
+<div class="cpp-shell">
+<header class="cpp-page-head"><span class="cpp-eyebrow">MODULE 05 / GRAPH THEORY</span><div class="cpp-page-title-row"><img class="cpp-page-icon" src="05.svg" alt=""><div><h1 class="cpp-title">图论</h1><div class="cpp-page-meta">16 道例题  ·  ★★★★</div></div></div><p class="cpp-lead">图论是蓝桥杯省赛与国赛的必考板块：最短路、最小生成树、拓扑排序、连通性与二分图各占一席。复习时先固定三种存图与一套 DFS 框架，再按点、边、环、连通块四条线索把模板串起来，多数题目都能拼成套路。</p><div class="cpp-must"><span class="cpp-label">必会</span><div class="cpp-chip-list"><span class="cpp-chip">三种存图与图遍历框架</span><span class="cpp-chip">Dijkstra 与堆优化</span><span class="cpp-chip">并查集与最小生成树</span><span class="cpp-chip">拓扑排序判环与逆序输出</span><span class="cpp-chip">Tarjan 与二分图匹配</span></div></div><div class="cpp-note">本模块沿用原书的 C++17 赛场写法；部分模板为了贴近时限保留静态数组。用容器组织的写法见 <a href="stl.html">STL 三件套</a> 与 <a href="stl.html#migration">写法迁移表</a>。所有代码默认省略 <code>#include &lt;bits/stdc++.h&gt;</code> 与 <code>using namespace std;</code>。</div></header><section class="cpp-section" id="examples"><div class="cpp-section-head"><div><span class="cpp-eyebrow">WORKED EXAMPLES</span><h2 class="cpp-section-title">例题</h2></div><span class="cpp-chip">16 道</span></div><div class="cpp-ex-index"><span class="cpp-label">本模块例题</span><div class="cpp-chip-list"><a class="cpp-chip" href="#ex-5-01">5-01</a><a class="cpp-chip" href="#ex-5-02">5-02</a><a class="cpp-chip" href="#ex-5-03">5-03</a><a class="cpp-chip" href="#ex-5-04">5-04</a><a class="cpp-chip" href="#ex-5-05">5-05</a><a class="cpp-chip" href="#ex-5-06">5-06</a><a class="cpp-chip" href="#ex-5-07">5-07</a><a class="cpp-chip" href="#ex-5-08">5-08</a><a class="cpp-chip" href="#ex-5-09">5-09</a><a class="cpp-chip" href="#ex-5-10">5-10</a><a class="cpp-chip" href="#ex-5-11">5-11</a><a class="cpp-chip" href="#ex-5-12">5-12</a><a class="cpp-chip" href="#ex-5-13">5-13</a><a class="cpp-chip" href="#ex-5-14">5-14</a><a class="cpp-chip" href="#ex-5-15">5-15</a><a class="cpp-chip" href="#ex-5-16">5-16</a></div></div><div class="cpp-filter"><label for="exFilter">筛选本模块</label><input id="exFilter" type="search" placeholder="输入关键词，例如 vector / 二分 / 排序" data-example-filter autocomplete="off"><span class="cpp-filter-count" data-filter-count>16 / 16</span></div><article class="cpp-example" id="ex-5-01" data-example><header class="cpp-example-head"><span class="cpp-ex-id">5-01</span><div class="cpp-ex-heading"><h3>图的三种存储（邻接矩阵、邻接表、链式前向星）</h3><div class="cpp-ex-tags">邻接矩阵 · 邻接表 · 链式前向星</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定 n 个点 m 条有向边，第 i 条从 u 指向 v、边权为 w。用链式前向星存图，按编号 1..n 输出每个点的出度与出边权值之和。1≤n≤1e5，0≤m≤2e5，1≤w≤1e9。</p><div class="cpp-label">思路</div><p>选存储方式只看两件事：要不要 O(1) 查边、图稠不稠密。邻接矩阵空间 O(n^2)，只适合 n≤500 的稠密图或需要传递闭包的场合；vector 邻接表写法短、遍历快，是默认选择；链式前向星用 head/nxt/to 三个数组把边串成链表，可带边编号，适合按边处理的问题，例如求桥。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 100005, M = 200005;
+int head[N], nxt[M], to[M], w[M], deg[N], cnt;
+long long sum[N];
+
+int main() {
+    int n, m;
+    cin &gt;&gt; n &gt;&gt; m;
+    memset(head, -1, sizeof(head));
+    for (int i = 0; i &lt; m; i++) {
+        int u, v, c;
+        cin &gt;&gt; u &gt;&gt; v &gt;&gt; c;
+        to[cnt] = v;
+        w[cnt] = c;
+        nxt[cnt] = head[u];
+        head[u] = cnt++;
+        deg[u]++;
+        sum[u] += c;
+    }
+    for (int i = 1; i &lt;= n; i++)
+        cout &lt;&lt; deg[i] &lt;&lt; " " &lt;&lt; sum[i] &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n+m) · head 必须 memset 成 -1，cnt 从 0 开始；拿 0 当空指针会吞掉第一条边。</span></footer></article><article class="cpp-example" id="ex-5-02" data-example><header class="cpp-example-head"><span class="cpp-ex-id">5-02</span><div class="cpp-ex-heading"><h3>Dijkstra（堆优化、非负权）</h3><div class="cpp-ex-tags">堆优化 · 非负权 · 单源最短路</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定 n 个点 m 条有向边，边权非负。输出 1 号点到 1..n 每个点的最短路长度，不可达输出 -1。1≤n≤1e5，1≤m≤2e5，0≤w≤1e9。</p><div class="cpp-label">思路</div><p>Dijkstra 的正确性来自贪心不变量：从堆里取出的未确定点，其距离已经最小，因为任何更短的路径都得先经过一个距离更大的点，非负权保证后面不会变短。堆中存 (距离,点)，取出时发现距离已过期就直接跳过。负权边会破坏这个不变量，只能改用 Bellman-Ford 或 SPFA。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 100005;
+const long long INF = 1e18;
+typedef pair&lt;long long, int&gt; P;
+vector&lt;pair&lt;int, int&gt;&gt; g[N];
+long long d[N];
+
+int main() {
+    int n, m;
+    cin &gt;&gt; n &gt;&gt; m;
+    for (int i = 0; i &lt; m; i++) {
+        int u, v, w;
+        cin &gt;&gt; u &gt;&gt; v &gt;&gt; w;
+        g[u].push_back({v, w});
+    }
+    for (int i = 1; i &lt;= n; i++)
+        d[i] = INF;
+    priority_queue&lt;P, vector&lt;P&gt;, greater&lt;P&gt;&gt; q;
+    d[1] = 0;
+    q.push({0, 1});
+    while (!q.empty()) {
+        auto [du, u] = q.top();
+        q.pop();
+        if (du &gt; d[u])
+            continue;
+        for (auto [v, w] : g[u])
+            if (du + w &lt; d[v]) {
+                d[v] = du + w;
+                q.push({d[v], v});
+            }
+    }
+    for (int i = 1; i &lt;= n; i++) {
+        if (d[i] == INF)
+            cout &lt;&lt; -1 &lt;&lt; "\n";
+        else
+            cout &lt;&lt; d[i] &lt;&lt; "\n";
+    }
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O((n+m) log m) · 距离用 long long；有负权边时答案会错，不是慢，是错。</span></footer></article><article class="cpp-example" id="ex-5-03" data-example><header class="cpp-example-head"><span class="cpp-ex-id">5-03</span><div class="cpp-ex-heading"><h3>Bellman-Ford（负权、负环）</h3><div class="cpp-ex-tags">负权 · 松弛 n-1 轮 · 负环判定</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定 n 个点 m 条有向边，边权可正可负。求 1 号点到 1..n 每个点的最短路；若存在从 1 号点可达的负环，输出一行 NEG；不可达点输出 INF。1≤n≤1000，1≤m≤2000，|w|≤1e4。</p><div class="cpp-label">思路</div><p>最短路最多经过 n-1 条边，所以对所有边松弛 n-1 轮必定收敛；第 n 轮若还能把某个距离改小，就说明存在从源点可达的负环。O(nm) 的代价换来的是能处理负权与负环。松弛前要判断 d[u] 是否已经可达，否则 INF 会参与加法、把不可达点也算进来。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 1005, M = 2005;
+const long long INF = 1e18;
+
+struct E {
+    int u, v, w;
+} e[M];
+
+long long d[N];
+
+int main() {
+    int n, m;
+    cin &gt;&gt; n &gt;&gt; m;
+    for (int i = 0; i &lt; m; i++)
+        cin &gt;&gt; e[i].u &gt;&gt; e[i].v &gt;&gt; e[i].w;
+    for (int i = 1; i &lt;= n; i++)
+        d[i] = INF;
+    d[1] = 0;
+    bool neg = false;
+    for (int k = 0; k &lt; n &amp;&amp; !neg; k++) {
+        bool upd = false;
+        for (int i = 0; i &lt; m; i++) {
+            int u = e[i].u, v = e[i].v, w = e[i].w;
+            if (d[u] &lt; INF &amp;&amp; d[u] + w &lt; d[v]) {
+                d[v] = d[u] + w;
+                upd = true;
+                if (k == n - 1)
+                    neg = true;
+            }
+        }
+        if (!upd)
+            break;
+    }
+    if (neg) {
+        cout &lt;&lt; "NEG\n";
+        return 0;
+    }
+    for (int i = 1; i &lt;= n; i++) {
+        if (d[i] == INF)
+            cout &lt;&lt; "INF\n";
+        else
+            cout &lt;&lt; d[i] &lt;&lt; "\n";
+    }
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(nm) · 第 n 轮还能松弛才是负环；边要存下来重复用，不能边读边松。</span></footer></article><article class="cpp-example" id="ex-5-04" data-example><header class="cpp-example-head"><span class="cpp-ex-id">5-04</span><div class="cpp-ex-heading"><h3>SPFA（队列优化、负环计数）</h3><div class="cpp-ex-tags">队列优化 · 负环计数 · 入队去重</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定 n 个点 m 条有向边，边权可负。求 1 号点到各点的最短路；若存在从 1 号点可达的负环输出 NEG，不可达点输出 INF。1≤n≤5000，1≤m≤20000，|w|≤1e4。</p><div class="cpp-label">思路</div><p>SPFA 只把距离被改小的点重新入队，是 Bellman-Ford 的队列版：一个点被松弛得越多，说明找到的最短路经过的边越多。记录每个点当前最短路经过的边数 cnt，若某次更新后 cnt[v]≥n，这条路径上必有环，而它能继续变短只能是负环。inq 数组保证同一点在队列中只出现一次。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 5005;
+const long long INF = 1e18;
+vector&lt;pair&lt;int, int&gt;&gt; g[N];
+long long d[N];
+int cnt[N];
+bool inq[N];
+
+int main() {
+    int n, m;
+    cin &gt;&gt; n &gt;&gt; m;
+    while (m--) {
+        int u, v, w;
+        cin &gt;&gt; u &gt;&gt; v &gt;&gt; w;
+        g[u].push_back({v, w});
+    }
+    for (int i = 1; i &lt;= n; i++)
+        d[i] = INF;
+    queue&lt;int&gt; q;
+    d[1] = 0;
+    q.push(1);
+    inq[1] = true;
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();
+        inq[u] = false;
+        if (d[u] == INF)
+            continue;
+        for (auto [v, w] : g[u])
+            if (d[u] + w &lt; d[v]) {
+                d[v] = d[u] + w;
+                cnt[v] = cnt[u] + 1;
+                if (cnt[v] &gt;= n) {
+                    cout &lt;&lt; "NEG\n";
+                    return 0;
+                }
+                if (!inq[v]) {
+                    inq[v] = true;
+                    q.push(v);
+                }
+            }
+    }
+    for (int i = 1; i &lt;= n; i++) {
+        if (d[i] == INF)
+            cout &lt;&lt; "INF\n";
+        else
+            cout &lt;&lt; d[i] &lt;&lt; "\n";
+    }
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>期望 O(km)，最坏 O(nm) · 出队后要清 inq，否则同一点重复入队会退化。</span></footer></article><article class="cpp-example" id="ex-5-05" data-example><header class="cpp-example-head"><span class="cpp-ex-id">5-05</span><div class="cpp-ex-heading"><h3>Floyd（多源最短路、传递闭包）</h3><div class="cpp-ex-tags">三重循环 · 多源最短路 · 传递闭包</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定 n 个点 m 条有向边，q 次询问 u 到 v 的最短路长度，不可达输出 -1。1≤n≤300，0≤m≤45000，1≤q≤1e5，0≤w≤1e4。</p><div class="cpp-label">思路</div><p>Floyd 本质是 DP：d[i][j] 表示只允许用前 k 个点中转时的最短路，k 每加一就尝试以 k 为新中转点更新所有点对。k 必须放在最外层，否则同一轮里用刚更新的值再更新会重复计数，这是最常见的写错。传递闭包只需把边权换成 0/1、把 min 换成或运算，代码形状完全一样。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 305;
+const long long INF = 1e18;
+long long d[N][N];
+
+int main() {
+    int n, m, q;
+    cin &gt;&gt; n &gt;&gt; m &gt;&gt; q;
+    for (int i = 1; i &lt;= n; i++)
+        for (int j = 1; j &lt;= n; j++)
+            d[i][j] = (i == j ? 0 : INF);
+    while (m--) {
+        int u, v, w;
+        cin &gt;&gt; u &gt;&gt; v &gt;&gt; w;
+        d[u][v] = min(d[u][v], (long long)w);
+    }
+    for (int k = 1; k &lt;= n; k++)
+        for (int i = 1; i &lt;= n; i++)
+            for (int j = 1; j &lt;= n; j++)
+                if (d[i][k] + d[k][j] &lt; d[i][j])
+                    d[i][j] = d[i][k] + d[k][j];
+    while (q--) {
+        int u, v;
+        cin &gt;&gt; u &gt;&gt; v;
+        if (d[u][v] == INF)
+            cout &lt;&lt; -1 &lt;&lt; "\n";
+        else
+            cout &lt;&lt; d[u][v] &lt;&lt; "\n";
+    }
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n^3) · k 必须在最外层；重边只保留最小的那条，INF 用 1e18 加法不溢出。</span></footer></article><article class="cpp-example" id="ex-5-06" data-example><header class="cpp-example-head"><span class="cpp-ex-id">5-06</span><div class="cpp-ex-heading"><h3>Kruskal（并查集、排序）</h3><div class="cpp-ex-tags">按边权排序 · 并查集 · 最小生成树</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定 n 个点 m 条无向边，求最小生成树的边权之和；图不连通输出 -1。1≤n≤1e5，1≤m≤2e5，1≤w≤1e9。</p><div class="cpp-label">思路</div><p>Kruskal 是贪心：把边按权值从小到大扫，只要两端点不在同一连通块就选它。正确性由切割性质保证——当前最小的跨块边一定属于某棵最小生成树。并查集负责近似 O(1) 的连通判断，排序是主要开销；选满 n-1 条边就停，最后用边数判断是否连通。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 100005, M = 200005;
+
+struct E {
+    int u, v, w;
+} e[M];
+
+int f[N];
+
+int find(int x) {
+    while (f[x] != x) {
+        f[x] = f[f[x]];
+        x = f[x];
+    }
+    return x;
+}
+
+bool cmp(const E&amp; a, const E&amp; b) {
+    return a.w &lt; b.w;
+}
+
+int main() {
+    int n, m;
+    cin &gt;&gt; n &gt;&gt; m;
+    for (int i = 0; i &lt; m; i++)
+        cin &gt;&gt; e[i].u &gt;&gt; e[i].v &gt;&gt; e[i].w;
+    sort(e, e + m, cmp);
+    for (int i = 1; i &lt;= n; i++)
+        f[i] = i;
+    long long ans = 0;
+    int cnt = 0;
+    for (int i = 0; i &lt; m &amp;&amp; cnt &lt; n - 1; i++) {
+        int a = find(e[i].u), b = find(e[i].v);
+        if (a != b) {
+            f[a] = b;
+            ans += e[i].w;
+            cnt++;
+        }
+    }
+    if (cnt &lt; n - 1)
+        cout &lt;&lt; -1 &lt;&lt; "\n";
+    else
+        cout &lt;&lt; ans &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(m log m) · 选不到 n-1 条边就是 -1；ans 要用 long long，权值累加会爆 int。</span></footer></article><article class="cpp-example" id="ex-5-07" data-example><header class="cpp-example-head"><span class="cpp-ex-id">5-07</span><div class="cpp-ex-heading"><h3>Prim（堆优化、稠密图）</h3><div class="cpp-ex-tags">堆优化 · 点集扩展 · 最小生成树</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定 n 个点 m 条无向边，求最小生成树边权和；不连通输出 -1。1≤n≤1e5，0≤m≤2e5，1≤w≤1e9。</p><div class="cpp-label">思路</div><p>Prim 维护一个已确定的点集，每次把离该集合最近的点用一条边拉进来，这条边就是生成树的一条边。堆里存“到点集的最近距离”，所以一个点可能被压入多次，出堆时用 vis 判重即可。稠密图上它比 Kruskal 少一次排序，稀疏图两者差别不大。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 100005;
+typedef pair&lt;int, int&gt; P;
+vector&lt;pair&lt;int, int&gt;&gt; g[N];
+bool vis[N];
+
+int main() {
+    int n, m;
+    cin &gt;&gt; n &gt;&gt; m;
+    for (int i = 0; i &lt; m; i++) {
+        int u, v, w;
+        cin &gt;&gt; u &gt;&gt; v &gt;&gt; w;
+        g[u].push_back({v, w});
+        g[v].push_back({u, w});
+    }
+    priority_queue&lt;P, vector&lt;P&gt;, greater&lt;P&gt;&gt; q;
+    q.push({0, 1});
+    long long ans = 0;
+    int cnt = 0;
+    while (!q.empty() &amp;&amp; cnt &lt; n) {
+        auto [w, u] = q.top();
+        q.pop();
+        if (vis[u])
+            continue;
+        vis[u] = true;
+        ans += w;
+        cnt++;
+        for (auto [v, c] : g[u])
+            if (!vis[v])
+                q.push({c, v});
+    }
+    if (cnt &lt; n)
+        cout &lt;&lt; -1 &lt;&lt; "\n";
+    else
+        cout &lt;&lt; ans &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(m log m) · 判重用 vis 而不是堆里的距离，同一个点会被压入多条边。</span></footer></article><article class="cpp-example" id="ex-5-08" data-example><header class="cpp-example-head"><span class="cpp-ex-id">5-08</span><div class="cpp-ex-heading"><h3>拓扑排序 Kahn（入度、队列、判环）</h3><div class="cpp-ex-tags">入度 · 队列 · 判环</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定 n 个点 m 条有向边，输出任意一个拓扑序；若有环则输出 -1。1≤n≤1e5，0≤m≤2e5。</p><div class="cpp-label">思路</div><p>Kahn 反复取出入度为 0 的点：此刻它前面已经没有未处理的点，可以安全地排进答案；出队时把它的出边删掉，入度减到 0 的点再入队。若最后排出的点数小于 n，剩下的点全卡在环上，说明有环。这也是有向图能否拓扑排序的判据。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 100005;
+vector&lt;int&gt; g[N];
+int deg[N];
+
+int main() {
+    int n, m;
+    cin &gt;&gt; n &gt;&gt; m;
+    for (int i = 0; i &lt; m; i++) {
+        int u, v;
+        cin &gt;&gt; u &gt;&gt; v;
+        g[u].push_back(v);
+        deg[v]++;
+    }
+    queue&lt;int&gt; q;
+    for (int i = 1; i &lt;= n; i++)
+        if (!deg[i])
+            q.push(i);
+    vector&lt;int&gt; ans;
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();
+        ans.push_back(u);
+        for (int v : g[u])
+            if (--deg[v] == 0)
+                q.push(v);
+    }
+    if ((int)ans.size() &lt; n) {
+        cout &lt;&lt; -1 &lt;&lt; "\n";
+        return 0;
+    }
+    for (int i = 0; i &lt; n; i++)
+        cout &lt;&lt; ans[i] &lt;&lt; " \n"[i == n - 1];
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n+m) · 判环看入队点数是否等于 n，队列空不等于没有环。</span></footer></article><article class="cpp-example" id="ex-5-09" data-example><header class="cpp-example-head"><span class="cpp-ex-id">5-09</span><div class="cpp-ex-heading"><h3>拓扑排序 DFS（三色标记、逆序输出）</h3><div class="cpp-ex-tags">三色标记 · 逆序输出 · 判环</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定 n 个点 m 条有向边，用 DFS 求一个拓扑序；有环输出 -1。1≤n≤10000，0≤m≤1e5。</p><div class="cpp-label">思路</div><p>DFS 的完成顺序天然是逆拓扑序：一个点要把所有后继都处理完，才把自己压进序列，反过来读就是先点后后继。三色标记把点分成未访问、在栈中、已完成：扫到在栈中的点，说明回到了当前 DFS 路径上，即存在环。与 Kahn 相比它不需要入度，适合边操作类题目。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 10005;
+vector&lt;int&gt; g[N];
+int c[N];
+vector&lt;int&gt; ans;
+
+bool dfs(int u) {
+    c[u] = 1;
+    for (int v : g[u]) {
+        if (c[v] == 1)
+            return false;
+        if (c[v] == 0 &amp;&amp; !dfs(v))
+            return false;
+    }
+    c[u] = 2;
+    ans.push_back(u);
+    return true;
+}
+
+int main() {
+    int n, m;
+    cin &gt;&gt; n &gt;&gt; m;
+    for (int i = 0; i &lt; m; i++) {
+        int u, v;
+        cin &gt;&gt; u &gt;&gt; v;
+        g[u].push_back(v);
+    }
+    for (int i = 1; i &lt;= n; i++)
+        if (!c[i] &amp;&amp; !dfs(i)) {
+            cout &lt;&lt; -1 &lt;&lt; "\n";
+            return 0;
+        }
+    reverse(ans.begin(), ans.end());
+    for (int i = 0; i &lt; n; i++)
+        cout &lt;&lt; ans[i] &lt;&lt; " \n"[i == n - 1];
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n+m) · 递归深度可达 n，n 到 1e5 要手写栈，否则容易栈溢出。</span></footer></article><article class="cpp-example" id="ex-5-10" data-example><header class="cpp-example-head"><span class="cpp-ex-id">5-10</span><div class="cpp-ex-heading"><h3>并查集（路径压缩、按秩合并）</h3><div class="cpp-ex-tags">路径压缩 · 按秩合并 · 连通性</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>维护 n 个元素，m 次操作：1 x y 合并 x 与 y，2 x y 询问二者是否在同一集合，是输出 Y，否输出 N。1≤n,m≤1e5。</p><div class="cpp-label">思路</div><p>每个集合用一棵树表示，根代表集合；find 沿父亲找到根，同时把路径上的点直接挂到根上，这就是路径压缩。合并时谁当父亲无所谓，但按大小合并能把树高压在 O(log n)，与路径压缩叠加后单次操作近似 O(1)。递归 find 在链很长时会爆栈，模板一律用迭代的路径减半。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 100005;
+int f[N], sz[N];
+
+int find(int x) {
+    while (f[x] != x) {
+        f[x] = f[f[x]];
+        x = f[x];
+    }
+    return x;
+}
+
+int main() {
+    int n, m;
+    cin &gt;&gt; n &gt;&gt; m;
+    for (int i = 1; i &lt;= n; i++) {
+        f[i] = i;
+        sz[i] = 1;
+    }
+    while (m--) {
+        int op, x, y;
+        cin &gt;&gt; op &gt;&gt; x &gt;&gt; y;
+        int a = find(x), b = find(y);
+        if (op == 1) {
+            if (a == b)
+                continue;
+            if (sz[a] &lt; sz[b])
+                swap(a, b);
+            f[b] = a;
+            sz[a] += sz[b];
+        } else
+            cout &lt;&lt; (a == b ? "Y\n" : "N\n");
+    }
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>近似 O(1) · 合并后要更新 sz，路径压缩后 sz 只有根节点的值有意义。</span></footer></article><article class="cpp-example" id="ex-5-11" data-example><header class="cpp-example-head"><span class="cpp-ex-id">5-11</span><div class="cpp-ex-heading"><h3>Tarjan 强连通分量（dfn/low、栈）</h3><div class="cpp-ex-tags">dfn/low · 栈 · 强连通分量</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定 n 个点 m 条有向边，输出强连通分量个数与最大分量的点数。1≤n≤20000，0≤m≤1e5。</p><div class="cpp-label">思路</div><p>dfn 是 DFS 时间戳，low 是当前点及其子树能追溯到的最小 dfn。把点压进栈，若某点满足 low[u]==dfn[u]，它就是所在分量的根，栈中从它到栈顶恰好是一个强连通分量。只有仍在栈中的点才能用 dfn[v] 更新 low，已出栈的点属于别的分量，碰不得。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 20005;
+vector&lt;int&gt; g[N];
+int dfn[N], low[N], st[N], tp, tot, cc, sz[N];
+bool in[N];
+
+void tar(int u) {
+    dfn[u] = low[u] = ++tot;
+    st[++tp] = u;
+    in[u] = true;
+    for (int v : g[u]) {
+        if (!dfn[v]) {
+            tar(v);
+            low[u] = min(low[u], low[v]);
+        } else if (in[v])
+            low[u] = min(low[u], dfn[v]);
+    }
+    if (low[u] == dfn[u]) {
+        cc++;
+        int v;
+        do {
+            v = st[tp--];
+            in[v] = false;
+            sz[cc]++;
+        } while (v != u);
+    }
+}
+
+int main() {
+    int n, m;
+    cin &gt;&gt; n &gt;&gt; m;
+    for (int i = 0; i &lt; m; i++) {
+        int u, v;
+        cin &gt;&gt; u &gt;&gt; v;
+        g[u].push_back(v);
+    }
+    for (int i = 1; i &lt;= n; i++)
+        if (!dfn[i])
+            tar(i);
+    int mx = 0;
+    for (int i = 1; i &lt;= cc; i++)
+        mx = max(mx, sz[i]);
+    cout &lt;&lt; cc &lt;&lt; " " &lt;&lt; mx &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n+m) · 只有栈内的点能更新 low；出栈后忘记把 in 置回 false 会合并分量。</span></footer></article><article class="cpp-example" id="ex-5-12" data-example><header class="cpp-example-head"><span class="cpp-ex-id">5-12</span><div class="cpp-ex-heading"><h3>Kosaraju（两遍 DFS、反图）</h3><div class="cpp-ex-tags">两遍 DFS · 反图 · 强连通分量</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定 n 个点 m 条有向边，输出强连通分量个数与最大分量的点数。1≤n≤20000，0≤m≤1e5。</p><div class="cpp-label">思路</div><p>第一遍在正图上 DFS，按完成时间给点编号；第二遍按完成时间的逆序在反图上 DFS，每次能搜到的一整块就是一个强连通分量。反图把所有边反向，从分量出发再也走不到它的后继分量，所以第二遍不会漏到别的分量里去。两遍都是 O(n+m)，比 Tarjan 好写但常数更大。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 20005;
+vector&lt;int&gt; g[N], rg[N];
+bool vis[N];
+int ord[N], p;
+
+void dfs1(int u) {
+    vis[u] = true;
+    for (int v : g[u])
+        if (!vis[v])
+            dfs1(v);
+    ord[p++] = u;
+}
+
+int dfs2(int u) {
+    vis[u] = true;
+    int s = 1;
+    for (int v : rg[u])
+        if (!vis[v])
+            s += dfs2(v);
+    return s;
+}
+
+int main() {
+    int n, m;
+    cin &gt;&gt; n &gt;&gt; m;
+    for (int i = 0; i &lt; m; i++) {
+        int u, v;
+        cin &gt;&gt; u &gt;&gt; v;
+        g[u].push_back(v);
+        rg[v].push_back(u);
+    }
+    for (int i = 1; i &lt;= n; i++)
+        if (!vis[i])
+            dfs1(i);
+    memset(vis, 0, sizeof(vis));
+    int cc = 0, mx = 0;
+    for (int i = p - 1; i &gt;= 0; i--) {
+        int u = ord[i];
+        if (!vis[u]) {
+            cc++;
+            mx = max(mx, dfs2(u));
+        }
+    }
+    cout &lt;&lt; cc &lt;&lt; " " &lt;&lt; mx &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n+m) · 第二遍必须逆完成序且在反图上 DFS，顺序反了会算错。</span></footer></article><article class="cpp-example" id="ex-5-13" data-example><header class="cpp-example-head"><span class="cpp-ex-id">5-13</span><div class="cpp-ex-heading"><h3>割点与桥（low 值判定）</h3><div class="cpp-ex-tags">dfn/low · 割点 · 桥</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定 n 个点 m 条无向边，允许重边，输出割点个数与桥的条数。1≤n≤20000，0≤m≤1e5。</p><div class="cpp-label">思路</div><p>无向图 DFS 中没有横向边，只有树边和回边，因此 low[v] 表示 v 的子树绕过父边能回到的最早时间戳。删掉 u 后 v 的子树断开的条件是 low[v]&gt;=dfn[u]，这是割点；边 (u,v) 成为桥的条件更严格：low[v]&gt;dfn[u]。根要单独判：子树数大于 1 才是割点。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 20005;
+vector&lt;pair&lt;int, int&gt;&gt; g[N];
+int dfn[N], low[N], ti, cntc, cntb;
+bool cut[N];
+
+void dfs(int u, int pe) {
+    dfn[u] = low[u] = ++ti;
+    int ch = 0;
+    for (auto [v, id] : g[u]) {
+        if (id == pe)
+            continue;
+        if (!dfn[v]) {
+            dfs(v, id);
+            ch++;
+            low[u] = min(low[u], low[v]);
+            if (low[v] &gt;= dfn[u])
+                cut[u] = true;
+            if (low[v] &gt; dfn[u])
+                cntb++;
+        } else
+            low[u] = min(low[u], dfn[v]);
+    }
+    if (pe == 0 &amp;&amp; ch &lt; 2)
+        cut[u] = false;
+    if (cut[u])
+        cntc++;
+}
+
+int main() {
+    int n, m;
+    cin &gt;&gt; n &gt;&gt; m;
+    for (int i = 1; i &lt;= m; i++) {
+        int u, v;
+        cin &gt;&gt; u &gt;&gt; v;
+        g[u].push_back({v, i});
+        g[v].push_back({u, i});
+    }
+    for (int i = 1; i &lt;= n; i++)
+        if (!dfn[i])
+            dfs(i, 0);
+    cout &lt;&lt; cntc &lt;&lt; " " &lt;&lt; cntb &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n+m) · 根要额外判 ch&gt;1；判桥必须按边编号，按父点去重会漏掉重边。</span></footer></article><article class="cpp-example" id="ex-5-14" data-example><header class="cpp-example-head"><span class="cpp-ex-id">5-14</span><div class="cpp-ex-heading"><h3>二分图染色（奇环判定）</h3><div class="cpp-ex-tags">BFS 染色 · 奇环 · 二分图</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定 n 个点 m 条无向边，判断是否为二分图，是输出 YES，否输出 NO。1≤n≤1e5，0≤m≤2e5。</p><div class="cpp-label">思路</div><p>二分图等价于不存在奇环。从每个未染色的点出发 BFS，把邻居染成相反颜色；若遇到已染色且颜色相同的邻居，说明这个环长为奇数，立即返回 NO。图可能不连通，必须对每个连通块都启动一次染色。自环会直接染出冲突，正好符合二分图定义。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 100005;
+vector&lt;int&gt; g[N];
+int c[N];
+
+int main() {
+    int n, m;
+    cin &gt;&gt; n &gt;&gt; m;
+    for (int i = 0; i &lt; m; i++) {
+        int u, v;
+        cin &gt;&gt; u &gt;&gt; v;
+        g[u].push_back(v);
+        g[v].push_back(u);
+    }
+    queue&lt;int&gt; q;
+    for (int s = 1; s &lt;= n; s++) {
+        if (c[s])
+            continue;
+        c[s] = 1;
+        q.push(s);
+        while (!q.empty()) {
+            int u = q.front();
+            q.pop();
+            for (int v : g[u]) {
+                if (!c[v]) {
+                    c[v] = -c[u];
+                    q.push(v);
+                } else if (c[v] == c[u]) {
+                    cout &lt;&lt; "NO\n";
+                    return 0;
+                }
+            }
+        }
+    }
+    cout &lt;&lt; "YES\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n+m) · 颜色用 1 和 -1，0 表示未染色；每个连通块都要单独启动。</span></footer></article><article class="cpp-example" id="ex-5-15" data-example><header class="cpp-example-head"><span class="cpp-ex-id">5-15</span><div class="cpp-ex-heading"><h3>匈牙利算法（最大匹配、增广路）</h3><div class="cpp-ex-tags">增广路 · 最大匹配 · 时间戳</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>左边 n 个点、右边 m 个点，给出 e 条可匹配的边 u v。求最大匹配的边数。1≤n,m≤500，1≤e≤1e5。</p><div class="cpp-label">思路</div><p>从左部每个点出发找增广路：能连的右点没被占就直接匹配；被占了就让它的原配递归去另找，等于沿匹配边走一步、沿非匹配边走一步。每次成功增广让匹配数加 1，且不会破坏已有匹配，因此按任意顺序处理左点都能得到最大匹配。vis 用时间戳清空，省掉每轮的 memset。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 505;
+vector&lt;int&gt; g[N];
+int mt[N], vis[N], ts;
+
+bool dfs(int u) {
+    for (int v : g[u])
+        if (vis[v] != ts) {
+            vis[v] = ts;
+            if (!mt[v] || dfs(mt[v])) {
+                mt[v] = u;
+                return true;
+            }
+        }
+    return false;
+}
+
+int main() {
+    int n, m, e;
+    cin &gt;&gt; n &gt;&gt; m &gt;&gt; e;
+    for (int i = 0; i &lt; e; i++) {
+        int u, v;
+        cin &gt;&gt; u &gt;&gt; v;
+        g[u].push_back(v);
+    }
+    int ans = 0;
+    for (int i = 1; i &lt;= n; i++) {
+        ts++;
+        if (dfs(i))
+            ans++;
+    }
+    cout &lt;&lt; ans &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n·e) · vis 用时间戳每轮加一，不要每轮 memset 整个数组。</span></footer></article><article class="cpp-example" id="ex-5-16" data-example><header class="cpp-example-head"><span class="cpp-ex-id">5-16</span><div class="cpp-ex-heading"><h3>Dinic 与最小割（分层图、当前弧、最大流最小割）</h3><div class="cpp-ex-tags">分层图 · 当前弧 · 最大流最小割</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定 n 个点 m 条有向边，每条边有非负容量，求 s 到 t 的最大流。1≤n≤1000，0≤m≤20000，1≤s,t≤n 且 s≠t，0≤c≤1e9。</p><div class="cpp-label">思路</div><p>Dinic 先用 BFS 给残量网络分层，只允许沿层数加一的边走；再用 DFS 一次推多条增广路，当前弧数组避免重复扫描已经没用的边。每轮分层后 s 到 t 的距离至少加 1，所以最多 n 轮。由最大流最小割定理，最大流的值等于最小割的容量，BFS 结束后源点可达的点集就给出了一组最小割。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 1005, M = 40005;
+const long long INF = 1e18;
+int h[N], to[M], nx[M], dep[N], cur[N], ec = 1;
+long long cap[M];
+
+void add(int u, int v, long long c) {
+    to[++ec] = v;
+    cap[ec] = c;
+    nx[ec] = h[u];
+    h[u] = ec;
+    to[++ec] = u;
+    cap[ec] = 0;
+    nx[ec] = h[v];
+    h[v] = ec;
+}
+
+bool bfs(int s, int t) {
+    memset(dep, -1, sizeof(dep));
+    queue&lt;int&gt; q;
+    dep[s] = 0;
+    q.push(s);
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();
+        for (int i = h[u]; i; i = nx[i])
+            if (cap[i] &gt; 0 &amp;&amp; dep[to[i]] &lt; 0) {
+                dep[to[i]] = dep[u] + 1;
+                q.push(to[i]);
+            }
+    }
+    return dep[t] &gt;= 0;
+}
+
+long long dfs(int u, int t, long long f) {
+    if (u == t)
+        return f;
+    for (int &amp;i = cur[u]; i; i = nx[i])
+        if (cap[i] &gt; 0 &amp;&amp; dep[to[i]] == dep[u] + 1) {
+            long long d = dfs(to[i], t, min(f, cap[i]));
+            if (d &gt; 0) {
+                cap[i] -= d;
+                cap[i ^ 1] += d;
+                return d;
+            }
+        }
+    return 0;
+}
+
+int main() {
+    int n, m, s, t;
+    cin &gt;&gt; n &gt;&gt; m &gt;&gt; s &gt;&gt; t;
+    for (int i = 0; i &lt; m; i++) {
+        int u, v;
+        long long c;
+        cin &gt;&gt; u &gt;&gt; v &gt;&gt; c;
+        add(u, v, c);
+    }
+    long long ans = 0;
+    while (bfs(s, t)) {
+        memcpy(cur, h, sizeof(h));
+        long long f;
+        while ((f = dfs(s, t, INF)) &gt; 0)
+            ans += f;
+    }
+    cout &lt;&lt; ans &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n^2·m) 最坏 · ec 从 1 开始才能用 i^1 取反向边；最小割数值等于最大流。</span></footer></article><div class="cpp-empty" data-filter-empty>没有匹配的例题，换个关键词试试。</div></section><aside class="cpp-pitfalls"><div class="cpp-label">PITFALLS</div><h2>本模块易错点</h2><ul class="cpp-pitfall-list"><li>链式前向星 head 未初始化成 -1</li><li>Dijkstra 用了负权边</li><li>并查集只压缩不按大小合并</li><li>判环只看队列是否为空</li><li>最大流容量用 int 存导致溢出</li></ul></aside><nav class="cpp-pager" aria-label="模块翻页"><a href="module-04.html"><small>← 上一站</small><strong>模块 04 · 动态规划</strong></a><a class="cpp-pager-next" href="module-06.html"><small>下一站 →</small><strong>模块 06 · 数据结构</strong></a></nav>
+</div>
+</main>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="返回顶部">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+</button>
+</body>
+</html>

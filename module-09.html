@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模块 09 杂项 · SIIU C++ 算法一本通</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="flat.css">
+    <script src="main.js"></script>
+    <script src="cpp.js" defer></script>
+</head>
+<body class="cpp-page">
+<script>
+    // 立即恢复，无闪烁
+    if (localStorage.getItem('sidebarCollapsed') === '1') {
+        document.body.classList.add('sidebar-collapsed');
+    }
+</script>
+<aside class="sidebar" id="sidebar"><div class="sidebar-header"><button class="toggle-btn" onclick="toggleSidebar()"><img src="menu.svg" alt="菜单"></button><span class="logo-text" onclick="toggleSidebar()">SIIU</span><span class="system-time" id="systemTime"></span></div><nav class="sidebar-nav"><ul><li><a href="index.html"><img src="cpp.svg" class="nav-icon" alt=""><span class="nav-text">C++ 一本通</span></a></li><li><a href="stl.html"><img src="stl.svg" class="nav-icon" alt=""><span class="nav-text">STL 三件套</span></a></li><li><a href="lab.html"><img src="lab.svg" class="nav-icon" alt=""><span class="nav-text">STL 实验室</span></a></li><li class="cpp-nav-label">12 个模块</li><li><a href="module-01.html"><img src="01.svg" class="nav-icon" alt=""><span class="nav-text">01 语法与 STL</span></a></li><li><a href="module-02.html"><img src="02.svg" class="nav-icon" alt=""><span class="nav-text">02 基础算法</span></a></li><li><a href="module-03.html"><img src="03.svg" class="nav-icon" alt=""><span class="nav-text">03 搜索</span></a></li><li><a href="module-04.html"><img src="04.svg" class="nav-icon" alt=""><span class="nav-text">04 动态规划</span></a></li><li><a href="module-05.html"><img src="05.svg" class="nav-icon" alt=""><span class="nav-text">05 图论</span></a></li><li><a href="module-06.html"><img src="06.svg" class="nav-icon" alt=""><span class="nav-text">06 数据结构</span></a></li><li><a href="module-07.html"><img src="07.svg" class="nav-icon" alt=""><span class="nav-text">07 数学</span></a></li><li><a href="module-08.html"><img src="08.svg" class="nav-icon" alt=""><span class="nav-text">08 计算几何</span></a></li><li class="active"><a href="module-09.html"><img src="09.svg" class="nav-icon" alt=""><span class="nav-text">09 杂项</span></a></li><li><a href="module-10.html"><img src="10.svg" class="nav-icon" alt=""><span class="nav-text">10 常考题型</span></a></li><li><a href="module-11.html"><img src="11.svg" class="nav-icon" alt=""><span class="nav-text">11 竞赛技巧</span></a></li><li><a href="module-12.html"><img src="12.svg" class="nav-icon" alt=""><span class="nav-text">12 模板清单</span></a></li></ul></nav><div class="sidebar-footer"><p>&copy; 2027</p><p>ωγτ</p></div></aside>
+<button class="expand-btn" id="expandBtn" onclick="toggleSidebar()">
+    <img src="menu.svg" alt="展开">
+</button>
+<main class="main-content" id="mainContent">
+<div class="cpp-shell">
+<header class="cpp-page-head"><span class="cpp-eyebrow">MODULE 09 / TECHNIQUES &amp; TRICKS</span><div class="cpp-page-title-row"><img class="cpp-page-icon" src="09.svg" alt=""><div><h1 class="cpp-title">杂项</h1><div class="cpp-page-meta">8 道例题  ·  ★★★★</div></div></div><p class="cpp-lead">杂项没有统一主线，却集中了最容易丢分的细节：位运算的优先级、离散化后的下标、逆序对的 long long、随机数的种子。这些小工具必须练到提笔就写，赛场上才敢把时间留给真正的难题。</p><div class="cpp-must"><span class="cpp-label">必会</span><div class="cpp-chip-list"><span class="cpp-chip">lowbit 消最低位 1</span><span class="cpp-chip">子集枚举与 sos 递推</span><span class="cpp-chip">离散化后二分找排名</span><span class="cpp-chip">归并排序统计逆序对</span><span class="cpp-chip">mt19937 随机抽样</span></div></div><div class="cpp-note">本模块沿用原书的 C++17 赛场写法；部分模板为了贴近时限保留静态数组。用容器组织的写法见 <a href="stl.html">STL 三件套</a> 与 <a href="stl.html#migration">写法迁移表</a>。所有代码默认省略 <code>#include &lt;bits/stdc++.h&gt;</code> 与 <code>using namespace std;</code>。</div></header><section class="cpp-section" id="examples"><div class="cpp-section-head"><div><span class="cpp-eyebrow">WORKED EXAMPLES</span><h2 class="cpp-section-title">例题</h2></div><span class="cpp-chip">8 道</span></div><div class="cpp-ex-index"><span class="cpp-label">本模块例题</span><div class="cpp-chip-list"><a class="cpp-chip" href="#ex-9-01">9-01</a><a class="cpp-chip" href="#ex-9-02">9-02</a><a class="cpp-chip" href="#ex-9-03">9-03</a><a class="cpp-chip" href="#ex-9-04">9-04</a><a class="cpp-chip" href="#ex-9-05">9-05</a><a class="cpp-chip" href="#ex-9-06">9-06</a><a class="cpp-chip" href="#ex-9-07">9-07</a><a class="cpp-chip" href="#ex-9-08">9-08</a></div></div><div class="cpp-filter"><label for="exFilter">筛选本模块</label><input id="exFilter" type="search" placeholder="输入关键词，例如 vector / 二分 / 排序" data-example-filter autocomplete="off"><span class="cpp-filter-count" data-filter-count>8 / 8</span></div><article class="cpp-example" id="ex-9-01" data-example><header class="cpp-example-head"><span class="cpp-ex-id">9-01</span><div class="cpp-ex-heading"><h3>位运算与 lowbit</h3><div class="cpp-ex-tags">与或异或 · 移位 · lowbit</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给出 n 个正整数，对每个数输出它二进制中 1 的个数，以及 lowbit，即最低位 1 所代表的权值。n 不超过 1e5，每个数不超过 1e9。</p><div class="cpp-label">思路</div><p>位运算按二进制位独立计算：与用来取位，或用来置位，异或用来翻转，取反加一得到相反数。t&amp;-t 取出最低位的 1，t 减去它就把这一位清零，循环次数正好是 1 的个数；同理 x&amp;-x 直接给出 lowbit，1&lt;&lt;k 是第 k 位权值，x&gt;&gt;k&amp;1 查询某一位。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>int n;
+
+int main() {
+    cin &gt;&gt; n;
+    while (n--) {
+        int x;
+        cin &gt;&gt; x;
+        int c = 0;
+        for (int t = x; t; t -= t &amp; -t)
+            c++;
+        cout &lt;&lt; c &lt;&lt; " " &lt;&lt; (x &amp; -x) &lt;&lt; "\n";
+    }
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n log A) · x 用 int 时对 1&lt;&lt;31 取 -x 会溢出，值域大就换 long long。</span></footer></article><article class="cpp-example" id="ex-9-02" data-example><header class="cpp-example-head"><span class="cpp-ex-id">9-02</span><div class="cpp-ex-heading"><h3>状态压缩技巧</h3><div class="cpp-ex-tags">子集枚举 · sos 前缀和 · 按位转移</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给出 n 和 2^n 个整数 f[0..2^n-1]，对每个 mask 求它所有子集的 f 值之和，结果对 1e9+7 取模。n 不超过 18。</p><div class="cpp-label">思路</div><p>直接枚举每一对 (S,T) 是 3^n，太慢。固定第 b 位，含 b 的集合可以从去掉 b 的集合转移过来，因为去掉这一位后子集关系不变，不含 b 的集合不受影响；对每一位扫一遍 f[S]+=f[S^(1&lt;&lt;b)]，n 轮之后每个 f[S] 就是全部子集之和，这就是 sos 的按位递推。枚举单个 mask 的全部子集则用 for(sub=mask;sub;sub=(sub-1)&amp;mask)。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 1 &lt;&lt; 18, MOD = 1000000007;
+int n, f[N];
+
+int main() {
+    cin &gt;&gt; n;
+    int m = 1 &lt;&lt; n;
+    for (int i = 0; i &lt; m; i++)
+        cin &gt;&gt; f[i];
+    for (int b = 0; b &lt; n; b++)
+        for (int s = 0; s &lt; m; s++)
+            if (s &gt;&gt; b &amp; 1)
+                f[s] = (f[s] + f[s ^ (1 &lt;&lt; b)]) % MOD;
+    for (int i = 0; i &lt; m; i++)
+        cout &lt;&lt; f[i] &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n 2^n) · 转移写 s^(1&lt;&lt;b)，写成 s-(1&lt;&lt;b) 在缺该位时会算错。</span></footer></article><article class="cpp-example" id="ex-9-03" data-example><header class="cpp-example-head"><span class="cpp-ex-id">9-03</span><div class="cpp-ex-heading"><h3>离散化</h3><div class="cpp-ex-tags">排序去重 · 二分映射 · 排名</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给出长度为 n 的数组，把每个元素换成它的排名，从 1 开始，相同值排名相同。n 不超过 1e5，元素绝对值不超过 1e9，输出替换后的数组。</p><div class="cpp-label">思路</div><p>值域 1e9 开不下桶，但问题只关心大小关系，所以先排序再做一次 unique，每个值在去重数组里的位置就是它的排名。lower_bound 找到第一个不小于 a[i] 的位置，下标减一即答案；映射后值域从 1e9 压到 n，可以直接开数组做桶、树状数组或主席树。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 100005;
+int n, a[N], b[N];
+
+int main() {
+    cin &gt;&gt; n;
+    for (int i = 1; i &lt;= n; i++) {
+        cin &gt;&gt; a[i];
+        b[i] = a[i];
+    }
+    sort(b + 1, b + n + 1);
+    int m = unique(b + 1, b + n + 1) - b - 1;
+    for (int i = 1; i &lt;= n; i++)
+        cout &lt;&lt; lower_bound(b + 1, b + m + 1, a[i]) - b &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n log n) · 必须先 unique 再 lower_bound，拿未去重数组排名会跳号。</span></footer></article><article class="cpp-example" id="ex-9-04" data-example><header class="cpp-example-head"><span class="cpp-ex-id">9-04</span><div class="cpp-ex-heading"><h3>归并排序与逆序对</h3><div class="cpp-ex-tags">分治 · 合并 · 跨越中点的贡献</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给出长度为 n 的序列，求逆序对个数，即满足 i&lt;j 且 a[i]&gt;a[j] 的无序对数量。n 不超过 1e5，元素绝对值不超过 1e9。</p><div class="cpp-label">思路</div><p>分治时只数跨越中点的逆序对：左右两半各自递归，剩下的在合并里顺手算。合并前两半已经有序，右半每取出一个 a[j]，左半还没取出的元素都比它大、下标又更小，一次就贡献 m-i+1 个，不需要再开循环扫描。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 100005;
+int n, a[N], t[N];
+long long ans;
+
+void ms(int l, int r) {
+    if (l &gt;= r)
+        return;
+    int m = (l + r) &gt;&gt; 1, i = l, j = m + 1, k = l;
+    ms(l, m);
+    ms(m + 1, r);
+    while (i &lt;= m &amp;&amp; j &lt;= r) {
+        if (a[i] &lt;= a[j])
+            t[k++] = a[i++];
+        else {
+            t[k++] = a[j++];
+            ans += m - i + 1;
+        }
+    }
+    while (i &lt;= m)
+        t[k++] = a[i++];
+    while (j &lt;= r)
+        t[k++] = a[j++];
+    for (i = l; i &lt;= r; i++)
+        a[i] = t[i];
+}
+
+int main() {
+    cin &gt;&gt; n;
+    for (int i = 1; i &lt;= n; i++)
+        cin &gt;&gt; a[i];
+    ms(1, n);
+    cout &lt;&lt; ans &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n log n) · 答案是 n(n-1)/2 量级，n=1e5 时约 5e9，必须用 long long。</span></footer></article><article class="cpp-example" id="ex-9-05" data-example><header class="cpp-example-head"><span class="cpp-ex-id">9-05</span><div class="cpp-ex-heading"><h3>快速选择</h3><div class="cpp-ex-tags">第 k 小 · partition · 期望 O(n)</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给出 n 个整数和 k，求第 k 小的数，k 从 1 开始计数。n 不超过 1e5，元素绝对值不超过 1e9，输出该数。</p><div class="cpp-label">思路</div><p>快速选择只递归包含第 k 小元素的那一侧。一次 partition 之后，[l,j] 都不大于基准、[i,r] 都不小于基准，中间 j+1 到 i-1 全等于基准；看 k 落在哪一段，只继续那一段，另一边整块丢掉。每层期望只处理一半，总代价是等比数列，所以是 O(n)。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 100005;
+int n, k, a[N];
+
+int main() {
+    cin &gt;&gt; n &gt;&gt; k;
+    for (int i = 0; i &lt; n; i++)
+        cin &gt;&gt; a[i];
+    int l = 0, r = n - 1;
+    while (true) {
+        int p = a[(l + r) &gt;&gt; 1], i = l, j = r;
+        while (i &lt;= j) {
+            while (a[i] &lt; p)
+                i++;
+            while (a[j] &gt; p)
+                j--;
+            if (i &lt;= j) {
+                swap(a[i], a[j]);
+                i++;
+                j--;
+            }
+        }
+        if (k - 1 &lt;= j)
+            r = j;
+        else if (k - 1 &gt;= i)
+            l = i;
+        else
+            break;
+    }
+    cout &lt;&lt; a[k - 1] &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>期望 O(n) · 基准固定取 a[l] 遇到有序数据会退化，取中点更稳。</span></footer></article><article class="cpp-example" id="ex-9-06" data-example><header class="cpp-example-head"><span class="cpp-ex-id">9-06</span><div class="cpp-ex-heading"><h3>CDQ 分治</h3><div class="cpp-ex-tags">三维偏序 · 归并 · 树状数组统计</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给出 n 个点 (a_i,b_i)，求满足 i&lt;j、a_i&lt;=a_j、b_i&lt;=b_j 的点对数。n 不超过 1e5，a_i 在 1..n 之内，b_i 不超过 1e9。</p><div class="cpp-label">思路</div><p>把下标当第一维，问题就是三维偏序。CDQ 按原始下标把序列分成左右两半，先递归处理各自内部，再只统计左半对右半的贡献：此时 i&lt;j 自动成立。两半分别按 a 升序后双指针扫描，把 a_i&lt;=a_j 的左点插入树状数组（下标为 b），右点查询 b 的前缀和。每个点对只会在二者第一次被分开的那层被统计一次。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 100005;
+int n, bit[N], bv[N];
+long long ans;
+
+struct P {
+    int a, b;
+
+    bool operator&lt;(const P&amp; o) const {
+        return a &lt; o.a;
+    }
+} p[N], t[N];
+
+void add(int i, int v) {
+    for (; i &lt;= n; i += i &amp; -i)
+        bit[i] += v;
+}
+
+int sum(int i) {
+    int s = 0;
+    for (; i &gt; 0; i -= i &amp; -i)
+        s += bit[i];
+    return s;
+}
+
+void cdq(int l, int r) {
+    if (l &gt;= r)
+        return;
+    int mid = (l + r) &gt;&gt; 1;
+    cdq(l, mid);
+    cdq(mid + 1, r);
+    sort(p + l, p + mid + 1);
+    sort(p + mid + 1, p + r + 1);
+    int i = l;
+    for (int j = mid + 1; j &lt;= r; j++) {
+        while (i &lt;= mid &amp;&amp; p[i].a &lt;= p[j].a)
+            add(p[i].b, 1), i++;
+        ans += sum(p[j].b);
+    }
+    for (int k = l; k &lt; i; k++)
+        add(p[k].b, -1);
+    int x = l, y = mid + 1, k = l;
+    while (x &lt;= mid &amp;&amp; y &lt;= r)
+        t[k++] = (p[x].a &lt;= p[y].a ? p[x++] : p[y++]);
+    while (x &lt;= mid)
+        t[k++] = p[x++];
+    while (y &lt;= r)
+        t[k++] = p[y++];
+    for (k = l; k &lt;= r; k++)
+        p[k] = t[k];
+}
+
+int main() {
+    cin &gt;&gt; n;
+    for (int i = 0; i &lt; n; i++) {
+        cin &gt;&gt; p[i].a &gt;&gt; p[i].b;
+        bv[i] = p[i].b;
+    }
+    sort(bv, bv + n);
+    int m = unique(bv, bv + n) - bv;
+    for (int i = 0; i &lt; n; i++)
+        p[i].b = lower_bound(bv, bv + m, p[i].b) - bv + 1;
+    cdq(0, n - 1);
+    cout &lt;&lt; ans &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n log^2 n) · b 必须离散化后再进树状数组；每层统计完要撤销，t 与 p 分开。</span></footer></article><article class="cpp-example" id="ex-9-07" data-example><header class="cpp-example-head"><span class="cpp-ex-id">9-07</span><div class="cpp-ex-heading"><h3>莫队</h3><div class="cpp-ex-tags">分块 · 指针移动 · 离线排序</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给出长度为 n 的序列和 m 个询问，每次询问区间 [l,r] 内不同数的个数。n、m 不超过 1e5，a[i] 在 1..n 之内。</p><div class="cpp-label">思路</div><p>询问离线后按左端点所在块排序，块内再按右端点排序，则相邻两个询问的区间只有少量端点移动。维护当前区间和答案：加入一个数时若它的计数从 0 变 1 就让答案加一，删除时若计数归零就减一。左端点块内移动不超过块长，右端点在一整块内单调，总移动量 O((n+m)√n)。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 100005, B = 320;
+int n, m, a[N], cnt[N], bel[N], cur, ans[N];
+
+struct Q {
+    int l, r, id;
+} q[N];
+
+bool operator&lt;(Q x, Q y) {
+    if (bel[x.l] != bel[y.l])
+        return bel[x.l] &lt; bel[y.l];
+    return (bel[x.l] &amp; 1) ? x.r &gt; y.r : x.r &lt; y.r;
+}
+
+void add(int x) {
+    if (cnt[a[x]]++ == 0)
+        cur++;
+}
+
+void del(int x) {
+    if (--cnt[a[x]] == 0)
+        cur--;
+}
+
+int main() {
+    cin &gt;&gt; n &gt;&gt; m;
+    for (int i = 1; i &lt;= n; i++) {
+        cin &gt;&gt; a[i];
+        bel[i] = i / B;
+    }
+    for (int i = 0; i &lt; m; i++) {
+        cin &gt;&gt; q[i].l &gt;&gt; q[i].r;
+        q[i].id = i;
+    }
+    sort(q, q + m);
+    int L = 1, R = 0;
+    for (int i = 0; i &lt; m; i++) {
+        while (L &gt; q[i].l)
+            add(--L);
+        while (R &lt; q[i].r)
+            add(++R);
+        while (L &lt; q[i].l)
+            del(L++);
+        while (R &gt; q[i].r)
+            del(R--);
+        ans[q[i].id] = cur;
+    }
+    for (int i = 0; i &lt; m; i++)
+        cout &lt;&lt; ans[i] &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O((n+m)√n) · 四个 while 要先扩张后收缩，否则空区间删除会越界。</span></footer></article><article class="cpp-example" id="ex-9-08" data-example><header class="cpp-example-head"><span class="cpp-ex-id">9-08</span><div class="cpp-ex-heading"><h3>随机化</h3><div class="cpp-ex-tags">mt19937 · 蒙特卡洛 · 洗牌</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给出 n 个整数，其中有一个数出现次数严格超过 n/2，求这个数。n 不超过 1e6，数值绝对值不超过 1e9，保证答案存在。</p><div class="cpp-label">思路</div><p>确定性的做法是摩尔投票，但随机抽样更短也更灵活：真答案占了超过一半的位置，随机取一个下标命中它的概率大于 1/2，抽 25 次全错的概率不到 3e-8，属于可控的蒙特卡洛。每个候选值再扫一遍数组核实即可。同类场景下洗牌用 shuffle 配 mt19937，不要用 rand()。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 1000005;
+int n, a[N];
+
+int main() {
+    cin &gt;&gt; n;
+    for (int i = 0; i &lt; n; i++)
+        cin &gt;&gt; a[i];
+    mt19937 rng(chrono::steady_clock::now().time_since_epoch().count());
+    uniform_int_distribution&lt;int&gt; d(0, n - 1);
+    for (int t = 0; t &lt; 25; t++) {
+        int x = a[d(rng)], c = 0;
+        for (int i = 0; i &lt; n; i++)
+            if (a[i] == x)
+                c++;
+        if (c * 2 &gt; n) {
+            cout &lt;&lt; x &lt;&lt; "\n";
+            return 0;
+        }
+    }
+    cout &lt;&lt; -1 &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(25n) · rand() 在 MinGW 下值域只有 32767，n=1e6 时抽不到后段，必须用 mt19937。</span></footer></article><div class="cpp-empty" data-filter-empty>没有匹配的例题，换个关键词试试。</div></section><aside class="cpp-pitfalls"><div class="cpp-label">PITFALLS</div><h2>本模块易错点</h2><ul class="cpp-pitfall-list"><li>位运算优先级低于比较，括号不能省</li><li>1&lt;&lt;31 用 int 存，符号位直接溢出</li><li>离散化忘去重，lower_bound 排名错位</li><li>逆序对答案用 int，五亿就溢出</li><li>手写 partition 用 &lt;= 比较，区间不缩小</li></ul></aside><nav class="cpp-pager" aria-label="模块翻页"><a href="module-08.html"><small>← 上一站</small><strong>模块 08 · 计算几何（基础）</strong></a><a class="cpp-pager-next" href="module-10.html"><small>下一站 →</small><strong>模块 10 · 常考题型与综合例</strong></a></nav>
+</div>
+</main>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="返回顶部">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+</button>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模块 11 竞赛技巧 · SIIU C++ 算法一本通</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="flat.css">
+    <script src="main.js"></script>
+    <script src="cpp.js" defer></script>
+</head>
+<body class="cpp-page">
+<script>
+    // 立即恢复，无闪烁
+    if (localStorage.getItem('sidebarCollapsed') === '1') {
+        document.body.classList.add('sidebar-collapsed');
+    }
+</script>
+<aside class="sidebar" id="sidebar"><div class="sidebar-header"><button class="toggle-btn" onclick="toggleSidebar()"><img src="menu.svg" alt="菜单"></button><span class="logo-text" onclick="toggleSidebar()">SIIU</span><span class="system-time" id="systemTime"></span></div><nav class="sidebar-nav"><ul><li><a href="index.html"><img src="cpp.svg" class="nav-icon" alt=""><span class="nav-text">C++ 一本通</span></a></li><li><a href="stl.html"><img src="stl.svg" class="nav-icon" alt=""><span class="nav-text">STL 三件套</span></a></li><li><a href="lab.html"><img src="lab.svg" class="nav-icon" alt=""><span class="nav-text">STL 实验室</span></a></li><li class="cpp-nav-label">12 个模块</li><li><a href="module-01.html"><img src="01.svg" class="nav-icon" alt=""><span class="nav-text">01 语法与 STL</span></a></li><li><a href="module-02.html"><img src="02.svg" class="nav-icon" alt=""><span class="nav-text">02 基础算法</span></a></li><li><a href="module-03.html"><img src="03.svg" class="nav-icon" alt=""><span class="nav-text">03 搜索</span></a></li><li><a href="module-04.html"><img src="04.svg" class="nav-icon" alt=""><span class="nav-text">04 动态规划</span></a></li><li><a href="module-05.html"><img src="05.svg" class="nav-icon" alt=""><span class="nav-text">05 图论</span></a></li><li><a href="module-06.html"><img src="06.svg" class="nav-icon" alt=""><span class="nav-text">06 数据结构</span></a></li><li><a href="module-07.html"><img src="07.svg" class="nav-icon" alt=""><span class="nav-text">07 数学</span></a></li><li><a href="module-08.html"><img src="08.svg" class="nav-icon" alt=""><span class="nav-text">08 计算几何</span></a></li><li><a href="module-09.html"><img src="09.svg" class="nav-icon" alt=""><span class="nav-text">09 杂项</span></a></li><li><a href="module-10.html"><img src="10.svg" class="nav-icon" alt=""><span class="nav-text">10 常考题型</span></a></li><li class="active"><a href="module-11.html"><img src="11.svg" class="nav-icon" alt=""><span class="nav-text">11 竞赛技巧</span></a></li><li><a href="module-12.html"><img src="12.svg" class="nav-icon" alt=""><span class="nav-text">12 模板清单</span></a></li></ul></nav><div class="sidebar-footer"><p>&copy; 2027</p><p>ωγτ</p></div></aside>
+<button class="expand-btn" id="expandBtn" onclick="toggleSidebar()">
+    <img src="menu.svg" alt="展开">
+</button>
+<main class="main-content" id="mainContent">
+<div class="cpp-shell">
+<header class="cpp-page-head"><span class="cpp-eyebrow">MODULE 11 / CONTEST SKILLS</span><div class="cpp-page-title-row"><img class="cpp-page-icon" src="11.svg" alt=""><div><h1 class="cpp-title">竞赛技巧</h1><div class="cpp-page-meta">4 道例题  ·  ★★★★★</div></div></div><p class="cpp-lead">同样的算法，有人 80 分有人 100 分，差别常在输入输出、溢出、对拍和复杂度估算。这一章不讲新算法，只讲赛场上的硬功夫。</p><div class="cpp-must"><span class="cpp-label">必会</span><div class="cpp-chip-list"><span class="cpp-chip">会写快读与关闭同步</span><span class="cpp-chip">乘法前先转 long long</span><span class="cpp-chip">会做小数据对拍</span></div></div><div class="cpp-note">本模块沿用原书的 C++17 赛场写法；部分模板为了贴近时限保留静态数组。用容器组织的写法见 <a href="stl.html">STL 三件套</a> 与 <a href="stl.html#migration">写法迁移表</a>。所有代码默认省略 <code>#include &lt;bits/stdc++.h&gt;</code> 与 <code>using namespace std;</code>。</div></header><section class="cpp-section" id="examples"><div class="cpp-section-head"><div><span class="cpp-eyebrow">WORKED EXAMPLES</span><h2 class="cpp-section-title">例题</h2></div><span class="cpp-chip">4 道</span></div><div class="cpp-ex-index"><span class="cpp-label">本模块例题</span><div class="cpp-chip-list"><a class="cpp-chip" href="#ex-11-01">11-01</a><a class="cpp-chip" href="#ex-11-02">11-02</a><a class="cpp-chip" href="#ex-11-03">11-03</a><a class="cpp-chip" href="#ex-11-04">11-04</a></div></div><div class="cpp-filter"><label for="exFilter">筛选本模块</label><input id="exFilter" type="search" placeholder="输入关键词，例如 vector / 二分 / 排序" data-example-filter autocomplete="off"><span class="cpp-filter-count" data-filter-count>4 / 4</span></div><article class="cpp-example" id="ex-11-01" data-example><header class="cpp-example-head"><span class="cpp-ex-id">11-01</span><div class="cpp-ex-heading"><h3>快读与 I/O 优化</h3><div class="cpp-ex-tags">sync_with_stdio · fread 快读 · 输出换行</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>读入 n 个整数并求和，n ≤ 1e7，普通 cin 可能超时。</p><div class="cpp-label">思路</div><p>先关闭流同步并解绑 cin/cout；数据量再大就用 fread 一次读入缓冲区，手写整数解析。关键是把“取下一个字符”封装成 gc()，缓冲区空了就补，读到 EOF 返回 0，这样数字跨缓冲区边界也不会丢位。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 10000005;
+char buf[1 &lt;&lt; 20];
+int idx = 0, sz = 0;
+
+inline char gc() {
+    if (idx == sz) {
+        sz = fread(buf, 1, sizeof(buf), stdin);
+        idx = 0;
+        if (!sz)
+            return 0;
+    }
+    return buf[idx++];
+}
+
+inline int read() {
+    int x = 0, f = 1;
+    char c = gc();
+    while (c &lt; '0' || c &gt; '9') {
+        if (c == '-')
+            f = -1;
+        c = gc();
+    }
+    while (c &gt;= '0' &amp;&amp; c &lt;= '9') {
+        x = x * 10 + c - '0';
+        c = gc();
+    }
+    return x * f;
+}
+
+int main() {
+    int n = read();
+    long long s = 0;
+    for (int i = 1; i &lt;= n; i++)
+        s += read();
+    cout &lt;&lt; s;
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n) · gc() 统一处理 EOF 与缓冲区切换；一般题只关同步即可。</span></footer></article><article class="cpp-example" id="ex-11-02" data-example><header class="cpp-example-head"><span class="cpp-ex-id">11-02</span><div class="cpp-ex-heading"><h3>long long 与溢出</h3><div class="cpp-ex-tags">乘法溢出 · 取模 · 1LL 提升</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定 n 个整数 a_i，求所有 a_i^2 之和模 1e9+7；n ≤ 1e5，a_i ≤ 1e9。</p><div class="cpp-label">思路</div><p>a_i^2 最大 1e18，int 中间量会先溢出再取模，结果必错。乘法时任一端先转 long long（写 1LL*a*a），累加也用 long long，最后取模。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int MOD = 1000000007;
+int n, a[100005];
+
+int main() {
+    cin &gt;&gt; n;
+    long long s = 0;
+    for (int i = 1; i &lt;= n; i++) {
+        cin &gt;&gt; a[i];
+        s = (s + 1LL * a[i] * a[i]) % MOD;
+    }
+    cout &lt;&lt; s;
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n) · 1LL*a*a 不能写成 (long long)(a*a)。</span></footer></article><article class="cpp-example" id="ex-11-03" data-example><header class="cpp-example-head"><span class="cpp-ex-id">11-03</span><div class="cpp-ex-heading"><h3>对拍</h3><div class="cpp-ex-tags">随机数据 · 暴力对照 · 无限循环</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>同一道题写了正解 a.cpp 和暴力 b.cpp，如何用几千组小数据快速找出反例？</p><div class="cpp-label">思路</div><p>再写一个 gen.cpp 生成小随机数据；主程序循环调用三个可执行文件，把输出重定向到文件，用 fc 比较。发现不同就停下并保留输入，便于手算。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>int main() {
+    for (int t = 1; t &lt;= 2000; t++) {
+        system("gen.exe &gt; in.txt");
+        system("a.exe &lt; in.txt &gt; a.out");
+        system("b.exe &lt; in.txt &gt; b.out");
+        if (system("fc a.out b.out &gt; nul")) {
+            cout &lt;&lt; "WA on test " &lt;&lt; t;
+            return 0;
+        }
+    }
+    cout &lt;&lt; "OK";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(测试组数) · 先编译 gen/a/b；对拍数据要小到能手算。</span></footer></article><article class="cpp-example" id="ex-11-04" data-example><header class="cpp-example-head"><span class="cpp-ex-id">11-04</span><div class="cpp-ex-heading"><h3>复杂度与空间估算</h3><div class="cpp-ex-tags">1e8 次/秒 · 256MB · 数组内存</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定 n，估算 O(n^2) 的运算次数，以及 n×n 的 int 矩阵占多少 MB；n ≤ 1e5。</p><div class="cpp-label">思路</div><p>按每秒 1e8 次简单运算估算，n=1e5 时 n^2=1e10，必然超时；int 矩阵每个元素 4 字节，1e5×1e5 需要 40GB，连开都开不下。先看范围再选算法，是赛场第一反应。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>int main() {
+    long long n;
+    cin &gt;&gt; n;
+    cout &lt;&lt; n * n &lt;&lt; " ops, " &lt;&lt; n * n * 4 / 1048576 &lt;&lt; " MB";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(1) · 256MB 约能放 6.7e7 个 int，二维别乱开。</span></footer></article><div class="cpp-empty" data-filter-empty>没有匹配的例题，换个关键词试试。</div></section><aside class="cpp-pitfalls"><div class="cpp-label">PITFALLS</div><h2>本模块易错点</h2><ul class="cpp-pitfall-list"><li>1e9*1e9 用 int 直接溢出</li><li>多测不清空全局数组</li><li>对拍只拍一组数据</li></ul></aside><nav class="cpp-pager" aria-label="模块翻页"><a href="module-10.html"><small>← 上一站</small><strong>模块 10 · 常考题型与综合例</strong></a><a class="cpp-pager-next" href="module-12.html"><small>下一站 →</small><strong>模块 12 · 模板速查与考前清单</strong></a></nav>
+</div>
+</main>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="返回顶部">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+</button>
+</body>
+</html>

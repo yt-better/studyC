@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模块 06 数据结构 · SIIU C++ 算法一本通</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="flat.css">
+    <script src="main.js"></script>
+    <script src="cpp.js" defer></script>
+</head>
+<body class="cpp-page">
+<script>
+    // 立即恢复，无闪烁
+    if (localStorage.getItem('sidebarCollapsed') === '1') {
+        document.body.classList.add('sidebar-collapsed');
+    }
+</script>
+<aside class="sidebar" id="sidebar"><div class="sidebar-header"><button class="toggle-btn" onclick="toggleSidebar()"><img src="menu.svg" alt="菜单"></button><span class="logo-text" onclick="toggleSidebar()">SIIU</span><span class="system-time" id="systemTime"></span></div><nav class="sidebar-nav"><ul><li><a href="index.html"><img src="cpp.svg" class="nav-icon" alt=""><span class="nav-text">C++ 一本通</span></a></li><li><a href="stl.html"><img src="stl.svg" class="nav-icon" alt=""><span class="nav-text">STL 三件套</span></a></li><li><a href="lab.html"><img src="lab.svg" class="nav-icon" alt=""><span class="nav-text">STL 实验室</span></a></li><li class="cpp-nav-label">12 个模块</li><li><a href="module-01.html"><img src="01.svg" class="nav-icon" alt=""><span class="nav-text">01 语法与 STL</span></a></li><li><a href="module-02.html"><img src="02.svg" class="nav-icon" alt=""><span class="nav-text">02 基础算法</span></a></li><li><a href="module-03.html"><img src="03.svg" class="nav-icon" alt=""><span class="nav-text">03 搜索</span></a></li><li><a href="module-04.html"><img src="04.svg" class="nav-icon" alt=""><span class="nav-text">04 动态规划</span></a></li><li><a href="module-05.html"><img src="05.svg" class="nav-icon" alt=""><span class="nav-text">05 图论</span></a></li><li class="active"><a href="module-06.html"><img src="06.svg" class="nav-icon" alt=""><span class="nav-text">06 数据结构</span></a></li><li><a href="module-07.html"><img src="07.svg" class="nav-icon" alt=""><span class="nav-text">07 数学</span></a></li><li><a href="module-08.html"><img src="08.svg" class="nav-icon" alt=""><span class="nav-text">08 计算几何</span></a></li><li><a href="module-09.html"><img src="09.svg" class="nav-icon" alt=""><span class="nav-text">09 杂项</span></a></li><li><a href="module-10.html"><img src="10.svg" class="nav-icon" alt=""><span class="nav-text">10 常考题型</span></a></li><li><a href="module-11.html"><img src="11.svg" class="nav-icon" alt=""><span class="nav-text">11 竞赛技巧</span></a></li><li><a href="module-12.html"><img src="12.svg" class="nav-icon" alt=""><span class="nav-text">12 模板清单</span></a></li></ul></nav><div class="sidebar-footer"><p>&copy; 2027</p><p>ωγτ</p></div></aside>
+<button class="expand-btn" id="expandBtn" onclick="toggleSidebar()">
+    <img src="menu.svg" alt="展开">
+</button>
+<main class="main-content" id="mainContent">
+<div class="cpp-shell">
+<header class="cpp-page-head"><span class="cpp-eyebrow">MODULE 06 / DATA STRUCTURES</span><div class="cpp-page-title-row"><img class="cpp-page-icon" src="06.svg" alt=""><div><h1 class="cpp-title">数据结构</h1><div class="cpp-page-meta">16 道例题  ·  ★★★</div></div></div><p class="cpp-lead">数据结构专治“暴力能过但会超时”的题：单调栈、单调队列把找最值压成 O(n)，线段树、树状数组、分块负责区间修改与查询，Trie、KMP、Z 函数、哈希、Manacher 处理字符串匹配与回文。蓝桥杯每年都会在其中抽一到两题，模板写熟就能直接拿分。</p><div class="cpp-must"><span class="cpp-label">必会</span><div class="cpp-chip-list"><span class="cpp-chip">单调栈求右侧第一个更大元素</span><span class="cpp-chip">线段树懒标记做区间加与区间和</span><span class="cpp-chip">树状数组单点修改与前缀和</span><span class="cpp-chip">堆的上浮下沉与 priority_queue</span><span class="cpp-chip">KMP 与字符串哈希匹配</span></div></div><div class="cpp-note">本模块沿用原书的 C++17 赛场写法；部分模板为了贴近时限保留静态数组。用容器组织的写法见 <a href="stl.html">STL 三件套</a> 与 <a href="stl.html#migration">写法迁移表</a>。所有代码默认省略 <code>#include &lt;bits/stdc++.h&gt;</code> 与 <code>using namespace std;</code>。</div></header><section class="cpp-section" id="examples"><div class="cpp-section-head"><div><span class="cpp-eyebrow">WORKED EXAMPLES</span><h2 class="cpp-section-title">例题</h2></div><span class="cpp-chip">16 道</span></div><div class="cpp-ex-index"><span class="cpp-label">本模块例题</span><div class="cpp-chip-list"><a class="cpp-chip" href="#ex-6-01">6-01</a><a class="cpp-chip" href="#ex-6-02">6-02</a><a class="cpp-chip" href="#ex-6-03">6-03</a><a class="cpp-chip" href="#ex-6-04">6-04</a><a class="cpp-chip" href="#ex-6-05">6-05</a><a class="cpp-chip" href="#ex-6-06">6-06</a><a class="cpp-chip" href="#ex-6-07">6-07</a><a class="cpp-chip" href="#ex-6-08">6-08</a><a class="cpp-chip" href="#ex-6-09">6-09</a><a class="cpp-chip" href="#ex-6-10">6-10</a><a class="cpp-chip" href="#ex-6-11">6-11</a><a class="cpp-chip" href="#ex-6-12">6-12</a><a class="cpp-chip" href="#ex-6-13">6-13</a><a class="cpp-chip" href="#ex-6-14">6-14</a><a class="cpp-chip" href="#ex-6-15">6-15</a><a class="cpp-chip" href="#ex-6-16">6-16</a></div></div><div class="cpp-filter"><label for="exFilter">筛选本模块</label><input id="exFilter" type="search" placeholder="输入关键词，例如 vector / 二分 / 排序" data-example-filter autocomplete="off"><span class="cpp-filter-count" data-filter-count>16 / 16</span></div><article class="cpp-example" id="ex-6-01" data-example><header class="cpp-example-head"><span class="cpp-ex-id">6-01</span><div class="cpp-ex-heading"><h3>单调栈</h3><div class="cpp-ex-tags">下一个更大元素 · 递减栈 · 下标存栈</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定 n 个整数，对每个 a[i] 输出它右侧第一个严格大于 a[i] 的数，不存在输出 -1。1&lt;=n&lt;=1e5，|a[i]|&lt;=1e9。</p><div class="cpp-label">思路</div><p>这题考“右侧第一个更大”。从前往后扫，栈里只放还没找到答案的下标，且它们的值从栈底到栈顶递减：新元素一旦比栈顶大，栈顶等到的答案就是它，弹出后继续比。每个下标只进栈出栈各一次，所以总代价 O(n)；栈中元素一个不漏，答案不会错位。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 100005;
+int n, a[N], ans[N], st[N], top = 0;
+
+int main() {
+    cin &gt;&gt; n;
+    for (int i = 1; i &lt;= n; i++)
+        cin &gt;&gt; a[i];
+    for (int i = 1; i &lt;= n; i++) {
+        while (top &amp;&amp; a[st[top]] &lt; a[i])
+            ans[st[top--]] = a[i];
+        st[++top] = i;
+    }
+    while (top)
+        ans[st[top--]] = -1;
+    for (int i = 1; i &lt;= n; i++)
+        cout &lt;&lt; ans[i] &lt;&lt; " ";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n) · 栈里存下标而不是值，弹出时才能把答案写回原位置；最后剩下的统一填 -1。</span></footer></article><article class="cpp-example" id="ex-6-02" data-example><header class="cpp-example-head"><span class="cpp-ex-id">6-02</span><div class="cpp-ex-heading"><h3>单调队列</h3><div class="cpp-ex-tags">滑动窗口最值 · 双端队列 · 队首出窗</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定长度为 n 的数组和窗口大小 k，从左到右输出每个长度为 k 的窗口内的最小值，共 n-k+1 个。1&lt;=k&lt;=n&lt;=1e6，|a[i]|&lt;=1e9。</p><div class="cpp-label">思路</div><p>窗口右移一格只有两个变化：左边滑出一个、右边滑入一个，没必要重扫整个窗口。用双端队列存下标，保证下标递增且对应值递增：新元素入队前把队尾不小于它的位置全弹掉，它们以后不可能再成为最小值；队首下标滑出窗口就弹出。每个下标进出各一次，总复杂度 O(n)。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 1000005;
+int n, k, a[N], q[N];
+
+int main() {
+    cin &gt;&gt; n &gt;&gt; k;
+    for (int i = 1; i &lt;= n; i++)
+        cin &gt;&gt; a[i];
+    int h = 1, t = 0;
+    for (int i = 1; i &lt;= n; i++) {
+        while (h &lt;= t &amp;&amp; a[q[t]] &gt;= a[i])
+            t--;
+        q[++t] = i;
+        while (h &lt;= t &amp;&amp; q[h] &lt;= i - k)
+            h++;
+        if (i &gt;= k)
+            cout &lt;&lt; a[q[h]] &lt;&lt; " ";
+    }
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n) · 先弹队尾再弹队首，取 q[h] 前必须判 h&lt;=t；下标越界就取到上一轮的残留值。</span></footer></article><article class="cpp-example" id="ex-6-03" data-example><header class="cpp-example-head"><span class="cpp-ex-id">6-03</span><div class="cpp-ex-heading"><h3>二叉树遍历</h3><div class="cpp-ex-tags">先序/中序/后序 · 层序 BFS · 由先序中序重建</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定 n 个互不相同的整数（取值 1..n）的先序与中序序列，重建二叉树，输出后序序列与层序序列，各占一行。1&lt;=n&lt;=1000。</p><div class="cpp-label">思路</div><p>先序的第一个元素一定是根；在中序里找到它，左边是左子树、右边是右子树，两段长度又决定先序如何切分，于是递归就能唯一还原整棵树。后序是“左右根”，层序是 BFS 按深度输出。为什么不错：每个区间只由根切成互不相交的两段，长度对齐后子问题与原问题完全同构。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 1005;
+int n, pre[N], in[N], lc[N], rc[N], rt;
+
+int build(int pl, int pr, int il, int ir) {
+    if (pl &gt; pr)
+        return 0;
+    int r = pre[pl], p = il;
+    while (in[p] != r)
+        p++;
+    int len = p - il;
+    lc[r] = build(pl + 1, pl + len, il, p - 1);
+    rc[r] = build(pl + len + 1, pr, p + 1, ir);
+    return r;
+}
+
+void post(int u) {
+    if (!u)
+        return;
+    post(lc[u]);
+    post(rc[u]);
+    cout &lt;&lt; u &lt;&lt; " ";
+}
+
+void lvl() {
+    queue&lt;int&gt; q;
+    q.push(rt);
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();
+        cout &lt;&lt; u &lt;&lt; " ";
+        if (lc[u])
+            q.push(lc[u]);
+        if (rc[u])
+            q.push(rc[u]);
+    }
+}
+
+int main() {
+    cin &gt;&gt; n;
+    for (int i = 0; i &lt; n; i++)
+        cin &gt;&gt; pre[i];
+    for (int i = 0; i &lt; n; i++)
+        cin &gt;&gt; in[i];
+    rt = build(0, n - 1, 0, n - 1);
+    post(rt);
+    cout &lt;&lt; "\n";
+    lvl();
+    cout &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n^2) · 中序里根的位置把区间切成两段，两段长度必须与先序对齐，否则重建出的树是错的。</span></footer></article><article class="cpp-example" id="ex-6-04" data-example><header class="cpp-example-head"><span class="cpp-ex-id">6-04</span><div class="cpp-ex-heading"><h3>二叉搜索树 BST</h3><div class="cpp-ex-tags">插入 · 查找 · 中序有序性</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>维护一棵初始为空的二叉搜索树，依次插入 n 个互不相同的整数，再回答 q 次询问 x 是否在树中，最后升序输出所有结点。1&lt;=n,q&lt;=1000，|x|&lt;=1e9。</p><div class="cpp-label">思路</div><p>BST 的全部性质来自一条规则：左子树所有值小于根，右子树所有值大于根。所以插入和查找都只走一条从根到叶的路径，比一次就排除一半子树。中序按“左-根-右”访问，输出必然升序，升序也正是判定 BST 的标准。为什么不会重不漏：每个值只属于一条比较链，插入位置唯一。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 1005;
+int lc[N], rc[N], val[N], tot = 0, rt = 0;
+
+void ins(int&amp; u, int x) {
+    if (!u) {
+        u = ++tot;
+        val[u] = x;
+        return;
+    }
+    if (x &lt; val[u])
+        ins(lc[u], x);
+    else
+        ins(rc[u], x);
+}
+
+bool has(int u, int x) {
+    while (u) {
+        if (x == val[u])
+            return true;
+        u = (x &lt; val[u] ? lc[u] : rc[u]);
+    }
+    return false;
+}
+
+void out(int u) {
+    if (!u)
+        return;
+    out(lc[u]);
+    cout &lt;&lt; val[u] &lt;&lt; " ";
+    out(rc[u]);
+}
+
+int main() {
+    int n, q;
+    cin &gt;&gt; n &gt;&gt; q;
+    for (int i = 0; i &lt; n; i++) {
+        int x;
+        cin &gt;&gt; x;
+        ins(rt, x);
+    }
+    while (q--) {
+        int x;
+        cin &gt;&gt; x;
+        cout &lt;&lt; (has(rt, x) ? "Yes" : "No") &lt;&lt; "\n";
+    }
+    out(rt);
+    cout &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>期望 O(log n) 每次 · 插入有序数据会退化成一条链，单次退化到 O(n)，这才是要平衡树的原因。</span></footer></article><article class="cpp-example" id="ex-6-05" data-example><header class="cpp-example-head"><span class="cpp-ex-id">6-05</span><div class="cpp-ex-heading"><h3>set/map 前驱后继</h3><div class="cpp-ex-tags">lower_bound · upper_bound · 迭代器加减 · 越界判断</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>维护一个整数集合，n 次操作：1 x 插入 x；2 x 输出小于 x 的最大值和大于 x 的最小值，不存在输出 -1。1&lt;=n&lt;=1e5，1&lt;=x&lt;=1e9。</p><div class="cpp-label">思路</div><p>set 内部是有序平衡树，lower_bound(x) 返回第一个不小于 x 的位置，upper_bound(x) 返回第一个大于 x 的位置。严格前驱就是 lower_bound(x) 再左移一格，严格后继就是 upper_bound(x) 本身，两处都先判是否越界（begin / end）。每次定位只沿树高走 O(log n)，迭代器加减是 O(1)。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>int n;
+set&lt;int&gt; s;
+
+int main() {
+    cin &gt;&gt; n;
+    while (n--) {
+        int op, x;
+        cin &gt;&gt; op &gt;&gt; x;
+        if (op == 1) {
+            s.insert(x);
+        } else {
+            int pv = -1, nx = -1;
+            auto it = s.lower_bound(x);
+            if (it != s.begin()) {
+                --it;
+                pv = *it;
+            }
+            auto jt = s.upper_bound(x);
+            if (jt != s.end())
+                nx = *jt;
+            cout &lt;&lt; pv &lt;&lt; " " &lt;&lt; nx &lt;&lt; "\n";
+        }
+    }
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n log n) · 先判 it==s.begin() 再 --it；用 upper_bound 再减一格当前驱，会把 x 自己算进去。</span></footer></article><article class="cpp-example" id="ex-6-06" data-example><header class="cpp-example-head"><span class="cpp-ex-id">6-06</span><div class="cpp-ex-heading"><h3>堆</h3><div class="cpp-ex-tags">上浮 · 下沉 · 数组存堆 · priority_queue</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>手写一个小根堆，n 次操作：1 x 插入 x；2 输出并删除当前最小值。保证操作 2 时堆非空。1&lt;=n&lt;=1e5，|x|&lt;=1e9。</p><div class="cpp-label">思路</div><p>堆只守一条规则：父结点不大于儿子。插入时把新值放到数组末尾，与父亲比较、必要时交换，一路上浮；删除最小值时把最后一个元素搬到堆顶，再与较小的儿子交换一路下沉。两条路径都只有树高 O(log n) 步，下沉结束后整棵树重新满足堆性质，根就是最小值。数组存法下父亲是 i/2，儿子是 2i 与 2i+1。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 100005;
+int h[N], sz = 0;
+
+void up(int i) {
+    while (i &gt; 1 &amp;&amp; h[i] &lt; h[i &gt;&gt; 1]) {
+        swap(h[i], h[i &gt;&gt; 1]);
+        i &gt;&gt;= 1;
+    }
+}
+
+void down(int i) {
+    while ((i &lt;&lt; 1) &lt;= sz) {
+        int j = i &lt;&lt; 1;
+        if (j + 1 &lt;= sz &amp;&amp; h[j + 1] &lt; h[j])
+            j++;
+        if (h[j] &gt;= h[i])
+            break;
+        swap(h[i], h[j]);
+        i = j;
+    }
+}
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    while (n--) {
+        int op;
+        cin &gt;&gt; op;
+        if (op == 1) {
+            int x;
+            cin &gt;&gt; x;
+            h[++sz] = x;
+            up(sz);
+        } else {
+            cout &lt;&lt; h[1] &lt;&lt; "\n";
+            h[1] = h[sz--];
+            down(1);
+        }
+    }
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n log n) · 删除时把末尾元素搬到堆顶再下沉，不要用 erase 挪数组，那会退化成 O(n)。</span></footer></article><article class="cpp-example" id="ex-6-07" data-example><header class="cpp-example-head"><span class="cpp-ex-id">6-07</span><div class="cpp-ex-heading"><h3>线段树</h3><div class="cpp-ex-tags">区间加 · 区间和 · 懒标记下放 · 回溯合并</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定长度为 n 的数组，m 次操作：1 l r v 让 a[l..r] 每个数加 v；2 l r 查询 a[l..r] 的和。1&lt;=n,m&lt;=1e5，|a[i]|,|v|&lt;=1e5，答案用 long long。</p><div class="cpp-label">思路</div><p>区间加和区间和放在一起，冲突在于：整段加 v 时若只改这个结点的和，儿子们的和就旧了，以后访问儿子会拿到错值。于是每个结点存两个量：tr 是这一段的和，tg 是“整段被加过多少、还没告诉儿子”。进入儿子前先下放 tg，保证 tr 与自身 tg 自洽；回溯时由两个儿子重算 tr。完整覆盖的段直接返回 tr，不重不漏。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 100005;
+int n, m;
+long long a[N], tr[4 * N], tg[4 * N];
+
+void Add(int p, int l, int r, long long v) {
+    tr[p] += v * (r - l + 1);
+    tg[p] += v;
+}
+
+void build(int p, int l, int r) {
+    if (l == r) {
+        tr[p] = a[l];
+        return;
+    }
+    int mid = (l + r) &gt;&gt; 1;
+    build(p &lt;&lt; 1, l, mid);
+    build(p &lt;&lt; 1 | 1, mid + 1, r);
+    tr[p] = tr[p &lt;&lt; 1] + tr[p &lt;&lt; 1 | 1];
+}
+
+void push(int p, int l, int r) {
+    if (tg[p]) {
+        int mid = (l + r) &gt;&gt; 1;
+        Add(p &lt;&lt; 1, l, mid, tg[p]);
+        Add(p &lt;&lt; 1 | 1, mid + 1, r, tg[p]);
+        tg[p] = 0;
+    }
+}
+
+void upd(int p, int l, int r, int ql, int qr, long long v) {
+    if (ql &lt;= l &amp;&amp; r &lt;= qr) {
+        Add(p, l, r, v);
+        return;
+    }
+    push(p, l, r);
+    int mid = (l + r) &gt;&gt; 1;
+    if (ql &lt;= mid)
+        upd(p &lt;&lt; 1, l, mid, ql, qr, v);
+    if (qr &gt; mid)
+        upd(p &lt;&lt; 1 | 1, mid + 1, r, ql, qr, v);
+    tr[p] = tr[p &lt;&lt; 1] + tr[p &lt;&lt; 1 | 1];
+}
+
+long long qry(int p, int l, int r, int ql, int qr) {
+    if (ql &lt;= l &amp;&amp; r &lt;= qr)
+        return tr[p];
+    push(p, l, r);
+    int mid = (l + r) &gt;&gt; 1;
+    long long s = 0;
+    if (ql &lt;= mid)
+        s += qry(p &lt;&lt; 1, l, mid, ql, qr);
+    if (qr &gt; mid)
+        s += qry(p &lt;&lt; 1 | 1, mid + 1, r, ql, qr);
+    return s;
+}
+
+int main() {
+    cin &gt;&gt; n &gt;&gt; m;
+    for (int i = 1; i &lt;= n; i++)
+        cin &gt;&gt; a[i];
+    build(1, 1, n);
+    while (m--) {
+        int op, l, r;
+        long long v;
+        cin &gt;&gt; op &gt;&gt; l &gt;&gt; r;
+        if (op == 1) {
+            cin &gt;&gt; v;
+            upd(1, 1, n, l, r, v);
+        } else
+            cout &lt;&lt; qry(1, 1, n, l, r) &lt;&lt; "\n";
+    }
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O((n+m) log n) · push 只下放一层，回溯必须写 tr[p]=tr[2p]+tr[2p+1]，漏了查询返回旧和。</span></footer></article><article class="cpp-example" id="ex-6-08" data-example><header class="cpp-example-head"><span class="cpp-ex-id">6-08</span><div class="cpp-ex-heading"><h3>树状数组</h3><div class="cpp-ex-tags">lowbit · 单点修改 · 前缀和 · 差分转区间加</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定 n 个数的数组，m 次操作：1 i x 让 a[i] 加上 x；2 l r 查询 a[l..r] 的和。1&lt;=n,m&lt;=1e5，|a[i]|,|x|&lt;=1e5。</p><div class="cpp-label">思路</div><p>树状数组把前缀和切成若干段：t[i] 存以 i 结尾、长度为 lowbit(i) 的那一段和。修改 i 时，覆盖 i 的位置正好是 i, i+lowbit(i), ...，逐级上跳；查询前缀 i 时按 i, i-lowbit(i), ... 逐级下减，把 [1,i] 拆成互不相交的若干段。两边的跳法互逆、段不重不漏，所以单次 O(log n)；区间和用两个前缀和相减。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 100005;
+int n, m;
+long long t[N];
+
+void add(int i, long long v) {
+    for (; i &lt;= n; i += i &amp; -i)
+        t[i] += v;
+}
+
+long long sum(int i) {
+    long long s = 0;
+    for (; i &gt; 0; i -= i &amp; -i)
+        s += t[i];
+    return s;
+}
+
+int main() {
+    cin &gt;&gt; n &gt;&gt; m;
+    for (int i = 1; i &lt;= n; i++) {
+        long long x;
+        cin &gt;&gt; x;
+        add(i, x);
+    }
+    while (m--) {
+        int op;
+        cin &gt;&gt; op;
+        if (op == 1) {
+            int i;
+            long long x;
+            cin &gt;&gt; i &gt;&gt; x;
+            add(i, x);
+        } else {
+            int l, r;
+            cin &gt;&gt; l &gt;&gt; r;
+            cout &lt;&lt; sum(r) - sum(l - 1) &lt;&lt; "\n";
+        }
+    }
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O((n+m) log n) · 差分用法是 l 加 v、r+1 减 v，查询取前缀和；下标必须从 1 开始。</span></footer></article><article class="cpp-example" id="ex-6-09" data-example><header class="cpp-example-head"><span class="cpp-ex-id">6-09</span><div class="cpp-ex-heading"><h3>Trie 字典树</h3><div class="cpp-ex-tags">插入 · 前缀查询 · 计数数组 · 儿子数组</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>维护一个只含小写字母的字符串集合，n 次插入后作 q 次询问：输出集合中以给定串为前缀的字符串个数。1&lt;=n,q&lt;=1e5，串长总和不超过 1e5。</p><div class="cpp-label">思路</div><p>Trie 把公共前缀合并到同一条路径：从根出发，每读一个字符走对应儿子，没有就新建。插入时把路径上每个结点的 cnt 加一，表示“有一个串经过这里”；查询沿同一路径走到底，拿到的 cnt 就是经过该前缀的串数。前缀相同的串共享路径，因此一次查询的代价只是串长，与集合大小无关。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 100005;
+int ch[N][26], cnt[N], tot = 1;
+
+void ins(const string&amp; s) {
+    int u = 1;
+    for (char c : s) {
+        int v = ch[u][c - 'a'];
+        if (!v)
+            v = ch[u][c - 'a'] = ++tot;
+        u = v;
+        cnt[u]++;
+    }
+}
+
+int qry(const string&amp; s) {
+    int u = 1;
+    for (char c : s) {
+        u = ch[u][c - 'a'];
+        if (!u)
+            return 0;
+    }
+    return cnt[u];
+}
+
+int main() {
+    int n, q;
+    cin &gt;&gt; n &gt;&gt; q;
+    string s;
+    for (int i = 0; i &lt; n; i++) {
+        cin &gt;&gt; s;
+        ins(s);
+    }
+    for (int i = 0; i &lt; q; i++) {
+        cin &gt;&gt; s;
+        cout &lt;&lt; qry(s) &lt;&lt; "\n";
+    }
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n+q) 次字符跳转 · 根结点不计数；节点数按总字符数加一开，走到空儿子要立即返回 0。</span></footer></article><article class="cpp-example" id="ex-6-10" data-example><header class="cpp-example-head"><span class="cpp-ex-id">6-10</span><div class="cpp-ex-heading"><h3>主席树（了解）</h3><div class="cpp-ex-tags">可持久化 · 值域线段树 · 区间第 k 小 · 版本相减</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定 n 个整数，m 次询问 l r k，输出 a[l..r] 中第 k 小的数。1&lt;=n,m&lt;=1e5，1&lt;=a[i]&lt;=1e5，1&lt;=k&lt;=r-l+1。</p><div class="cpp-label">思路</div><p>要答区间第 k 小，就让每个前缀 i 都有一棵值域线段树，记录前 i 个数在每个值域里的个数。逐棵重建太贵，于是插入一个数时只新建这条路径上的 O(log V) 个结点，其余儿子直接指向上一个版本，这就是可持久化。查询用 rt[r] 减 rt[l-1] 得到区间内每个值域的个数，再看左儿子的差值够不够 k。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 100005;
+int n, m, a[N], rt[N], lc[N * 18], rc[N * 18], sm[N * 18], tot = 0;
+
+int upd(int p, int l, int r, int x) {
+    int q = ++tot;
+    lc[q] = lc[p];
+    rc[q] = rc[p];
+    sm[q] = sm[p] + 1;
+    if (l == r)
+        return q;
+    int mid = (l + r) &gt;&gt; 1;
+    if (x &lt;= mid)
+        lc[q] = upd(lc[p], l, mid, x);
+    else
+        rc[q] = upd(rc[p], mid + 1, r, x);
+    return q;
+}
+
+int qry(int u, int v, int l, int r, int k) {
+    if (l == r)
+        return l;
+    int mid = (l + r) &gt;&gt; 1, c = sm[lc[v]] - sm[lc[u]];
+    if (k &lt;= c)
+        return qry(lc[u], lc[v], l, mid, k);
+    return qry(rc[u], rc[v], mid + 1, r, k - c);
+}
+
+int main() {
+    cin &gt;&gt; n &gt;&gt; m;
+    for (int i = 1; i &lt;= n; i++) {
+        cin &gt;&gt; a[i];
+        rt[i] = upd(rt[i - 1], 1, N, a[i]);
+    }
+    while (m--) {
+        int l, r, k;
+        cin &gt;&gt; l &gt;&gt; r &gt;&gt; k;
+        cout &lt;&lt; qry(rt[l - 1], rt[r], 1, N, k) &lt;&lt; "\n";
+    }
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O((n+m) log V) · 空间 n log V；两个版本要同时往下走，取的是差值而不是单棵树的计数。</span></footer></article><article class="cpp-example" id="ex-6-11" data-example><header class="cpp-example-head"><span class="cpp-ex-id">6-11</span><div class="cpp-ex-heading"><h3>分块</h3><div class="cpp-ex-tags">块长 sqrt(n) · 整块标记 · 散块暴力</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定长度为 n 的数组，m 次操作：1 l r v 区间加 v；2 l r 区间求和。1&lt;=n,m&lt;=1e5，|a[i]|,|v|&lt;=1e5，和用 long long。</p><div class="cpp-label">思路</div><p>分块把序列切成大小约 sqrt(n) 的若干段并记录每段和。区间修改时首尾两块一定不完整，逐个元素改并同步维护块和；中间那些整块只打加法标记 tg，不动元素本身。查询同理：散块逐个累加，整块用 sum 加 tg 乘块长一次算出。块内元素共享 tg，所以散块必须单独补上 tg，否则会少算。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 100005;
+int n, m, B, nb, bel[N];
+long long a[N], sum[N], tg[N];
+
+void build() {
+    B = max(1, (int)sqrt((double)n));
+    nb = (n + B - 1) / B;
+    for (int i = 1; i &lt;= n; i++) {
+        bel[i] = (i - 1) / B + 1;
+        sum[bel[i]] += a[i];
+    }
+}
+
+void part(int l, int r, int b, long long v) {
+    for (int i = l; i &lt;= r; i++) {
+        a[i] += v;
+        sum[b] += v;
+    }
+}
+
+void add(int l, int r, long long v) {
+    int bl = bel[l], br = bel[r];
+    if (bl == br) {
+        part(l, r, bl, v);
+        return;
+    }
+    part(l, bl * B, bl, v);
+    part((br - 1) * B + 1, r, br, v);
+    for (int b = bl + 1; b &lt; br; b++)
+        tg[b] += v;
+}
+
+long long qry(int l, int r) {
+    int bl = bel[l], br = bel[r];
+    long long s = 0;
+    if (bl == br) {
+        for (int i = l; i &lt;= r; i++)
+            s += a[i];
+        return s + tg[bl] * (r - l + 1);
+    }
+    for (int i = l; i &lt;= bl * B; i++)
+        s += a[i];
+    for (int i = (br - 1) * B + 1; i &lt;= r; i++)
+        s += a[i];
+    s += tg[bl] * (bl * B - l + 1) + tg[br] * (r - (br - 1) * B);
+    for (int b = bl + 1; b &lt; br; b++)
+        s += sum[b] + tg[b] * B;
+    return s;
+}
+
+int main() {
+    cin &gt;&gt; n &gt;&gt; m;
+    for (int i = 1; i &lt;= n; i++)
+        cin &gt;&gt; a[i];
+    build();
+    while (m--) {
+        int op, l, r;
+        cin &gt;&gt; op &gt;&gt; l &gt;&gt; r;
+        if (op == 1) {
+            long long v;
+            cin &gt;&gt; v;
+            add(l, r, v);
+        } else
+            cout &lt;&lt; qry(l, r) &lt;&lt; "\n";
+    }
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O((n+m) sqrt(n)) · 只有首尾散块逐个改，中间整块只动 tg；tg 不进 sum，查询时再乘块长。</span></footer></article><article class="cpp-example" id="ex-6-12" data-example><header class="cpp-example-head"><span class="cpp-ex-id">6-12</span><div class="cpp-ex-heading"><h3>KMP</h3><div class="cpp-ex-tags">pi 数组 · 失配回退 · 多重匹配</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定文本串 s 与模式串 t（只含小写字母），输出 t 在 s 中每次出现时的起始下标（从 1 编号），一次都没出现输出 -1。1&lt;=|t|&lt;=|s|&lt;=1e6。</p><div class="cpp-label">思路</div><p>暴力匹配失配后把模式串挪回开头重扫；KMP 注意到已匹配的那一段本身含可复用信息，失配时只需回退到“最长相等前后缀”的长度。pi[i] 是 t[1..i] 的最长相等真前后缀长度，它自己的计算也用同一条回退规则，所以预处理和匹配都是线性的：回退指针单调不增，总代价 O(n+m)。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 1000005;
+char s[N], t[N];
+int pi[N], n, m;
+
+void getpi() {
+    for (int i = 2; i &lt;= m; i++) {
+        int j = pi[i - 1];
+        while (j &amp;&amp; t[j + 1] != t[i])
+            j = pi[j];
+        if (t[j + 1] == t[i])
+            j++;
+        pi[i] = j;
+    }
+}
+
+int main() {
+    cin &gt;&gt; (s + 1) &gt;&gt; (t + 1);
+    n = strlen(s + 1);
+    m = strlen(t + 1);
+    getpi();
+    int j = 0, c = 0;
+    for (int i = 1; i &lt;= n; i++) {
+        while (j &amp;&amp; t[j + 1] != s[i])
+            j = pi[j];
+        if (t[j + 1] == s[i])
+            j++;
+        if (j == m) {
+            cout &lt;&lt; i - m + 1 &lt;&lt; " ";
+            c++;
+            j = pi[j];
+        }
+    }
+    if (!c)
+        cout &lt;&lt; -1;
+    cout &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n+m) · 下标从 1 开始，pi[1]=0；匹配成功后要写 j=pi[j]，否则重叠出现的答案会漏。</span></footer></article><article class="cpp-example" id="ex-6-13" data-example><header class="cpp-example-head"><span class="cpp-ex-id">6-13</span><div class="cpp-ex-heading"><h3>Z 函数</h3><div class="cpp-ex-tags">扩展 KMP · z 数组 · 最右匹配段</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定只含小写字母的字符串 s，输出 z[2..n]：z[i] 是 s 从第 i 位开始的后缀与 s 本身的最长公共前缀长度，1&lt;=n&lt;=1e6。</p><div class="cpp-label">思路</div><p>扫描时维护一个“最右匹配段” [l,r]，它是 s 的前缀贴在 s 上的影子，满足 s[l..r]=s[1..r-l+1]。若 i 落在段内，s[i..r] 与 s[i-l+1..] 相同，可直接复制 z[i-l+1]，但长度不许越过 r；复制完再暴力外扩。右端点只增不减，越界的比较每轮至多发生一次，所以总复杂度 O(n)。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 1000005;
+char s[N];
+int z[N], n;
+
+int main() {
+    cin &gt;&gt; (s + 1);
+    n = strlen(s + 1);
+    int l = 1, r = 0;
+    for (int i = 2; i &lt;= n; i++) {
+        if (i &lt;= r)
+            z[i] = min(r - i + 1, z[i - l + 1]);
+        while (i + z[i] &lt;= n &amp;&amp; s[z[i] + 1] == s[i + z[i]])
+            z[i]++;
+        if (i + z[i] - 1 &gt; r) {
+            l = i;
+            r = i + z[i] - 1;
+        }
+    }
+    for (int i = 2; i &lt;= n; i++)
+        cout &lt;&lt; z[i] &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n) · 复制值要用 r-i+1 截断再暴力扩展；n&lt;=1 时没有输出，别越界访问 z[1]。</span></footer></article><article class="cpp-example" id="ex-6-14" data-example><header class="cpp-example-head"><span class="cpp-ex-id">6-14</span><div class="cpp-ex-heading"><h3>字符串哈希</h3><div class="cpp-ex-tags">前缀哈希 · 子串哈希 · 幂次预处理 · 冲突</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定只含小写字母的字符串 s，m 次询问 l1 r1 l2 r2，判断两个子串是否完全相同，相同输出 Yes，否则 No。1&lt;=|s|,m&lt;=1e5。</p><div class="cpp-label">思路</div><p>把字符串看成 B 进制数，前缀哈希 h[i]=h[i-1]*B+s[i]；子串 [l,r] 的哈希是 h[r]-h[l-1]*B^(r-l+1)，把左端“对齐”到右端点后相减，差值只由这一段字符决定。预处理幂次后任意两段比较是 O(1)，总复杂度 O(n+m)。为什么可行：B 进制展开的每一位权重唯一，同一个串必然算出同一个值。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 100005;
+typedef unsigned long long ull;
+int n, m;
+char s[N];
+ull h[N], pw[N];
+const ull B = 131;
+
+ull get(int l, int r) {
+    return h[r] - h[l - 1] * pw[r - l + 1];
+}
+
+int main() {
+    cin &gt;&gt; (s + 1);
+    n = strlen(s + 1);
+    pw[0] = 1;
+    for (int i = 1; i &lt;= n; i++) {
+        h[i] = h[i - 1] * B + (ull)s[i];
+        pw[i] = pw[i - 1] * B;
+    }
+    cin &gt;&gt; m;
+    while (m--) {
+        int l1, r1, l2, r2;
+        cin &gt;&gt; l1 &gt;&gt; r1 &gt;&gt; l2 &gt;&gt; r2;
+        cout &lt;&lt; (get(l1, r1) == get(l2, r2) ? "Yes" : "No") &lt;&lt; "\n";
+    }
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n+m) · 相减必须补乘 pw[len] 对齐；单哈希存在极小概率冲突，关键题可双哈希或直接比较。</span></footer></article><article class="cpp-example" id="ex-6-15" data-example><header class="cpp-example-head"><span class="cpp-ex-id">6-15</span><div class="cpp-ex-heading"><h3>后缀数组（了解）</h3><div class="cpp-ex-tags">sa/rank · 倍增 · 基数排序 · 第二关键字</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定只含小写字母的字符串 s，按字典序从小到大输出它所有后缀的起始下标（从 1 编号），即后缀数组 sa。1&lt;=|s|&lt;=1e5。</p><div class="cpp-label">思路</div><p>逐个比较后缀太慢，于是倍增：先按第 1 个字符排序，再假设已按前 k 个字符排好，用 rk[i] 与 rk[i+k] 两个关键字做基数排序，得到前 2k 个字符的顺序。每轮 k 翻倍，最多 log n 轮；两个后缀的两个关键字都相等就判为同名次。基数排序每轮线性，越界位置的名次按 0 处理。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 100005;
+int n, m, cnt[N], sa[N], x[2 * N], y[2 * N];
+char s[N];
+
+void build() {
+    m = 256;
+    for (int i = 1; i &lt;= n; i++)
+        cnt[x[i] = s[i]]++;
+    for (int i = 2; i &lt;= m; i++)
+        cnt[i] += cnt[i - 1];
+    for (int i = n; i &gt;= 1; i--)
+        sa[cnt[x[i]]--] = i;
+    for (int k = 1; k &lt;= n; k &lt;&lt;= 1) {
+        int p = 0;
+        for (int i = n - k + 1; i &lt;= n; i++)
+            y[++p] = i;
+        for (int i = 1; i &lt;= n; i++)
+            if (sa[i] &gt; k)
+                y[++p] = sa[i] - k;
+        for (int i = 1; i &lt;= m; i++)
+            cnt[i] = 0;
+        for (int i = 1; i &lt;= n; i++)
+            cnt[x[i]]++;
+        for (int i = 2; i &lt;= m; i++)
+            cnt[i] += cnt[i - 1];
+        for (int i = n; i &gt;= 1; i--)
+            sa[cnt[x[y[i]]]--] = y[i], y[i] = 0;
+        swap(x, y);
+        x[sa[1]] = 1;
+        p = 1;
+        for (int i = 2; i &lt;= n; i++)
+            x[sa[i]] = (y[sa[i]] == y[sa[i - 1]] &amp;&amp; y[sa[i] + k] == y[sa[i - 1] + k]) ? p : ++p;
+        if (p == n)
+            break;
+        m = p;
+    }
+}
+
+int main() {
+    cin &gt;&gt; (s + 1);
+    n = strlen(s + 1);
+    build();
+    for (int i = 1; i &lt;= n; i++)
+        cout &lt;&lt; sa[i] &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n log n) · x/y 要开 2N，倍增时 i+k 越界的后缀名次按 0 比；sa 与 rk 是互逆的两套编号。</span></footer></article><article class="cpp-example" id="ex-6-16" data-example><header class="cpp-example-head"><span class="cpp-ex-id">6-16</span><div class="cpp-ex-heading"><h3>Manacher</h3><div class="cpp-ex-tags">回文半径 · 插入分隔符统一奇偶 · 对称点复用</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>给定只含小写字母的字符串 s，输出它的最长回文子串长度。1&lt;=|s|&lt;=1e5。</p><div class="cpp-label">思路</div><p>回文分奇偶两种，统一办法是在字符之间插入分隔符 #，任意回文都变成奇数长度，半径 p 对应原串长度 p-1。Manacher 维护最靠右的回文区间 [c-r, c+r]：若 i 落在区间内，它关于中心 c 的对称点 2c-i 已有答案，取它与边界距离的较小值作初值，再暴力外扩。右边界只增不减，所以总复杂度 O(n)。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>const int N = 300005;
+char t[N];
+int p[N];
+
+int main() {
+    string s;
+    cin &gt;&gt; s;
+    int m = 0;
+    t[m++] = '^';
+    t[m++] = '#';
+    for (char c : s) {
+        t[m++] = c;
+        t[m++] = '#';
+    }
+    t[m++] = '$';
+    int c = 0, r = 0, best = 0;
+    for (int i = 1; i &lt; m - 1; i++) {
+        p[i] = (i &lt; r) ? min(r - i, p[2 * c - i]) : 1;
+        while (t[i - p[i]] == t[i + p[i]])
+            p[i]++;
+        if (i + p[i] &gt; r) {
+            c = i;
+            r = i + p[i];
+        }
+        best = max(best, p[i] - 1);
+    }
+    cout &lt;&lt; best &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n) · 首尾要放两个不同的哨兵，# 只能放中间；半径减 1 才是原串长度，别忘减。</span></footer></article><div class="cpp-empty" data-filter-empty>没有匹配的例题，换个关键词试试。</div></section><aside class="cpp-pitfalls"><div class="cpp-label">PITFALLS</div><h2>本模块易错点</h2><ul class="cpp-pitfall-list"><li>线段树下放懒标记后忘记回溯合并</li><li>树状数组下标从 0 开始会死循环</li><li>单调队列取队首前不判 h&lt;=t</li><li>分块首尾散块漏加整块标记</li><li>哈希冲突把不同子串判成相同</li></ul></aside><nav class="cpp-pager" aria-label="模块翻页"><a href="module-05.html"><small>← 上一站</small><strong>模块 05 · 图论</strong></a><a class="cpp-pager-next" href="module-07.html"><small>下一站 →</small><strong>模块 07 · 数学</strong></a></nav>
+</div>
+</main>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="返回顶部">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+</button>
+</body>
+</html>

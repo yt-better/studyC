@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模块 02 基础算法 · SIIU C++ 算法一本通</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="flat.css">
+    <script src="main.js"></script>
+    <script src="cpp.js" defer></script>
+</head>
+<body class="cpp-page">
+<script>
+    // 立即恢复，无闪烁
+    if (localStorage.getItem('sidebarCollapsed') === '1') {
+        document.body.classList.add('sidebar-collapsed');
+    }
+</script>
+<aside class="sidebar" id="sidebar"><div class="sidebar-header"><button class="toggle-btn" onclick="toggleSidebar()"><img src="menu.svg" alt="菜单"></button><span class="logo-text" onclick="toggleSidebar()">SIIU</span><span class="system-time" id="systemTime"></span></div><nav class="sidebar-nav"><ul><li><a href="index.html"><img src="cpp.svg" class="nav-icon" alt=""><span class="nav-text">C++ 一本通</span></a></li><li><a href="stl.html"><img src="stl.svg" class="nav-icon" alt=""><span class="nav-text">STL 三件套</span></a></li><li><a href="lab.html"><img src="lab.svg" class="nav-icon" alt=""><span class="nav-text">STL 实验室</span></a></li><li class="cpp-nav-label">12 个模块</li><li><a href="module-01.html"><img src="01.svg" class="nav-icon" alt=""><span class="nav-text">01 语法与 STL</span></a></li><li class="active"><a href="module-02.html"><img src="02.svg" class="nav-icon" alt=""><span class="nav-text">02 基础算法</span></a></li><li><a href="module-03.html"><img src="03.svg" class="nav-icon" alt=""><span class="nav-text">03 搜索</span></a></li><li><a href="module-04.html"><img src="04.svg" class="nav-icon" alt=""><span class="nav-text">04 动态规划</span></a></li><li><a href="module-05.html"><img src="05.svg" class="nav-icon" alt=""><span class="nav-text">05 图论</span></a></li><li><a href="module-06.html"><img src="06.svg" class="nav-icon" alt=""><span class="nav-text">06 数据结构</span></a></li><li><a href="module-07.html"><img src="07.svg" class="nav-icon" alt=""><span class="nav-text">07 数学</span></a></li><li><a href="module-08.html"><img src="08.svg" class="nav-icon" alt=""><span class="nav-text">08 计算几何</span></a></li><li><a href="module-09.html"><img src="09.svg" class="nav-icon" alt=""><span class="nav-text">09 杂项</span></a></li><li><a href="module-10.html"><img src="10.svg" class="nav-icon" alt=""><span class="nav-text">10 常考题型</span></a></li><li><a href="module-11.html"><img src="11.svg" class="nav-icon" alt=""><span class="nav-text">11 竞赛技巧</span></a></li><li><a href="module-12.html"><img src="12.svg" class="nav-icon" alt=""><span class="nav-text">12 模板清单</span></a></li></ul></nav><div class="sidebar-footer"><p>&copy; 2027</p><p>ωγτ</p></div></aside>
+<button class="expand-btn" id="expandBtn" onclick="toggleSidebar()">
+    <img src="menu.svg" alt="展开">
+</button>
+<main class="main-content" id="mainContent">
+<div class="cpp-shell">
+<header class="cpp-page-head"><span class="cpp-eyebrow">MODULE 02 / CORE ALGORITHMS</span><div class="cpp-page-title-row"><img class="cpp-page-icon" src="02.svg" alt=""><div><h1 class="cpp-title">基础算法</h1><div class="cpp-page-meta">16 道例题  ·  ★★★★★</div></div></div><p class="cpp-lead">基础算法是蓝桥杯省赛前半程的主力：日期模拟和高精度考的是把细节一次写对，枚举与二分考的是把搜索空间压下来，贪心、前缀和、差分考的是看出结构后用 O(n) 或 O(n log n) 代替暴力。这些题代码都短，胜负在边界。</p><div class="cpp-must"><span class="cpp-label">必会</span><div class="cpp-chip-list"><span class="cpp-chip">日期模拟与进制互转</span><span class="cpp-chip">高精度加减的进位借位</span><span class="cpp-chip">二进制枚举与双向枚举</span><span class="cpp-chip">四类贪心的排序依据</span><span class="cpp-chip">二分边界与二分答案 check</span></div></div><div class="cpp-note">本模块沿用原书的 C++17 赛场写法；部分模板为了贴近时限保留静态数组。用容器组织的写法见 <a href="stl.html">STL 三件套</a> 与 <a href="stl.html#migration">写法迁移表</a>。所有代码默认省略 <code>#include &lt;bits/stdc++.h&gt;</code> 与 <code>using namespace std;</code>。</div></header><section class="cpp-section" id="examples"><div class="cpp-section-head"><div><span class="cpp-eyebrow">WORKED EXAMPLES</span><h2 class="cpp-section-title">例题</h2></div><span class="cpp-chip">16 道</span></div><div class="cpp-ex-index"><span class="cpp-label">本模块例题</span><div class="cpp-chip-list"><a class="cpp-chip" href="#ex-2-01">2-01</a><a class="cpp-chip" href="#ex-2-02">2-02</a><a class="cpp-chip" href="#ex-2-03">2-03</a><a class="cpp-chip" href="#ex-2-04">2-04</a><a class="cpp-chip" href="#ex-2-05">2-05</a><a class="cpp-chip" href="#ex-2-06">2-06</a><a class="cpp-chip" href="#ex-2-07">2-07</a><a class="cpp-chip" href="#ex-2-08">2-08</a><a class="cpp-chip" href="#ex-2-09">2-09</a><a class="cpp-chip" href="#ex-2-10">2-10</a><a class="cpp-chip" href="#ex-2-11">2-11</a><a class="cpp-chip" href="#ex-2-12">2-12</a><a class="cpp-chip" href="#ex-2-13">2-13</a><a class="cpp-chip" href="#ex-2-14">2-14</a><a class="cpp-chip" href="#ex-2-15">2-15</a><a class="cpp-chip" href="#ex-2-16">2-16</a></div></div><div class="cpp-filter"><label for="exFilter">筛选本模块</label><input id="exFilter" type="search" placeholder="输入关键词，例如 vector / 二分 / 排序" data-example-filter autocomplete="off"><span class="cpp-filter-count" data-filter-count>16 / 16</span></div><article class="cpp-example" id="ex-2-01" data-example><header class="cpp-example-head"><span class="cpp-ex-id">2-01</span><div class="cpp-ex-heading"><h3>日期模拟</h3><div class="cpp-ex-tags">闰年判定 · 月份天数 · 逐日推算</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>输入 y、m、d（1900&lt;=y&lt;=2100）和经过的天数 k（0&lt;=k&lt;=1e6），表示起始日期 y 年 m 月 d 日，求 k 天后的日期并按 y-m-d 输出。</p><div class="cpp-label">思路</div><p>日期题的通用做法是把每月天数存成数组，然后逐日加一，日超过当月天数就进月、月超过 12 就进年。闰年只影响二月，判定要用当前所在的年份，跨年之后必须重新判断。k 只有 1e6，逐日推进 O(k) 完全够快，比推公式更不容易写错，比赛时优先选这种稳妥版本。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>int y, m, d, k;
+int md[13] = {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+
+bool leap(int t) {
+    return t % 400 == 0 || (t % 4 == 0 &amp;&amp; t % 100 != 0);
+}
+
+int main() {
+    cin &gt;&gt; y &gt;&gt; m &gt;&gt; d &gt;&gt; k;
+    while (k--) {
+        if (++d &gt; md[m] + (m == 2 &amp;&amp; leap(y))) {
+            d = 1;
+            if (++m &gt; 12) {
+                m = 1;
+                y++;
+            }
+        }
+    }
+    cout &lt;&lt; y &lt;&lt; "-" &lt;&lt; m &lt;&lt; "-" &lt;&lt; d &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(k) · 跨年后的二月要靠新的 y 判闰年，先加日再判超月。</span></footer></article><article class="cpp-example" id="ex-2-02" data-example><header class="cpp-example-head"><span class="cpp-ex-id">2-02</span><div class="cpp-ex-heading"><h3>进制转换</h3><div class="cpp-ex-tags">任意进制互转 · 按权展开 · 短除法</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>输入 b1、b2（2&lt;=b1,b2&lt;=36）和一个 b1 进制下的数字串 s（长度不超过 10，数码用 0-9 与 A-Z 表示），输出 s 转成 b2 进制的表示。</p><div class="cpp-label">思路</div><p>两个方向其实是同一个套路。b1 进制转十进制用按权展开，从左到右做 x=x*b1+digit；十进制转 b2 用短除法，每次取余数当低位、整除降位，最后翻转。长度不超过 10 是为了让中间值落在 long long 内；真遇到几百位的数字，就得把乘法和取余换成高精度。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>int b1, b2;
+string s;
+
+int val(char c) {
+    return c &lt;= '9' ? c - '0' : c - 'A' + 10;
+}
+
+char dig(int v) {
+    return v &lt; 10 ? (char)('0' + v) : (char)('A' + v - 10);
+}
+
+int main() {
+    cin &gt;&gt; b1 &gt;&gt; b2 &gt;&gt; s;
+    long long x = 0;
+    for (char c : s)
+        x = x * b1 + val(c);
+    if (x == 0) {
+        cout &lt;&lt; "0\n";
+        return 0;
+    }
+    string r;
+    while (x) {
+        r += dig(x % b2);
+        x /= b2;
+    }
+    reverse(r.begin(), r.end());
+    cout &lt;&lt; r &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(len) · 数值为 0 时要直接输出 0，否则短除法一次都不进循环。</span></footer></article><article class="cpp-example" id="ex-2-03" data-example><header class="cpp-example-head"><span class="cpp-ex-id">2-03</span><div class="cpp-ex-heading"><h3>高精度加减</h3><div class="cpp-ex-tags">大数存储 · 进位 · 借位</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>输入两个非负整数 a 和 b（位数不超过 1000，且 a&gt;=b），分两行输出 a+b 与 a-b，结果不含多余的前导零。</p><div class="cpp-label">思路</div><p>长度超过 18 位就只能按字符串存，从最低位往最高位做竖式：加法记 0/1 的进位，减法记 0/1 的借位，每一位只依赖更低位，所以一次扫描就能算完。写完翻转回来再处理前导零，这套模板加减法只差一个符号，考场上可以合起来背。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>string a, b;
+
+string add(string x, string y) {
+    string c;
+    int t = 0;
+    for (int i = x.size() - 1, j = y.size() - 1; i &gt;= 0 || j &gt;= 0 || t; i--, j--) {
+        int s = t;
+        if (i &gt;= 0)
+            s += x[i] - '0';
+        if (j &gt;= 0)
+            s += y[j] - '0';
+        c += (char)('0' + s % 10);
+        t = s / 10;
+    }
+    reverse(c.begin(), c.end());
+    return c;
+}
+
+string sub(string x, string y) {
+    string c;
+    int t = 0;
+    for (int i = x.size() - 1, j = y.size() - 1; i &gt;= 0; i--, j--) {
+        int s = x[i] - '0' - t - (j &gt;= 0 ? y[j] - '0' : 0);
+        if (s &lt; 0) {
+            s += 10;
+            t = 1;
+        } else
+            t = 0;
+        c += (char)('0' + s);
+    }
+    while (c.size() &gt; 1 &amp;&amp; c.back() == '0')
+        c.pop_back();
+    reverse(c.begin(), c.end());
+    return c;
+}
+
+int main() {
+    cin &gt;&gt; a &gt;&gt; b;
+    cout &lt;&lt; add(a, b) &lt;&lt; "\n" &lt;&lt; sub(a, b) &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(len) · 减法必须去前导零，但结果本身就是 0 时要保留一位。</span></footer></article><article class="cpp-example" id="ex-2-04" data-example><header class="cpp-example-head"><span class="cpp-ex-id">2-04</span><div class="cpp-ex-heading"><h3>暴力枚举</h3><div class="cpp-ex-tags">多重循环 · 枚举顺序 · 剪枝</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>公鸡 5 元一只、母鸡 3 元一只、小鸡 1 元三只。输入 n（1&lt;=n&lt;=1000），用 n 元恰好买 n 只鸡，求方案数（某类可以不买）。</p><div class="cpp-label">思路</div><p>三种鸡各开一层循环是 O(n^3)，其实只枚举公鸡 i 和母鸡 j，小鸡数 k=n-i-j 就由总数定下来了，复杂度立刻降到 O(n^2)。循环上界用钱数卡住，i*5 和 i*5+j*3 一旦超过 n 后面的枚举全是废的，越早退出越省时间。这就是剪枝的全部价值：让不可能的分支根本不进循环体。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>int n;
+
+int main() {
+    cin &gt;&gt; n;
+    int c = 0;
+    for (int i = 0; i * 5 &lt;= n; i++)
+        for (int j = 0; i * 5 + j * 3 &lt;= n; j++) {
+            int k = n - i - j;
+            if (k &gt;= 0 &amp;&amp; k % 3 == 0 &amp;&amp; i * 5 + j * 3 + k / 3 == n)
+                c++;
+        }
+    cout &lt;&lt; c &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n^2) · 小鸡是 k/3 元，必须先判 k%3==0 再算钱，否则余数被吞。</span></footer></article><article class="cpp-example" id="ex-2-05" data-example><header class="cpp-example-head"><span class="cpp-ex-id">2-05</span><div class="cpp-ex-heading"><h3>二进制枚举</h3><div class="cpp-ex-tags">子集枚举 · 位掩码 · 2^n</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>输入 n（1&lt;=n&lt;=20）和 T（|T|&lt;=1e9），接着输入 n 个整数 a[i]（|a[i]|&lt;=1e6），求有多少个非空子集的和恰好等于 T。</p><div class="cpp-label">思路</div><p>一个 int 的每一位都可以表示一个元素选还是不选，让 m 从 1 枚举到 2^n-1，就按顺序走遍了所有非空子集，用 (m&gt;&gt;i)&amp;1 判断第 i 个元素是否入选。相比 DFS 枚举，位掩码不需要现场恢复，也不会因为回溯写错而漏解，是 n 不超过 20 时最顺手的暴力写法。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>int n, a[25];
+long long T;
+
+int main() {
+    cin &gt;&gt; n &gt;&gt; T;
+    for (int i = 0; i &lt; n; i++)
+        cin &gt;&gt; a[i];
+    int c = 0;
+    for (int m = 1; m &lt; (1 &lt;&lt; n); m++) {
+        long long s = 0;
+        for (int i = 0; i &lt; n; i++)
+            if (m &gt;&gt; i &amp; 1)
+                s += a[i];
+        if (s == T)
+            c++;
+    }
+    cout &lt;&lt; c &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n*2^n) · a[i] 可以为负，不能用和已经超过 T 就 break 的剪枝。</span></footer></article><article class="cpp-example" id="ex-2-06" data-example><header class="cpp-example-head"><span class="cpp-ex-id">2-06</span><div class="cpp-ex-heading"><h3>双向枚举</h3><div class="cpp-ex-tags">折半枚举 · 排序加二分 · 2^(n/2)</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>输入 n（1&lt;=n&lt;=40）和 T（0&lt;=T&lt;=1e15），接着输入 n 个正整数 a[i]（a[i]&lt;=1e9），求有多少个子集（允许为空集）的和恰好等于 T。</p><div class="cpp-label">思路</div><p>2^40 直接枚举必然超时，但把它劈成两半，每半只有 2^20 种选法：先把前半所有子集和存进数组并排序，再枚举后半的子集和 x，到前半里二分统计 T-x 出现了几次。两半的组合覆盖了全部子集且不重不漏，于是 2^40 被压成了 2^20 log 2^20，这就是 Meet in the Middle。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>int n, a[45];
+long long T;
+vector&lt;long long&gt; L, R;
+
+void dfs(int i, int e, long long s, vector&lt;long long&gt;&amp; v) {
+    if (i == e) {
+        v.push_back(s);
+        return;
+    }
+    dfs(i + 1, e, s, v);
+    dfs(i + 1, e, s + a[i], v);
+}
+
+int main() {
+    cin &gt;&gt; n &gt;&gt; T;
+    for (int i = 0; i &lt; n; i++)
+        cin &gt;&gt; a[i];
+    dfs(0, n / 2, 0, L);
+    dfs(n / 2, n, 0, R);
+    sort(R.begin(), R.end());
+    long long ans = 0;
+    for (long long x : L)
+        ans += upper_bound(R.begin(), R.end(), T - x) - lower_bound(R.begin(), R.end(), T - x);
+    cout &lt;&lt; ans &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(2^(n/2) log 2^(n/2)) · 答案最大 2^40，计数器必须用 long long。</span></footer></article><article class="cpp-example" id="ex-2-07" data-example><header class="cpp-example-head"><span class="cpp-ex-id">2-07</span><div class="cpp-ex-heading"><h3>结构体与多关键字排序</h3><div class="cpp-ex-tags">结构体 · cmp/lambda · 多关键字 · 稳定性</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>输入 n（n&lt;=1e5），接下来 n 行每行是姓名和语文、数学、英语三个成绩。按总分降序、总分相同按语文降序、再相同按姓名字典序升序排序，输出姓名和总分。</p><div class="cpp-label">思路</div><p>多关键字排序的本质是把比较写成先比第一关键字、相等才比下一关键字，最后用一个能区分两者的字段兜底，保证任意两人的顺序都是确定的。lambda 直接写在 sort 里，不用为一次排序另开全局函数；若希望相等元素保持原输入顺序，就换成 stable_sort。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>struct Node {
+    string name;
+    int c, m, e, s;
+};
+
+Node a[100005];
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    for (int i = 0; i &lt; n; i++) {
+        cin &gt;&gt; a[i].name &gt;&gt; a[i].c &gt;&gt; a[i].m &gt;&gt; a[i].e;
+        a[i].s = a[i].c + a[i].m + a[i].e;
+    }
+    sort(a, a + n, [](const Node&amp; x, const Node&amp; y) {
+        if (x.s != y.s)
+            return x.s &gt; y.s;
+        if (x.c != y.c)
+            return x.c &gt; y.c;
+        return x.name &lt; y.name;
+    });
+    for (int i = 0; i &lt; n; i++)
+        cout &lt;&lt; a[i].name &lt;&lt; " " &lt;&lt; a[i].s &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n log n) · cmp 必须满足严格弱序，写成 &gt;= 会让 sort 越界崩溃。</span></footer></article><article class="cpp-example" id="ex-2-08" data-example><header class="cpp-example-head"><span class="cpp-ex-id">2-08</span><div class="cpp-ex-heading"><h3>贪心·区间选点</h3><div class="cpp-ex-tags">区间选点 · 按右端点排序 · 贪心</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>输入 n（n&lt;=1e5），接下来 n 行每行两个整数 l、r（1&lt;=l&lt;=r&lt;=1e9）表示一个闭区间。选尽量少的点，使每个区间内至少有一个点，输出最少的点数。</p><div class="cpp-label">思路</div><p>按右端点从小到大排序，然后扫一遍，遇到还没被覆盖的区间就把点选在它的右端点上。右端点是这个区间最靠右的位置，选它能同时照顾后面尽可能多的区间，所以不会比任何最优方案差。按左端点排序会让长区间挤掉短区间，是这题最常见的错法。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>struct Seg {
+    long long l, r;
+};
+
+Seg a[100005];
+
+bool cmp(const Seg&amp; x, const Seg&amp; y) {
+    return x.r &lt; y.r;
+}
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    for (int i = 0; i &lt; n; i++)
+        cin &gt;&gt; a[i].l &gt;&gt; a[i].r;
+    sort(a, a + n, cmp);
+    long long last = -1;
+    int c = 0;
+    for (int i = 0; i &lt; n; i++)
+        if (a[i].l &gt; last) {
+            c++;
+            last = a[i].r;
+        }
+    cout &lt;&lt; c &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n log n) · 端点重合算已覆盖，只在 l&gt;last 时加点；写成 l&gt;=last 会多选点。</span></footer></article><article class="cpp-example" id="ex-2-09" data-example><header class="cpp-example-head"><span class="cpp-ex-id">2-09</span><div class="cpp-ex-heading"><h3>贪心·区间覆盖</h3><div class="cpp-ex-tags">区间覆盖 · 按左端点排序 · 最远延伸</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>输入 n 和 m（n&lt;=1e5，m&lt;=1e9），接下来 n 行每行 l、r（1&lt;=l&lt;=r&lt;=1e9）表示一个可选区间。选最少的区间覆盖 1..m 的所有整数点，无解输出 -1。</p><div class="cpp-label">思路</div><p>把所有区间按左端点排序，维护当前已经覆盖到的最右整数点 cur，每一步在所有 l&lt;=cur+1 的区间里挑 r 最大的那个接入。一次跨得越远，后面需要的区间就越少，而这种挑法不会漏掉可行解。如果扫完所有可接的区间 cur 还是没有前进，说明中间断了，直接判无解返回。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>struct Seg {
+    long long l, r;
+};
+
+Seg a[100005];
+
+bool cmp(const Seg&amp; x, const Seg&amp; y) {
+    return x.l &lt; y.l;
+}
+
+int main() {
+    long long m;
+    int n;
+    cin &gt;&gt; n &gt;&gt; m;
+    for (int i = 0; i &lt; n; i++)
+        cin &gt;&gt; a[i].l &gt;&gt; a[i].r;
+    sort(a, a + n, cmp);
+    long long cur = 0;
+    int c = 0, i = 0;
+    while (cur &lt; m) {
+        long long far = cur;
+        while (i &lt; n &amp;&amp; a[i].l &lt;= cur + 1) {
+            far = max(far, a[i].r);
+            i++;
+        }
+        if (far == cur) {
+            cout &lt;&lt; -1 &lt;&lt; "\n";
+            return 0;
+        }
+        cur = far;
+        c++;
+    }
+    cout &lt;&lt; c &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n log n) · cur 表示已连续覆盖到哪，候选区间允许 l&lt;=cur+1 首尾相接。</span></footer></article><article class="cpp-example" id="ex-2-10" data-example><header class="cpp-example-head"><span class="cpp-ex-id">2-10</span><div class="cpp-ex-heading"><h3>贪心·排序贪心</h3><div class="cpp-ex-tags">排序贪心 · 排队接水 · 相邻交换</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>输入 n（n&lt;=1e5）和 n 个整数 t[i]（1&lt;=t[i]&lt;=1e4）表示每人接水用时。第 i 个人的等待时间是他前面所有人的接水时间之和，求所有人等待时间之和的最小值。</p><div class="cpp-label">思路</div><p>相邻交换论证：若相邻的两人用时前长后短，交换他们只改变这两人的等待时间，而总等待时间恰好减少两者的差，所以最优方案里前一个人一定更快。反复交换后序列就是按 t 升序，于是排序后扫一遍、维护前缀和并累加即可，不用真的去模拟队伍。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>int n, t[100005];
+
+int main() {
+    cin &gt;&gt; n;
+    for (int i = 0; i &lt; n; i++)
+        cin &gt;&gt; t[i];
+    sort(t, t + n);
+    long long s = 0, ans = 0;
+    for (int i = 0; i &lt; n; i++) {
+        ans += s;
+        s += t[i];
+    }
+    cout &lt;&lt; ans &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n log n) · 等待时间不含自己接水那段，最后累加的结果要用 long long。</span></footer></article><article class="cpp-example" id="ex-2-11" data-example><header class="cpp-example-head"><span class="cpp-ex-id">2-11</span><div class="cpp-ex-heading"><h3>贪心·后悔贪心</h3><div class="cpp-ex-tags">反悔贪心 · 小根堆 · 截止时间</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>输入 n（n&lt;=1e5），接下来 n 行每行 d[i]、p[i]（1&lt;=d[i]&lt;=n，1&lt;=p[i]&lt;=1e4）表示截止时间与收益。从时刻 1 开始每单位时间最多做一个任务，求最大总收益。</p><div class="cpp-label">思路</div><p>按截止时间升序处理，把当前任务的收益压进小根堆。一旦堆的大小超过这个截止时间，说明这批任务不可能都做完，就贪心地扔掉收益最小的那个——它换来的时间一定不如留着大收益划算。被扔掉相当于反悔一次，堆里始终保存着当前时刻能拿到的最优可完成集合。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>struct Task {
+    int d;
+    long long p;
+};
+
+Task a[100005];
+
+bool cmp(const Task&amp; x, const Task&amp; y) {
+    return x.d &lt; y.d;
+}
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    for (int i = 0; i &lt; n; i++)
+        cin &gt;&gt; a[i].d &gt;&gt; a[i].p;
+    sort(a, a + n, cmp);
+    priority_queue&lt;long long, vector&lt;long long&gt;, greater&lt;long long&gt;&gt; q;
+    for (int i = 0; i &lt; n; i++) {
+        q.push(a[i].p);
+        if ((int)q.size() &gt; a[i].d)
+            q.pop();
+    }
+    long long ans = 0;
+    while (!q.empty()) {
+        ans += q.top();
+        q.pop();
+    }
+    cout &lt;&lt; ans &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n log n) · 堆的 size() 是无符号数，和 d[i] 比较前要先转成 int。</span></footer></article><article class="cpp-example" id="ex-2-12" data-example><header class="cpp-example-head"><span class="cpp-ex-id">2-12</span><div class="cpp-ex-heading"><h3>整数二分</h3><div class="cpp-ex-tags">整数二分 · 红蓝染色 · 开闭区间</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>输入 n 和 q（n,q&lt;=1e5），接着 n 个不下降的整数 a[1..n]（|a[i]|&lt;=1e9），再接着 q 个询问 x。每次输出最后一个小于等于 x 的下标（从 1 开始），不存在输出 -1。</p><div class="cpp-label">思路</div><p>把下标染成两色：a[i]&lt;=x 染红，a[i]&gt;x 染蓝，因为数组有序，红色一定全在蓝色左边，二分就是在找蓝色区的第一个位置 pos，答案就是 pos-1。循环不变量保证答案永远落在当前区间内，区间收缩到最后自然收敛。写出不变量，边界就不用靠猜。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>int n, q, a[100005];
+
+int main() {
+    cin &gt;&gt; n &gt;&gt; q;
+    for (int i = 1; i &lt;= n; i++)
+        cin &gt;&gt; a[i];
+    while (q--) {
+        int x;
+        cin &gt;&gt; x;
+        int l = 1, r = n + 1;
+        while (l &lt; r) {
+            int mid = (l + r) &gt;&gt; 1;
+            if (a[mid] &lt;= x)
+                l = mid + 1;
+            else
+                r = mid;
+        }
+        cout &lt;&lt; (l == 1 ? -1 : l - 1) &lt;&lt; "\n";
+    }
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(q log n) · 区间 [l,r) 必须配 mid=(l+r)/2，配 (l+r+1)/2 会死循环。</span></footer></article><article class="cpp-example" id="ex-2-13" data-example><header class="cpp-example-head"><span class="cpp-ex-id">2-13</span><div class="cpp-ex-heading"><h3>实数二分</h3><div class="cpp-ex-tags">实数二分 · eps · 固定迭代次数</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>输入整数 a（1&lt;=a&lt;=1e18），求 a 的立方根，保留 6 位小数输出。</p><div class="cpp-label">思路</div><p>实数二分不在数组里找下标，而是对答案的取值区间反复折半：mid 的立方大于等于 a 说明根在左边，令 r=mid，否则令 l=mid。循环条件不用 eps，直接固定迭代 100 次，区间每次严格减半，误差会指数级缩小，既够精度又绝不会因为 eps 设得太小而卡死。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>long long a;
+
+int main() {
+    cin &gt;&gt; a;
+    double l = 0, r = 1e7, mid;
+    for (int i = 0; i &lt; 100; i++) {
+        mid = (l + r) / 2;
+        if (mid * mid * mid &gt;= a)
+            r = mid;
+        else
+            l = mid;
+    }
+    cout &lt;&lt; fixed &lt;&lt; setprecision(6) &lt;&lt; (l + r) / 2 &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(迭代次数) · 输出取 (l+r)/2；eps 取 1e-8 的写法容易在极端数据上死循环。</span></footer></article><article class="cpp-example" id="ex-2-14" data-example><header class="cpp-example-head"><span class="cpp-ex-id">2-14</span><div class="cpp-ex-heading"><h3>二分答案</h3><div class="cpp-ex-tags">二分答案 · 单调性 · check 函数</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>输入 n 和 m（n&lt;=1e6，1&lt;=m&lt;=2e9，保证可达），接着 n 个整数表示树高 h[i]（1&lt;=h[i]&lt;=1e9）。锯片在高度 H 时得到每棵树超出 H 的部分之和，求最大的 H 使木材不少于 m。</p><div class="cpp-label">思路</div><p>H 越高能锯到的木材越少，这个单调性保证「H 是否可行」是一段前缀为真、后面全假，于是可以对 H 二分。把判定单独写成 check(H)：累加每棵树超出 H 的部分，超过 m 就提前返回。二分的是答案的取值而不是下标，上界要取最高的树，用 (l+r+1)/2 让 l 能停在可行解上。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>int n, h[1000005];
+long long m;
+int mx = 0;
+
+bool check(int x) {
+    long long s = 0;
+    for (int i = 0; i &lt; n; i++) {
+        if (h[i] &gt; x) {
+            s += h[i] - x;
+            if (s &gt;= m)
+                return true;
+        }
+    }
+    return false;
+}
+
+int main() {
+    cin &gt;&gt; n &gt;&gt; m;
+    for (int i = 0; i &lt; n; i++) {
+        cin &gt;&gt; h[i];
+        mx = max(mx, h[i]);
+    }
+    int l = 0, r = mx + 1;
+    while (l + 1 &lt; r) {
+        int mid = (l + r) / 2;
+        if (check(mid))
+            l = mid;
+        else
+            r = mid;
+    }
+    cout &lt;&lt; l &lt;&lt; "\n";
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(n log h) · check 里累加要用 long long；上界是最高树高，不是 n。</span></footer></article><article class="cpp-example" id="ex-2-15" data-example><header class="cpp-example-head"><span class="cpp-ex-id">2-15</span><div class="cpp-ex-heading"><h3>前缀和</h3><div class="cpp-ex-tags">一维前缀和 · 二维前缀和 · 容斥</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>输入 n、m、q（1&lt;=n,m&lt;=1000，q&lt;=1e5），接着 n 行 m 列的整数矩阵（|元素|&lt;=1e4），再接着 q 行每行 x1,y1,x2,y2。对每次询问输出这个子矩阵的元素和。</p><div class="cpp-label">思路</div><p>一维前缀和把区间和变成两个前缀相减，二维只是把它升级成容斥：s[i][j] 表示左上角到 (i,j) 的和，由上方、左方相加再减掉左上角被算重的部分，最后加上 a[i][j]。查询同理，大矩阵加一次、两条边各减一次、角上再补回来，每次询问 O(1)。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>int n, m, q;
+long long s[1005][1005];
+
+int main() {
+    cin &gt;&gt; n &gt;&gt; m &gt;&gt; q;
+    for (int i = 1; i &lt;= n; i++)
+        for (int j = 1; j &lt;= m; j++) {
+            int x;
+            cin &gt;&gt; x;
+            s[i][j] = s[i - 1][j] + s[i][j - 1] - s[i - 1][j - 1] + x;
+        }
+    while (q--) {
+        int x1, y1, x2, y2;
+        cin &gt;&gt; x1 &gt;&gt; y1 &gt;&gt; x2 &gt;&gt; y2;
+        cout &lt;&lt; s[x2][y2] - s[x1 - 1][y2] - s[x2][y1 - 1] + s[x1 - 1][y1 - 1] &lt;&lt; "\n";
+    }
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(nm+q) · 前缀和最大到 1e13，数组和输出都用 long long。</span></footer></article><article class="cpp-example" id="ex-2-16" data-example><header class="cpp-example-head"><span class="cpp-ex-id">2-16</span><div class="cpp-ex-heading"><h3>差分</h3><div class="cpp-ex-tags">一维差分 · 二维差分 · 前缀和还原</div></div></header><div class="cpp-example-body"><div class="cpp-example-copy"><div class="cpp-label">题目</div><p>输入 n、m、k（1&lt;=n,m&lt;=1000，k&lt;=1e5）表示一个全零矩阵，接着 k 行每行 x1,y1,x2,y2,c（|c|&lt;=1e4）。把每个子矩阵内的元素都加上 c，输出最终的矩阵。</p><div class="cpp-label">思路</div><p>差分是前缀和的逆运算：一维区间加只需在 l 处加 c、r+1 处减 c，最后做一遍前缀和就把影响推回整段；二维把这个操作搬到四个角上，右下角被多减的部分再补一次即可。每次修改都是 O(1)，全部改完只统一做一次前缀和，比逐格修改快了几个量级。</p></div><div class="cpp-example-code"><div class="cpp-label">代码</div><div class="code-block"><div class="code-bar"><span class="code-lang">C++17</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code>int n, m, k;
+long long d[1005][1005];
+
+int main() {
+    cin &gt;&gt; n &gt;&gt; m &gt;&gt; k;
+    while (k--) {
+        int x1, y1, x2, y2;
+        long long c;
+        cin &gt;&gt; x1 &gt;&gt; y1 &gt;&gt; x2 &gt;&gt; y2 &gt;&gt; c;
+        d[x1][y1] += c;
+        d[x2 + 1][y1] -= c;
+        d[x1][y2 + 1] -= c;
+        d[x2 + 1][y2 + 1] += c;
+    }
+    for (int i = 1; i &lt;= n; i++) {
+        for (int j = 1; j &lt;= m; j++) {
+            d[i][j] += d[i - 1][j] + d[i][j - 1] - d[i - 1][j - 1];
+            cout &lt;&lt; d[i][j] &lt;&lt; (j &lt; m ? " " : "\n");
+        }
+    }
+}</code></pre></div></div></div><footer class="cpp-point"><span class="cpp-label">要点</span><span>O(nm+k) · 差分数组要多留一行一列给 x2+1、y2+1，否则越界写坏内存。</span></footer></article><div class="cpp-empty" data-filter-empty>没有匹配的例题，换个关键词试试。</div></section><aside class="cpp-pitfalls"><div class="cpp-label">PITFALLS</div><h2>本模块易错点</h2><ul class="cpp-pitfall-list"><li>二分 mid 形式与开闭区间不匹配导致死循环</li><li>cmp 写成 &gt;= 破坏严格弱序</li><li>二维前缀和容斥的正负号写反</li><li>差分数组忘了最后做一遍前缀和</li><li>贪心按错端点排序，样例过但答案偏小</li></ul></aside><nav class="cpp-pager" aria-label="模块翻页"><a href="module-01.html"><small>← 上一站</small><strong>模块 01 · 基础语法与 STL</strong></a><a class="cpp-pager-next" href="module-03.html"><small>下一站 →</small><strong>模块 03 · 搜索</strong></a></nav>
+</div>
+</main>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="返回顶部">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+</button>
+</body>
+</html>
